@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-22 22:46 UTC",
+  "date": "2026-11-28 17:02 UTC",
   "results": [
     {
       "name": "IndexNow",
@@ -8,8 +8,8 @@
     },
     {
       "name": "Yandex",
-      "status": 200,
-      "reason": "ok"
+      "status": 502,
+      "reason": "Bad Gateway"
     },
     {
       "name": "Seznam (Czech)",

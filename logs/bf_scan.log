@@ -1,0 +1,254 @@
+searching 20 gift-relevant queries...
+  192 candidates
+DEAL SHAPE (first live example): {"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00Z"}
+  fail_rating (4.1/6): Sonos Arc Ultra soundbar + Sub 4 subwoofer + Era 300 Sp
+  fail_rating (4.1/101): dreame AirStyle Pro HI App-Connected Hair Dryer & Style
+  fail_rating (4.2/1596): SteelSeries Arctis Nova 5 Wireless Multi-System Gaming 
+  fail_rating (4.3/2884): HyperX Cloud III S Wireless Gaming Headset | Multi-Plat
+  fail_rating (3.9/8227): Beats Studio Buds+ Earbuds, 36H Battery, Noise Cancelli
+  fail_rating (4.1/2708): CMF BY Nothing Watch 3 Pro Smart Watch for Men Women, B
+  fail_rating (4.2/77): JBL Tune 680NC (2026): Wireless on-ear Noise Cancelling
+  fail_rating (4.4/5445): aeac Smart Watch for Women, AMOLED Ultra-Clear Screen A
+  fail_rating (4.4/3331): ALLWEI 2000W Voltage Converter 220V to 110V European Po
+  fail_rating (4.4/10601): VEGER Portable Charger for iPhone, Power Bank Built in 
+  fail_rating (4.0/2314): Wireless Earbuds, Bluetooth 5.4 Ear Buds with Deep Bass
+  fail_rating (0/0): Smartwatch for Women - Call, Fitness Tracker, Heart Rat
+    TASTE-DROP (s=4.0 t=5.0 Portable projector, okay but generic tech): Aurzen Roku TV D1R air USB-C Powered Smart Portable 
+    TASTE-DROP (s=4.0 t=5.0 Budget projector, low browse-and-gift appeal): Aurzen Roku TV D1R Smart Portable Outdoor Projector 
+    TASTE-DROP (s=3.0 t=4.0 Boring office utility, not giftable): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=3.0 t=4.0 Generic desk converter, commodity item): VIVO Manual Height Adjustable Standing Desk Converte
+    TASTE-DROP (s=4.0 t=5.0 Cheap headphones, practical but dull): Soundcore by Anker Q20i Hybrid Active Noise Cancelli
+    TASTE-DROP (s=4.0 t=5.0 Cheap headphones, practical but dull): soundcore by Anker Q20i Hybrid Active Noise Cancelli
+    TASTE-DROP (s=2.0 t=3.0 Commodity power bank, zero gift appeal): 50000mAh Portable Charger Power Bank, Built in Cable
+  fun-gate: kept 5, taste-dropped 7
+STAGES: {'with_deal': 70, 'fail_avail': 0, 'fail_banned': 2}  -> post-gate deals: 5
+# BF deal scan 2026-11-20 — 5 items passed ALL gates
+
+- new Amazon Kindle Paperwhite Signature Edition 32GB (2024 model) – Auto-adjusting fr | 4.6★/13,660 | $179.99 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Amazon Kindle Colorsoft 16 GB (2024 model) – With color display that brings cove | 4.5★/3,127 | $169.99 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Sonos Era 300 Wireless Smart Speaker with Dolby Atmos - Black | 6-Driver Design  | 4.6★/1,345 | $399.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Sonos Arc Ultra Soundbar with Dolby Atmos - Black | 9.1.4 Surround Sound for TV  | 4.5★/761 | $849.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Sonos Sub 4 - Wireless Subwoofer - Black | Dual Force-Canceling Woofers | Deep,  | 4.7★/583 | $719.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+telegram sent
+searching 20 gift-relevant queries...
+  193 candidates
+DEAL SHAPE (first live example): {"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:55:00Z", "startTime": "2026-11-20T08:00:00Z"}
+  fail_rating (4.1/6): Sonos Arc Ultra soundbar + Sub 4 subwoofer + Era 300 Sp
+  fail_rating (4.4/173): XGIMI HORIZON 20 4K RGB Triple Laser Home Projector, 32
+  fail_rating (4.3/1314): Amazon Kindle Scribe Colorsoft 64GB (newest model) — 11
+  fail_rating (4.1/101): dreame AirStyle Pro HI App-Connected Hair Dryer & Style
+  fail_rating (4.2/1596): SteelSeries Arctis Nova 5 Wireless Multi-System Gaming 
+  fail_rating (4.3/2884): HyperX Cloud III S Wireless Gaming Headset | Multi-Plat
+  fail_rating (3.9/8227): Beats Studio Buds+ Earbuds, 36H Battery, Noise Cancelli
+  fail_rating (4.4/5445): aeac Smart Watch for Women, AMOLED Ultra-Clear Screen A
+  fail_rating (4.4/3331): ALLWEI 2000W Voltage Converter 220V to 110V European Po
+  fail_rating (4.4/11104): soundcore P31i by Anker Translation Earbuds with Real-T
+  fail_rating (4.0/2314): Smartwatch for Women - Call, Fitness Tracker, Heart Rat
+  fail_rating (4.8/10): SOJOS Trendy Small Oval Blue Light Computer Glasses SJ2
+    TASTE-DROP (s=4.0 t=5.0 Boring utility furniture, not giftable): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=3.0 t=4.0 Plain office commodity, zero gift appeal): VIVO Manual Height Adjustable Standing Desk Converte
+    TASTE-DROP (s=3.0 t=4.0 Budget accessory, lacks premium feel): Soundcore by Anker Q20i Hybrid Active Noise Cancelli
+    TASTE-DROP (s=2.0 t=3.0 Generic power bank, boring utility): 50000mAh Portable Charger Power Bank, Built in Cable
+    TASTE-DROP (s=2.0 t=3.0 Commodity charger, no gift angle): INIU Portable Charger, Smallest 20000mAh 22.5W Fast 
+  fun-gate: kept 7, taste-dropped 5
+STAGES: {'with_deal': 75, 'fail_avail': 0, 'fail_banned': 2}  -> post-gate deals: 7
+# BF deal scan 2026-11-21 — 7 items passed ALL gates
+
+- new Beats Studio Pro Premium Wireless Over-Ear Headphones- Up to 40-Hour Battery Lif | 4.5★/29,404 | $139.95 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Amazon Kindle Paperwhite Signature Edition 32GB (2024 model) – Auto-adjusting fr | 4.6★/13,660 | $179.99 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Sonos Era 300 Wireless Smart Speaker with Dolby Atmos - Black | 6-Driver Design  | 4.6★/1,345 | $399.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Sonos Arc Ultra Soundbar with Dolby Atmos - Black | 9.1.4 Surround Sound for TV  | 4.5★/761 | $849.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Aurzen Roku TV D1R air USB-C Powered Smart Portable Outdoor Projector White | Ro | 4.5★/592 | $142.47 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Sonos Sub 4 - Wireless Subwoofer - Black | Dual Force-Canceling Woofers | Deep,  | 4.7★/583 | $719.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Apple Watch Series 12 GPS 42mm Smartwatch | Light Gold Aluminum Case, Sand Sport | 4.7★/488 | $329.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-15T08:00:00
+telegram sent
+searching 20 gift-relevant queries...
+  193 candidates
+DEAL SHAPE (first live example): {"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00Z"}
+  fail_rating (4.1/6): Sonos Arc Ultra soundbar + Sub 4 subwoofer + Era 300 Sp
+  fail_rating (4.3/1314): Amazon Kindle Scribe Colorsoft 64GB (newest model) — 11
+  fail_rating (4.1/101): dreame AirStyle Pro HI App-Connected Hair Dryer & Style
+  fail_rating (4.4/879): Official Licensed Google TV - HAPPRUN Native 1080P Blue
+  fail_rating (4.2/1596): SteelSeries Arctis Nova 5 Wireless Multi-System Gaming 
+  fail_rating (4.3/2884): HyperX Cloud III S Wireless Gaming Headset | Multi-Plat
+  fail_rating (4.1/11014): JBL Tune Buds - Noise Cancelling Earbuds - Black | JBL 
+  fail_rating (4.8/25): TREVOLTY 2000W Voltage Converter US to Europe for Hair 
+  fail_rating (4.4/11104): soundcore P31i by Anker Translation Earbuds with Real-T
+  fail_rating (4.8/10): SOJOS Trendy Small Oval Blue Light Computer Glasses SJ2
+  fail_rating (4.1/25): sylacor 5 Pack Ring Cover Compatible with Oura Ring 5, 
+    TASTE-DROP (s=5.0 t=4.0 Budget smartwatch, common utility item): Apple Watch SE 3 GPS 44mm Smartwatch | Midnight Alum
+    TASTE-DROP (s=4.0 t=3.0 Boring office utility, low giftable appeal): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=4.0 t=3.0 Duplicate boring office utility item): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=3.0 t=2.0 Generic power bank, commodity accessory): 50000mAh Portable Charger Power Bank, Built in Cable
+    TASTE-DROP (s=3.0 t=2.0 Generic power bank, commodity accessory): INIU Portable Charger, Smallest 20000mAh 22.5W Fast 
+  fun-gate: kept 8, taste-dropped 5
+STAGES: {'with_deal': 83, 'fail_avail': 2, 'fail_banned': 2}  -> post-gate deals: 8
+# BF deal scan 2026-11-22 — 8 items passed ALL gates
+
+- new Soundcore by Anker Q20i Hybrid Active Noise Cancelling Headphones, Taupe | Over- | 4.5★/80,382 | $37.99 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:55:00Z", "startTime": "2026-11-19T08:00:00
+- new Beats Studio Pro Premium Wireless Over-Ear Headphones- Up to 40-Hour Battery Lif | 4.5★/29,404 | $139.95 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Amazon Kindle Paperwhite Signature Edition 32GB (2024 model) – Auto-adjusting fr | 4.6★/13,660 | $179.99 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new [Built-in Apps/4K Support] Smart Outdoor Projector with WiFi and Bluetooth, Movi | 4.5★/7,511 | $187.08 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Sonos Era 300 Wireless Smart Speaker with Dolby Atmos - Black | 6-Driver Design  | 4.6★/1,345 | $399.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Sonos Arc Ultra Soundbar with Dolby Atmos - Black | 9.1.4 Surround Sound for TV  | 4.5★/761 | $849.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Sonos Sub 4 - Wireless Subwoofer - Black | Dual Force-Canceling Woofers | Deep,  | 4.7★/583 | $719.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Apple Watch Series 12 GPS 42mm Smartwatch | Light Gold Aluminum Case, Sand Sport | 4.7★/488 | $329.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-15T08:00:00
+telegram sent
+searching 20 gift-relevant queries...
+  192 candidates
+DEAL SHAPE (first live example): {"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:55:00Z", "startTime": "2026-11-19T08:00:00Z"}
+  fail_rating (4.1/6): Sonos Arc Ultra soundbar + Sub 4 subwoofer + Era 300 Sp
+  fail_rating (4.3/1314): Amazon Kindle Scribe Colorsoft 64GB (newest model) — 11
+  fail_rating (4.1/101): dreame AirStyle Pro HI App-Connected Hair Dryer & Style
+  fail_rating (4.2/1596): SteelSeries Arctis Nova 5 Wireless Multi-System Gaming 
+  fail_rating (4.3/2884): HyperX Cloud III S Wireless Gaming Headset | Multi-Plat
+  fail_rating (4.2/77): JBL Tune 680NC (2026): Wireless on-ear Noise Cancelling
+  fail_rating (4.1/11014): JBL Tune Buds - Noise Cancelling Earbuds - Black | JBL 
+  fail_rating (4.3/115): DOACE 2000W Travel Voltage Converter US to Europe for H
+  fail_rating (4.4/11104): soundcore P31i by Anker Translation Earbuds with Real-T
+  fail_rating (4.3/3516): OHOVIV Portable Charger Power Bank 50000mAh,PD 22.5W Ba
+  fail_rating (4.8/10): SOJOS Trendy Small Oval Blue Light Computer Glasses SJ2
+    TASTE-DROP (s=4.0 t=5.0 Boring utility desk converter, low giftable appeal): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=4.0 t=5.0 Duplicate boring utility item, not interesting): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=3.0 t=4.0 Generic power bank, commodity accessory): 50000mAh Portable Charger Power Bank, Built in Cable
+  fun-gate: kept 10, taste-dropped 3
+STAGES: {'with_deal': 80, 'fail_avail': 2, 'fail_banned': 2}  -> post-gate deals: 10
+# BF deal scan 2026-11-23 — 9 items passed ALL gates
+
+- new Beats Studio Pro Over-Ear Headphones - 40H Battery, ANC - Black | USB-C Lossless | 4.5★/29,430 | $149.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-06T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Beats Studio Pro Premium Wireless Over-Ear Headphones- Up to 40-Hour Battery Lif | 4.5★/29,404 | $139.95 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Amazon Kindle Paperwhite Signature Edition 32GB (2024 model) – Auto-adjusting fr | 4.6★/13,660 | $179.99 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new [Built-in Apps/4K Support] Smart Outdoor Projector with WiFi and Bluetooth, Movi | 4.5★/7,511 | $187.08 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Apple Watch SE 3 GPS 40mm Smartwatch | Starlight Aluminum Case, Sand Sport Band  | 4.7★/5,128 | $179.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-22T08:00:00
+- new Sonos Era 300 Wireless Smart Speaker with Dolby Atmos - Black | 6-Driver Design  | 4.6★/1,345 | $399.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Sonos Arc Ultra Soundbar with Dolby Atmos - Black | 9.1.4 Surround Sound for TV  | 4.5★/761 | $849.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Aurzen Roku TV D1R air USB-C Powered Smart Portable Outdoor Projector White | Ro | 4.5★/592 | $142.47 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Sonos Sub 4 - Wireless Subwoofer - Black | Dual Force-Canceling Woofers | Deep,  | 4.7★/583 | $719.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+telegram sent
+searching 20 gift-relevant queries...
+  193 candidates
+DEAL SHAPE (first live example): {"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:55:00Z", "startTime": "2026-11-19T08:00:00Z"}
+  fail_rating (4.1/6): Sonos Arc Ultra soundbar + Sub 4 subwoofer + Era 300 Sp
+  fail_rating (4.3/1314): Amazon Kindle Scribe Colorsoft 64GB (newest model) — 11
+  fail_rating (4.1/101): dreame AirStyle Pro HI App-Connected Hair Dryer & Style
+  fail_rating (4.2/1596): SteelSeries Arctis Nova 5 Wireless Multi-System Gaming 
+  fail_rating (4.3/2884): HyperX Cloud III S Wireless Gaming Headset | Multi-Plat
+  fail_rating (3.9/8227): Beats Studio Buds+ Earbuds, 36H Battery, Noise Cancelli
+  fail_rating (4.1/11014): JBL Tune Buds - Noise Cancelling Earbuds - Black | JBL 
+  fail_rating (4.8/25): TREVOLTY 2000W Voltage Converter US to Europe for Hair 
+  fail_rating (4.0/2314): Smartwatch for Women - Call, Fitness Tracker, Heart Rat
+  fail_rating (4.8/10): SOJOS Trendy Small Oval Blue Light Computer Glasses SJ2
+    TASTE-DROP (s=4.0 t=5.0 Standard smartwatch, boring utility): Samsung Galaxy Watch 7 40mm Bluetooth AI Smartwatch 
+    TASTE-DROP (s=4.0 t=5.0 Boring office utility item): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=4.0 t=5.0 Duplicate standing desk converter): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=3.0 t=4.0 Generic power bank accessory): 50000mAh Portable Charger Power Bank, Built in Cable
+    TASTE-DROP (s=3.0 t=4.0 Small generic charger accessory): INIU Portable Charger, Smallest 20000mAh 22.5W Fast 
+  fun-gate: kept 9, taste-dropped 5
+STAGES: {'with_deal': 84, 'fail_avail': 0, 'fail_banned': 2}  -> post-gate deals: 9
+# BF deal scan 2026-11-24 — 9 items passed ALL gates
+
+- new Bose QuietComfort Headphones - Wireless Bluetooth Headphones, Active Over Ear No | 4.5★/22,893 | $167.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-24T09:00:00
+- new Bose QuietComfort Bluetooth Headphones, Wireless Headphones with Active Over Ear | 4.5★/22,893 | $167.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-24T09:00:00
+- new Amazon Kindle Paperwhite Signature Edition 32GB (2024 model) – Auto-adjusting fr | 4.6★/13,660 | $179.99 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Apple Watch SE 3 GPS 40mm Smartwatch | Starlight Aluminum Case, Sand Sport Band  | 4.7★/5,128 | $179.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-22T08:00:00
+- new Aurzen Roku TV D1R Smart Portable Outdoor Projector with WiFi and Bluetooth | Ro | 4.6★/1,495 | $123.48 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Sonos Era 300 Wireless Smart Speaker with Dolby Atmos - Black | 6-Driver Design  | 4.6★/1,345 | $399.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Sonos Arc Ultra Soundbar with Dolby Atmos - Black | 9.1.4 Surround Sound for TV  | 4.5★/761 | $849.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Aurzen Roku TV D1R air USB-C Powered Smart Portable Outdoor Projector White | Ro | 4.5★/592 | $142.47 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Sonos Sub 4 - Wireless Subwoofer - Black | Dual Force-Canceling Woofers | Deep,  | 4.7★/583 | $719.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+telegram sent
+searching 20 gift-relevant queries...
+  192 candidates
+DEAL SHAPE (first live example): {"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-24T02:37:31.586Z"}
+  fail_rating (4.1/6): Sonos Arc Ultra soundbar + Sub 4 subwoofer + Era 300 Sp
+  fail_rating (4.3/1314): Amazon Kindle Scribe Colorsoft 64GB (newest model) — 11
+  fail_rating (4.1/101): dreame AirStyle Pro HI App-Connected Hair Dryer & Style
+  fail_rating (4.4/2870): Sonos Era 100 - White - Wireless, Alexa Enabled Smart S
+  fail_rating (4.2/1596): SteelSeries Arctis Nova 5 Wireless Multi-System Gaming 
+  fail_rating (4.3/2884): HyperX Cloud III S Wireless Gaming Headset | Multi-Plat
+  fail_rating (3.9/8227): Beats Studio Buds+ Earbuds, 36H Battery, Noise Cancelli
+  fail_rating (4.1/2708): CMF BY Nothing Watch 3 Pro Smart Watch for Men Women, B
+  fail_rating (4.2/77): JBL Tune 680NC (2026): Wireless on-ear Noise Cancelling
+  fail_rating (4.1/11014): JBL Tune Buds - Noise Cancelling Earbuds - Black | JBL 
+  fail_rating (4.8/25): TREVOLTY 2000W Voltage Converter US to Europe for Hair 
+  fail_rating (4.2/595): 24V Power Cord for Hypervolt Massage Gun HPI5300000100 
+    TASTE-DROP (s=4.0 t=5.0 Boring utility desk converter): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=4.0 t=5.0 Duplicate boring desk converter): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=3.0 t=4.0 Generic power bank commodity): 50000mAh Portable Charger Power Bank, Built in Cable
+    TASTE-DROP (s=3.0 t=4.0 Generic INIU power bank): INIU Portable Charger, Smallest 20000mAh 22.5W Fast 
+  fun-gate: kept 8, taste-dropped 4
+STAGES: {'with_deal': 84, 'fail_avail': 0, 'fail_banned': 2}  -> post-gate deals: 8
+# BF deal scan 2026-11-25 — 8 items passed ALL gates
+
+- new Bose QuietComfort Headphones - Wireless Bluetooth Headphones, Active Over Ear No | 4.5★/22,893 | $167.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-24T09:00:00
+- new Bose QuietComfort Bluetooth Headphones, Wireless Headphones with Active Over Ear | 4.5★/22,893 | $167.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-24T09:00:00
+- new Amazon Kindle Paperwhite Signature Edition 32GB (2024 model) – Auto-adjusting fr | 4.6★/13,660 | $179.99 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new [Built-in Apps/4K Support] Smart Outdoor Projector with WiFi and Bluetooth, Movi | 4.5★/7,511 | $187.08 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-25T06:11:24
+- new Apple Watch SE 3 GPS 40mm Smartwatch | Starlight Aluminum Case, Sand Sport Band  | 4.7★/5,128 | $179.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-22T08:00:00
+- new Sonos Arc Ultra Soundbar with Dolby Atmos - Black | 9.1.4 Surround Sound for TV  | 4.5★/761 | $849.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Aurzen Roku TV D1R air USB-C Powered Smart Portable Outdoor Projector White | Ro | 4.5★/592 | $142.47 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Sonos Sub 4 - Wireless Subwoofer - Black | Dual Force-Canceling Woofers | Deep,  | 4.7★/583 | $719.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+telegram sent
+searching 20 gift-relevant queries...
+  192 candidates
+DEAL SHAPE (first live example): {"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-24T02:37:31.586Z"}
+  fail_rating (4.1/6): Sonos Arc Ultra soundbar + Sub 4 subwoofer + Era 300 Sp
+  fail_rating (4.3/1314): Amazon Kindle Scribe Colorsoft 64GB (newest model) — 11
+  fail_rating (4.1/101): dreame AirStyle Pro HI App-Connected Hair Dryer & Style
+  fail_rating (4.3/2884): HyperX Cloud III S Wireless Gaming Headset | Multi-Plat
+  fail_rating (3.9/8227): Beats Studio Buds+ Earbuds, 36H Battery, Noise Cancelli
+  fail_rating (4.4/19915): Logitech G733 Lightspeed Wireless Gaming Headset - Blac
+  fail_rating (4.1/11014): JBL Tune Buds - Noise Cancelling Earbuds - Black | JBL 
+  fail_rating (4.8/25): TREVOLTY 2000W Voltage Converter US to Europe for Hair 
+  fail_rating (4.0/2314): Smartwatch for Women - Call, Fitness Tracker, Heart Rat
+  fail_rating (4.2/595): 24V Power Cord for Hypervolt Massage Gun HPI5300000100 
+    TASTE-DROP (s=4.0 t=5.0 Boring utility desk converter, low wow factor): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=4.0 t=5.0 Duplicate boring desk converter, low wow factor): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=3.0 t=4.0 Generic power bank, commodity item): 50000mAh Portable Charger Power Bank, Built in Cable
+    TASTE-DROP (s=3.0 t=4.0 Generic power bank, commodity item): INIU Portable Charger, Smallest 20000mAh 22.5W Fast 
+  fun-gate: kept 10, taste-dropped 4
+STAGES: {'with_deal': 81, 'fail_avail': 0, 'fail_banned': 1}  -> post-gate deals: 10
+# BF deal scan 2026-11-26 — 10 items passed ALL gates
+
+- new Bose QuietComfort Headphones - Wireless Bluetooth Headphones, Active Over Ear No | 4.5★/22,893 | $167.0 | deal={"accessType": "ALL", "badge": "Deal selling fast", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-24T09:00:00
+- new Bose QuietComfort Bluetooth Headphones, Wireless Headphones with Active Over Ear | 4.5★/22,893 | $167.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-24T09:00:00
+- new Amazon Kindle Paperwhite Signature Edition 32GB (2024 model) – Auto-adjusting fr | 4.6★/13,660 | $179.99 | deal={"accessType": "ALL", "badge": "Deal selling fast", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Samsung Galaxy Watch 7 40mm Bluetooth AI Smartwatch w/Energy Score, Wellness Tip | 4.6★/8,159 | $149.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-20T08:00:00
+- new [Built-in Apps/4K Support] Smart Outdoor Projector with WiFi and Bluetooth, Movi | 4.5★/7,511 | $187.08 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-25T06:11:24
+- new Apple Watch SE 3 GPS 40mm Smartwatch | Starlight Aluminum Case, Sand Sport Band  | 4.7★/5,128 | $179.0 | deal={"accessType": "ALL", "badge": "Deal selling fast", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-22T08:00:00
+- new Sonos Era 300 Wireless Smart Speaker with Dolby Atmos - Black | 6-Driver Design  | 4.6★/1,345 | $399.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Sonos Arc Ultra Soundbar with Dolby Atmos - Black | 9.1.4 Surround Sound for TV  | 4.5★/761 | $849.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Aurzen Roku TV D1R air USB-C Powered Smart Portable Outdoor Projector White | Ro | 4.5★/592 | $142.47 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Sonos Sub 4 - Wireless Subwoofer - Black | Dual Force-Canceling Woofers | Deep,  | 4.7★/583 | $719.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+telegram sent
+searching 20 gift-relevant queries...
+  192 candidates
+DEAL SHAPE (first live example): {"accessType": "ALL", "badge": "Deal selling fast", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-27T02:30:00Z"}
+  fail_rating (4.1/6): Sonos Arc Ultra soundbar + Sub 4 subwoofer + Era 300 Sp
+  fail_rating (4.3/1314): Amazon Kindle Scribe Colorsoft 64GB (newest model) — 11
+  fail_rating (4.1/101): dreame AirStyle Pro HI App-Connected Hair Dryer & Style
+  fail_rating (4.4/2857): Samsung Galaxy Buds 4 Pro (2026) AI True Wireless Bluet
+  fail_rating (4.4/18427): Apple AirPods Pro 3 Wireless Earbuds with Active Noise 
+  fail_rating (4.2/1596): SteelSeries Arctis Nova 5 Wireless Multi-System Gaming 
+  fail_rating (4.3/2884): HyperX Cloud III S Wireless Gaming Headset | Multi-Plat
+  fail_rating (4.4/129): Smart Ring for Women Men, Health Tracking Ring No APP F
+  fail_rating (4.8/25): TREVOLTY 2000W Voltage Converter US to Europe for Hair 
+  fail_rating (4.4/5393): 60000mAh Portable Charger, 22.5W Fast Charging with 3 i
+  fail_rating (4.2/595): 24V Power Cord for Hypervolt Massage Gun HPI5300000100 
+    TASTE-DROP (s=4.0 t=5.0 Boring office utility, low browse appeal): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=4.0 t=5.0 Duplicate boring desk converter): FITUEYES Height Adjustable Standing Desk 32” Wide Si
+    TASTE-DROP (s=3.0 t=4.0 Commodity power bank, generic accessory): 50000mAh Portable Charger Power Bank, Built in Cable
+  fun-gate: kept 10, taste-dropped 3
+STAGES: {'with_deal': 87, 'fail_avail': 0, 'fail_banned': 1}  -> post-gate deals: 10
+# BF deal scan 2026-11-27 — 9 items passed ALL gates
+
+- new Bose QuietComfort Headphones - Wireless Bluetooth Headphones, Active Over Ear No | 4.5★/23,084 | $167.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-24T09:00:00
+- new Amazon Kindle Paperwhite Signature Edition 32GB (2024 model) – Auto-adjusting fr | 4.6★/13,660 | $179.99 | deal={"accessType": "ALL", "badge": "Deal selling fast", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Samsung Galaxy Watch 7 40mm Bluetooth AI Smartwatch w/Energy Score, Wellness Tip | 4.6★/8,159 | $149.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-20T08:00:00
+- new [Built-in Apps/4K Support] Smart Outdoor Projector with WiFi and Bluetooth, Movi | 4.5★/7,511 | $187.08 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-27T07:31:07
+- new Apple Watch SE 3 GPS 40mm Smartwatch | Starlight Aluminum Case, Sand Sport Band  | 4.7★/5,128 | $179.0 | deal={"accessType": "ALL", "badge": "Deal selling fast", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-22T08:00:00
+- new Sonos Era 300 Wireless Smart Speaker with Dolby Atmos - Black | 6-Driver Design  | 4.6★/1,345 | $399.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Sonos Arc Ultra Soundbar with Dolby Atmos - Black | 9.1.4 Surround Sound for TV  | 4.5★/761 | $849.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+- new Aurzen Roku TV D1R air USB-C Powered Smart Portable Outdoor Projector White | Ro | 4.5★/592 | $142.47 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T08:00:00
+- new Sonos Sub 4 - Wireless Subwoofer - Black | Dual Force-Canceling Woofers | Deep,  | 4.7★/583 | $719.0 | deal={"accessType": "ALL", "badge": "Black Friday Deal", "endTime": "2026-12-01T07:59:59Z", "startTime": "2026-11-19T05:00:00
+telegram sent
