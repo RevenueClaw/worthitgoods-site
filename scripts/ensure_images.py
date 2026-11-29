@@ -32,7 +32,7 @@ def main():
     items = d if isinstance(d, list) else d.get("products", [])
     todo = []
     for it in items:
-        if not it.get("image"):
+        if not (it.get("image") or it.get("image_url")):
             m = re.search(r'/dp/([A-Z0-9]{10})', it.get("affiliate_url", "")) or re.search(r'/dp/([A-Z0-9]{10})', it.get("link", ""))
             if m:
                 todo.append((m.group(1), it))
