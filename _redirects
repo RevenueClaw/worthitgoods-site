@@ -1,3 +1,5 @@
+/comparisons/fleece-vs-leather-fob    /comparisons/motoloot-keychain-vs-leather-fob    301
+/product/iniu-45w-fast-charging-portable-charger    /product/iniu-45w-fast-charging-portable-charger-40-smaller-10000mah-with-detachable-cabl    301
 # Redirect bare domain to www
 worthitgoods.com/*  https://www.worthitgoods.com/:splat  301
 /media /press 301
