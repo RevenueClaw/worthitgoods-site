@@ -1,0 +1,17 @@
+<div class="facet" data-facet="made_in_usa" style="text-align:center;margin:8px 0">
+  <label class="pill" style="display:inline-block;border:1px solid #d1d5db;border-radius:999px;padding:6px 14px;font-size:14px;background:#fff;cursor:pointer">
+    <input type="checkbox" name="made_in_usa" onchange="WIG.toggleFacet('made_in_usa', this.checked)"> 🇺🇸 Made in USA only
+  </label>
+</div>
+<script>
+var WIG=window.WIG=window.WIG||{};
+WIG.toggleFacet=WIG.toggleFacet||function(key,on){
+  var u=new URL(location.href);
+  on?u.searchParams.set(key,'1'):u.searchParams.delete(key);
+  history.pushState({},'',u);
+  document.querySelectorAll('.product-card[data-origin],article[data-origin]').forEach(function(a){
+    a.style.display=(on&&a.getAttribute('data-origin')!=='US')?'none':'';
+  });
+};
+if(new URLSearchParams(location.search).get('made_in_usa')==='1'){var cb=document.querySelector('input[name=made_in_usa]');if(cb){cb.checked=true;WIG.toggleFacet('made_in_usa',true);}}
+</script>

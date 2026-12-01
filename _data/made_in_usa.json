@@ -1,0 +1,284 @@
+{
+ "generated_from": "staging",
+ "count": 15,
+ "products": [
+  {
+   "id": "lodge-skillet-1025",
+   "name": "Lodge 10.25\" Pre-Seasoned Cast Iron Skillet",
+   "brand": "Lodge",
+   "category": "kitchen",
+   "factory_city": "South Pittsburg",
+   "factory_state": "TN",
+   "materials": [
+    "cast iron",
+    "vegetable oil seasoning"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Lodge cast iron poured and finished at South Pittsburg, TN since 1896. NOTE: some Lodge enameled lines are imported \u2014 stick to classic pre-seasoned.",
+   "price_class": "budget",
+   "search_query": "Lodge 10.25 pre-seasoned cast iron skillet",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\""
+  },
+  {
+   "id": "estwing-framing-hammer",
+   "name": "Estwing E3-22P 22 oz One-Piece Forged Framing Hammer",
+   "brand": "Estwing",
+   "category": "tools",
+   "factory_city": "Rockford",
+   "factory_state": "IL",
+   "materials": [
+    "forged steel",
+    "Surlyn grip"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "One-piece forged in Rockford, IL; lifetime warranty.",
+   "price_class": "mid",
+   "search_query": "Estwing E3-22P framing hammer",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"tools\""
+  },
+  {
+   "id": "channellock-6c",
+   "name": "Channellock 6\" Linesman Pliers",
+   "brand": "Channellock",
+   "category": "tools",
+   "factory_city": "Meadville",
+   "factory_state": "PA",
+   "materials": [
+    "US steel"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Channellock pliers made in Meadville, PA; lifetime guarantee.",
+   "price_class": "budget",
+   "search_query": "Channellock 6C long nose pliers",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"tools\""
+  },
+  {
+   "id": "buck-110",
+   "name": "Buck 110 Folding Hunter Knife",
+   "brand": "Buck Knives",
+   "category": "tools",
+   "factory_city": "El Cajon / Poston",
+   "factory_state": "CA/AZ",
+   "materials": [
+    "420HC steel"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Buck relocated ~90% of production back to US plants (2021-2022); 110 is MADE IN USA stamped \u2014 verify blade stamp on received stock photos.",
+   "price_class": "mid",
+   "search_query": "Buck 110 folding hunter made in USA",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"tools\""
+  },
+  {
+   "id": "zippo-classic",
+   "name": "Zippo Classic Brushed Chrome Lighter",
+   "brand": "Zippo",
+   "category": "everyday",
+   "factory_city": "Bradford",
+   "factory_state": "PA",
+   "materials": [
+    "brass",
+    "chrome plating"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Assembled in Bradford, PA; lifetime guarantee.",
+   "price_class": "budget",
+   "search_query": "Zippo classic brushed chrome",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"everyday\""
+  },
+  {
+   "id": "darntough-crew",
+   "name": "Darn Tough Vermont Merino Crew Socks",
+   "brand": "Darn Tough",
+   "category": "apparel",
+   "factory_city": "Newport",
+   "factory_state": "VT",
+   "materials": [
+    "merino wool blend"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Knit in Vermont; unconditional lifetime guarantee.",
+   "price_class": "premium",
+   "search_query": "Darn Tough merino crew socks",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"apparel\""
+  },
+  {
+   "id": "wrightsock-coolmesh",
+   "name": "Wrightsock CoolMesh II Mesh Ventilated Crew",
+   "brand": "Wrightsock",
+   "category": "apparel",
+   "factory_city": "Elizabethton",
+   "factory_state": "TN",
+   "materials": [
+    "nylon/polypropylene mesh"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Foot-first manufacturing in Tennessee since 1998.",
+   "price_class": "mid",
+   "search_query": "Wrightsock CoolMesh II crew",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"apparel\""
+  },
+  {
+   "id": "redwing-8111",
+   "name": "Red Wing Heritage Iron Ranger 8111",
+   "brand": "Red Wing Shoes",
+   "category": "footwear",
+   "factory_city": "Red Wing",
+   "factory_state": "MN",
+   "materials": [
+    "full-grain leather",
+    "nitryle cork"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Heritage line only (8111/1907/2365) is US-made; work boots outside Heritage may not be.",
+   "price_class": "premium",
+   "search_query": "Red Wing 8111 Iron Ranger",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"footwear\""
+  },
+  {
+   "id": "fieldnotes-original",
+   "name": "Field Notes Original Memo Books (3-Pack)",
+   "brand": "Field Notes",
+   "category": "stationery",
+   "factory_city": "Chicago",
+   "factory_state": "IL",
+   "materials": [
+    "recycled paper"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Bound and printed in Chicago.",
+   "price_class": "budget",
+   "search_query": "Field Notes original memo books",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"stationery\""
+  },
+  {
+   "id": "nalgene-wide-32",
+   "name": "Nalgene Wide Mouth 32 oz Tritan Bottle",
+   "brand": "Nalgene",
+   "category": "everyday",
+   "factory_city": "Rochester",
+   "factory_state": "NY",
+   "materials": [
+    "BPA-free Tritan"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "nalgene.com Wide Mouth collection page states 'Made in the USA & BPA Free' \u2014 Rochester, NY plant. Still spot-check the exact listing: licensed colorways can import.",
+   "price_class": "budget",
+   "search_query": "Nalgene wide mouth 32 oz made in USA",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"everyday\""
+  },
+  {
+   "id": "ball-quart-12",
+   "name": "Ball Mason Quart Jars, 12-Pack",
+   "brand": "Newell Brands/Ball",
+   "category": "kitchen",
+   "factory_city": "Muncie",
+   "factory_state": "IN",
+   "materials": [
+    "glass"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Ball can/jar glassware made in Indiana; Pyrex is NOT the same story (excluded).",
+   "price_class": "budget",
+   "search_query": "Ball mason jars quart 12 pack",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\""
+  },
+  {
+   "id": "libman-1865",
+   "name": "Libman 1865 Comfort Handle Angle Broom",
+   "brand": "Libman",
+   "category": "home",
+   "factory_city": "Arcola",
+   "factory_state": "IL",
+   "materials": [
+    "corn blend fill",
+    "steel handle"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Company FAQ: brooms manufactured in Arcola, IL with US and globally sourced materials (Canajoharie NY is historic HQ, not the broom plant). Card phrasing: 'Made in Arcola, IL' \u2014 never the unqualified seal.",
+   "price_class": "budget",
+   "search_query": "Libman 1865 broom made in USA",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"home\""
+  },
+  {
+   "id": "bunn-grb",
+   "name": "Bunn GRB Velocity 12-Cup Coffee Brewer",
+   "brand": "Bunn",
+   "category": "kitchen",
+   "factory_city": "Springfield",
+   "factory_state": "IL",
+   "materials": [
+    "brass spray head",
+    "glass tank"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "CORRECTED 11-30: Bunn HQ/labs are Springfield ILLINOIS (not Vermont \u2014 that was an unverified assumption); bunnusa.com: GRB/BX Speed Brew lines 'designed and assembled in the United States'. Card phrasing: 'designed and assembled in the USA'.",
+   "price_class": "premium",
+   "search_query": "Bunn GRB Velocity 12 cup",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\""
+  },
+  {
+   "id": "vitamix-5200",
+   "name": "Vitamix 5200 Professional Blender",
+   "brand": "Vitamix",
+   "category": "kitchen",
+   "factory_city": "Olive / Derby",
+   "factory_state": "TN/KS",
+   "materials": [
+    "copolyester",
+    "stainless steel"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Assembled in USA with globally sourced parts \u2014 use exact phrasing in card copy.",
+   "price_class": "premium",
+   "search_query": "Vitamix 5200",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\""
+  },
+  {
+   "id": "kitchenaid-artisan",
+   "name": "KitchenAid Artisan 5-Qt Stand Mixer",
+   "brand": "KitchenAid",
+   "category": "kitchen",
+   "factory_city": "Greenville",
+   "factory_state": "OH",
+   "materials": [
+    "cast metal",
+    "stainless bowl"
+   ],
+   "made_in_usa": true,
+   "verification_status": "high",
+   "verify_note": "Assembled in Greenville, OH since 1946 with some overseas parts \u2014 FTC-safe phrasing REQUIRED: 'assembled in the USA with US and global parts', never unqualified Made-in-USA.",
+   "price_class": "premium",
+   "search_query": "KitchenAid Artisan 5 quart",
+   "origin_flag": "US",
+   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\""
+  }
+ ]
+}

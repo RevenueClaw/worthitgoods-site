@@ -4,6 +4,23 @@ const path = require('path');
 const productsDataPath = process.env.PRODUCTS_FILE || 'data/sample_products.json';
 const siteDir = '_site';
 
+// ── Made-in-USA provenance map (Gate 1, 2026-12-01) ─────────────────────────
+const wigUSAMap = (() => {
+    const map = {};
+    try {
+        const raw = JSON.parse(fs.readFileSync('_data/made_in_usa.json', 'utf8'));
+        (raw.products || raw.items || raw).forEach(p => { if (p && p.made_in_usa) map[String(p.brand || '').toLowerCase()] = p; });
+    } catch (e) { console.log('made_in_usa map unavailable:', e.message); }
+    return map;
+})();
+function wigUSAFor(p) {
+    const t = (p.title || '').toLowerCase();
+    for (const b of Object.keys(wigUSAMap).sort((a, c) => c.length - a.length)) {
+        if (b && t.includes(b)) return wigUSAMap[b];
+    }
+    return null;
+}
+
 // ── Seasonal Theme Configuration ──────────────────────────────────────────────
 const SEASONAL_THEME = process.env.SEASONAL_THEME || (() => {
     try {
@@ -329,15 +346,17 @@ function extractBrand(title) {
 
 
 function renderProduct(p) {
+    const _usa = wigUSAFor(p);
+    const _origin = _usa ? ` data-origin="US"` : '';
     const badge = p.badge ? `<div class="product-badge" data-badge="${p.badge.replace(/"/g, '&quot;')}">${p.badge}</div>` : '';
     return `
-                <div class="product-card${p.badge ? ' has-badge' : ''}">
+                <div${_origin} div class="product-card${p.badge ? ' has-badge' : ''}">
                     <div class="image-wrapper">
                         <img src="${thumbnailUrl(p.image || p.image_url)}" alt="${cleanTitle(p.title)} — WorthItGoods worth-buying pick" loading="lazy" width="400" height="400" decoding="async">
                         ${badge}
                     </div>
                     <div class="content">
-                        <h3>${cleanTitle(p.title)}</h3>
+                        <h3>${cleanTitle(p.title)}${_usa ? ' <span class="usa-chip" style="font-size:12px;background:#fef3c7;border-radius:8px;padding:1px 6px;white-space:nowrap">🇺🇸 Made in USA</span>' : ''}</h3>
                         
                         
                         

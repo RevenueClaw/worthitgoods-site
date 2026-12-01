@@ -227,3 +227,8 @@ python3 scripts/inject_exit_capture.py || echo "exit-capture injection skipped"
 python3 scripts/inject_blog_signup.py || echo "blog-signup injection skipped"
 
 find _site -name '*.html' | wc -l | xargs -I{} echo "{} HTML pages built."
+
+# ── Gate 1 (2026-12-01): Made-in-USA collection + holiday conversion UI (date-gated) ──
+python3 scripts/build_made_in_usa.py || echo "WARN: build_made_in_usa failed"
+python3 scripts/holiday_ui_inject.py || echo "WARN: holiday_ui_inject failed"
+
