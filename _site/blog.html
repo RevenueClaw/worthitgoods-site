@@ -1,924 +1,886 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WorthIt Goods Blog - Honest Reviews & Gear Picks</title>
-    <link rel="canonical" href="https://www.worthitgoods.com/blog.html">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>WorthIt Goods Blog - Honest Reviews & Gear Picks</title>
+ <link rel="canonical" href="https://www.worthitgoods.com/blog.html">
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:title" content="WorthIt Goods Blog - Honest Reviews & Gear Picks">
-    <meta property="og:description" content="Hand-picked recommendations and why these products deliver real value. Latest posts on kitchen tools, fitness gear, outdoor essentials, home gifts, and fresh batches.">
-    <meta property="og:image" content="https://www.worthitgoods.com/assets/og-image-v2.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="WorthItGoods Blog - Honest Reviews & Gear Picks (Updated 2026-05-21)">
-    <meta property="og:url" content="https://www.worthitgoods.com/blog.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="WorthItGoods">
+ <!-- Open Graph / Facebook -->
+ <meta property="og:title" content="WorthIt Goods Blog - Honest Reviews & Gear Picks">
+ <meta property="og:description" content="Hand-picked recommendations and why these products deliver real value. Latest posts on kitchen tools, fitness gear, outdoor essentials, home gifts, and fresh batches.">
+ <meta property="og:image" content="https://www.worthitgoods.com/assets/og-image-v2.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta property="og:image:alt" content="WorthItGoods Blog - Honest Reviews & Gear Picks (Updated 2026-05-21)">
+ <meta property="og:url" content="https://www.worthitgoods.com/blog.html">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="WorthItGoods">
 
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="WorthIt Goods Blog - Honest Reviews & Gear Picks">
-    <meta name="twitter:description" content="Hand-picked recommendations and why these products deliver real value.">
-    <meta name="twitter:image" content="https://www.worthitgoods.com/assets/og-image-v2.jpg">
+ <!-- Twitter Cards -->
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="WorthIt Goods Blog - Honest Reviews & Gear Picks">
+ <meta name="twitter:description" content="Hand-picked recommendations and why these products deliver real value.">
+ <meta name="twitter:image" content="https://www.worthitgoods.com/assets/og-image-v2.jpg">
 
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-    <link rel="stylesheet" href="/style.css">
-    <style>
-        .blog-card .image-wrapper img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            border-radius: 8px;
-        }
-        .blog-card .image-wrapper {
-            background: #f8f9fa;
-            padding: 1rem;
-        }
-        .newsletter-section {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
-            padding: 50px 40px;
-            text-align: center;
-            max-width: 700px;
-            margin: 50px auto;
-            border: 1px solid rgba(0,0,0,0.04);
-        }
-        .product-grid .newsletter-section {
-            grid-column: 1 / -1;
-        }
-        .newsletter-section .nl-icon {
-            width: 56px; height: 56px;
-            background: linear-gradient(135deg, #ff9a56, #ff6b6b);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 18px;
-            font-size: 24px;
-        }
-        .newsletter-section h2 { font-size: 1.6rem; margin-bottom: 8px; color: var(--dark); }
-        .newsletter-section p { font-size: 1rem; color: #6b7280; margin-bottom: 24px; max-width: 480px; margin-left: auto; margin-right: auto; }
-        .newsletter-form { display: flex; gap: 8px; max-width: 440px; margin: 0 auto; }
-        .newsletter-form input[type="email"] {
-            flex: 1; padding: 13px 18px; border: 2px solid #e5e7eb; border-radius: 10px;
-            font-size: 0.95rem; outline: none; transition: border-color 0.2s; font-family: inherit;
-        }
-        .newsletter-form input[type="email"]:focus { border-color: #ff6b6b; }
-        .newsletter-form button {
-            background: linear-gradient(135deg, #ff9a56, #ff6b6b);
-            color: white; border: none; padding: 13px 28px; border-radius: 10px;
-            font-size: 0.95rem; font-weight: 600; cursor: pointer;
-            transition: all 0.3s; white-space: nowrap; font-family: inherit;
-        }
-        .newsletter-form button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255,107,107,0.3);
-        }
-        .newsletter-msg { margin-top: 14px; font-size: 0.9rem; min-height: 22px; }
-        .newsletter-msg.error { color: #dc2626; }
-        .newsletter-msg.success { color: #16a34a; }
-        .nl-guarantee { font-size: 0.82rem; color: #9ca3af; margin-top: 14px; }
-        /* Hero CTA - signup below hero text */
-        .hero-cta {
-            display: flex; flex-direction: column; align-items: center; gap: 8px;
-            padding: 14px 24px 12px; background: rgba(255,255,255,0.08);
-            border-radius: 14px; backdrop-filter: blur(4px);
-            transition: opacity 0.4s ease; max-width: 520px;
-        }
-        .hero-cta-text { color: rgba(255,255,255,0.85); font-size: 0.88rem; }
-        .hero-cta-form { display: flex; gap: 6px; }
-        .hero-cta-form input[type="email"] {
-            padding: 8px 14px; border: none; border-radius: 8px; font-size: 0.88rem;
-            background: rgba(255,255,255,0.9); outline: none; min-width: 200px;
-            font-family: inherit;
-        }
-        .hero-cta-form button {
-            background: linear-gradient(135deg, #ff9a56, #ff6b6b); color: white;
-            border: none; padding: 8px 18px; border-radius: 8px; font-size: 0.88rem;
-            font-weight: 600; cursor: pointer; font-family: inherit;
-        }
-        .hero-cta-form button:hover { transform: translateY(-1px); }
-        .hero-cta .newsletter-msg { font-size: 0.82rem; width: 100%; text-align: center; }
-        .hero-cta .newsletter-msg.success { color: #86efac; }
-        .hero-cta .newsletter-msg.error { color: #fca5a5; }
-        /* Hero CTA preference options — horizontal, transparent */
-        .hero-cta .nl-prefs {
-            display: flex; flex-direction: row; gap: 8px; justify-content: center;
-            margin: 0; max-width: 100%;
-        }
-        .hero-cta .nl-pref-option {
-            padding: 6px 12px; font-size: 0.82rem; gap: 6px;
-            background: rgba(255,255,255,0.10);
-            border-color: rgba(255,255,255,0.15);
-        }
-        .hero-cta .nl-pref-option:hover {
-            background: rgba(255,255,255,0.18);
-            border-color: rgba(255,255,255,0.4);
-        }
-        .hero-cta .nl-pref-option span { color: rgba(255,255,255,0.75); }
-        .hero-cta .nl-pref-option span strong { color: rgba(255,255,255,0.92); }
-        /* Preference options */
-        .nl-prefs {
-            display: flex; flex-direction: column; gap: 8px; margin: 14px auto 0;
-            max-width: 440px; text-align: left;
-        }
-        .nl-pref-option {
-            display: flex; align-items: flex-start; gap: 10px;
-            padding: 10px 14px; border: 1.5px solid #e5e7eb; border-radius: 10px;
-            cursor: pointer; transition: all 0.2s; font-size: 0.88rem;
-            background: #fafafa;
-        }
-        .nl-pref-option:hover { border-color: #ff6b6b; background: #fff5f5; }
-        .nl-pref-option input[type="checkbox"] { margin-top: 3px; accent-color: #ff6b6b; }
-        .nl-pref-option span { color: #4b5563; line-height: 1.4; }
-        .nl-pref-option span strong { color: #1f2937; }
-        /* Make hero-content stack vertically so CTA stays centered below text */
-        .hero-content {
-            display: flex; flex-direction: column; align-items: center;
-        }
-        .hero-cta {
-            margin-top: 24px;
-        }
+ <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+ <link rel="stylesheet" href="/style.css">
+ <style>
+ .blog-card .image-wrapper img {
+ max-width: 100%;
+ max-height: 100%;
+ object-fit: contain;
+ border-radius: 8px;
+ }
+ .blog-card .image-wrapper {
+ background: #f8f9fa;
+ padding: 1rem;
+ }
+ .newsletter-section {
+ background: white;
+ border-radius: 20px;
+ box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+ padding: 50px 40px;
+ text-align: center;
+ max-width: 700px;
+ margin: 50px auto;
+ border: 1px solid rgba(0,0,0,0.04);
+ }
+ .product-grid .newsletter-section {
+ grid-column: 1 / -1;
+ }
+ .newsletter-section .nl-icon {
+ width: 56px; height: 56px;
+ background: linear-gradient(135deg, #ff9a56, #ff6b6b);
+ border-radius: 16px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ margin: 0 auto 18px;
+ font-size: 24px;
+ }
+ .newsletter-section h2 { font-size: 1.6rem; margin-bottom: 8px; color: var(--dark); }
+ .newsletter-section p { font-size: 1rem; color: #6b7280; margin-bottom: 24px; max-width: 480px; margin-left: auto; margin-right: auto; }
+ .newsletter-form { display: flex; gap: 8px; max-width: 440px; margin: 0 auto; }
+ .newsletter-form input[type="email"] {
+ flex: 1; padding: 13px 18px; border: 2px solid #e5e7eb; border-radius: 10px;
+ font-size: 0.95rem; outline: none; transition: border-color 0.2s; font-family: inherit;
+ }
+ .newsletter-form input[type="email"]:focus { border-color: #ff6b6b; }
+ .newsletter-form button {
+ background: linear-gradient(135deg, #ff9a56, #ff6b6b);
+ color: white; border: none; padding: 13px 28px; border-radius: 10px;
+ font-size: 0.95rem; font-weight: 600; cursor: pointer;
+ transition: all 0.3s; white-space: nowrap; font-family: inherit;
+ }
+ .newsletter-form button:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 6px 20px rgba(255,107,107,0.3);
+ }
+ .newsletter-msg { margin-top: 14px; font-size: 0.9rem; min-height: 22px; }
+ .newsletter-msg.error { color: #dc2626; }
+ .newsletter-msg.success { color: #16a34a; }
+ .nl-guarantee { font-size: 0.82rem; color: #9ca3af; margin-top: 14px; }
+ /* Hero CTA - signup below hero text */
+ .hero-cta {
+ display: flex; flex-direction: column; align-items: center; gap: 8px;
+ padding: 14px 24px 12px; background: rgba(255,255,255,0.08);
+ border-radius: 14px; backdrop-filter: blur(4px);
+ transition: opacity 0.4s ease; max-width: 520px;
+ }
+ .hero-cta-text { color: rgba(255,255,255,0.85); font-size: 0.88rem; }
+ .hero-cta-form { display: flex; gap: 6px; }
+ .hero-cta-form input[type="email"] {
+ padding: 8px 14px; border: none; border-radius: 8px; font-size: 0.88rem;
+ background: rgba(255,255,255,0.9); outline: none; min-width: 200px;
+ font-family: inherit;
+ }
+ .hero-cta-form button {
+ background: linear-gradient(135deg, #ff9a56, #ff6b6b); color: white;
+ border: none; padding: 8px 18px; border-radius: 8px; font-size: 0.88rem;
+ font-weight: 600; cursor: pointer; font-family: inherit;
+ }
+ .hero-cta-form button:hover { transform: translateY(-1px); }
+ .hero-cta .newsletter-msg { font-size: 0.82rem; width: 100%; text-align: center; }
+ .hero-cta .newsletter-msg.success { color: #86efac; }
+ .hero-cta .newsletter-msg.error { color: #fca5a5; }
+ /* Hero CTA preference options — horizontal, transparent */
+ .hero-cta .nl-prefs {
+ display: flex; flex-direction: row; gap: 8px; justify-content: center;
+ margin: 0; max-width: 100%;
+ }
+ .hero-cta .nl-pref-option {
+ padding: 6px 12px; font-size: 0.82rem; gap: 6px;
+ background: rgba(255,255,255,0.10);
+ border-color: rgba(255,255,255,0.15);
+ }
+ .hero-cta .nl-pref-option:hover {
+ background: rgba(255,255,255,0.18);
+ border-color: rgba(255,255,255,0.4);
+ }
+ .hero-cta .nl-pref-option span { color: rgba(255,255,255,0.75); }
+ .hero-cta .nl-pref-option span strong { color: rgba(255,255,255,0.92); }
+ /* Preference options */
+ .nl-prefs {
+ display: flex; flex-direction: column; gap: 8px; margin: 14px auto 0;
+ max-width: 440px; text-align: left;
+ }
+ .nl-pref-option {
+ display: flex; align-items: flex-start; gap: 10px;
+ padding: 10px 14px; border: 1.5px solid #e5e7eb; border-radius: 10px;
+ cursor: pointer; transition: all 0.2s; font-size: 0.88rem;
+ background: #fafafa;
+ }
+ .nl-pref-option:hover { border-color: #ff6b6b; background: #fff5f5; }
+ .nl-pref-option input[type="checkbox"] { margin-top: 3px; accent-color: #ff6b6b; }
+ .nl-pref-option span { color: #4b5563; line-height: 1.4; }
+ .nl-pref-option span strong { color: #1f2937; }
+ /* Make hero-content stack vertically so CTA stays centered below text */
+ .hero-content {
+ display: flex; flex-direction: column; align-items: center;
+ }
+ .hero-cta {
+ margin-top: 24px;
+ }
 
-        /* ── Mobile Responsive ── */
-        @media (max-width: 640px) {
-            .blog-card .image-wrapper { padding: 0.5rem; }
-            .newsletter-section { padding: 30px 18px; margin: 30px 12px; }
-            .newsletter-section h2 { font-size: 1.3rem; }
-            .newsletter-form { flex-direction: column; gap: 10px; }
-            .newsletter-form input[type="email"] { width: 100%; }
-            .newsletter-form button { width: 100%; padding: 13px 20px; }
-            .nl-prefs { max-width: 100%; }
-            .nl-pref-option { padding: 8px 12px; font-size: 0.82rem; }
-            .hero-cta .newsletter-form { flex-direction: column; gap: 10px; }
-            .hero-cta .newsletter-form input[type="email"] { width: 100%; box-sizing: border-box; }
-            .hero-cta .newsletter-form button { width: 100%; }
-            .hero-cta .nl-prefs { flex-direction: column; align-items: stretch; }
-        }
-    </style>
+ /* ── Mobile Responsive ── */
+ @media (max-width: 640px) {
+ .blog-card .image-wrapper { padding: 0.5rem; }
+ .newsletter-section { padding: 30px 18px; margin: 30px 12px; }
+ .newsletter-section h2 { font-size: 1.3rem; }
+ .newsletter-form { flex-direction: column; gap: 10px; }
+ .newsletter-form input[type="email"] { width: 100%; }
+ .newsletter-form button { width: 100%; padding: 13px 20px; }
+ .nl-prefs { max-width: 100%; }
+ .nl-pref-option { padding: 8px 12px; font-size: 0.82rem; }
+ .hero-cta .newsletter-form { flex-direction: column; gap: 10px; }
+ .hero-cta .newsletter-form input[type="email"] { width: 100%; box-sizing: border-box; }
+ .hero-cta .newsletter-form button { width: 100%; }
+ .hero-cta .nl-prefs { flex-direction: column; align-items: stretch; }
+ }
+ </style>
 </head>
 <body>
-    <header>
-      <nav>
-        <a href="/" class="logo">WorthItGoods</a>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/blog.html">Blog</a></li>
-        </ul>
-      </nav>
-    </header>
-    <div class="hero">
-        <div class="hero-content">
-            <h1>The WorthIt Goods Journal</h1>
-            <p>Thoughtful reviews of products that actually deliver. No sponsored fluff, no affiliate bait—just honest recommendations worth your money.</p>
-            <div class="hero-cta" id="heroCta">
-                <span class="hero-cta-text">📬 Get the latest picks delivered to your inbox</span>
-                <form class="hero-cta-form" id="heroCtaForm">
-                    <input type="email" id="heroCtaEmail" placeholder="your@email.com" required>
-                    <button type="submit">Subscribe</button>
-                </form>
-                <div class="nl-prefs">
-                    <label class="nl-pref-option">
-                        <input type="checkbox" id="prefPicks" checked>
-                        <span><strong>Picks &amp; roundups</strong></span>
-                    </label>
-                    <label class="nl-pref-option">
-                        <input type="checkbox" id="prefComparisons" checked>
-                        <span><strong>Comparisons</strong></span>
-                    </label>
-                </div>
-                <div id="heroCtaMsg" class="newsletter-msg"></div>
-            </div>
-        </div>
-    </div>
-    <section class="products-section">
-        <div class="section-header">
-            <h2>Latest Posts</h2>
-            <p>Newest guides and gear picks at the top.</p>
-        </div>
-        <div class="product-grid">
+ <header>
+ <nav>
+ <a href="/" class="logo">WorthItGoods</a>
+ <ul>
+ <li><a href="/">Home</a></li>
+ <li><a href="/made-in-usa/">Made in USA</a></li>
+ <li><a href="/blog.html">Blog</a></li>
+ <li><a href="/about.html">About</a></li>
+ <li><a href="/privacy.html">Privacy</a></li>
+ </ul>
+ </nav>
+ </header>
+ <div class="hero">
+ <div class="hero-content">
+ <h1>The WorthIt Goods Journal</h1>
+ <p>Thoughtful reviews of products that actually deliver. No sponsored fluff, no affiliate bait—just honest recommendations worth your money.</p>
+ <div class="hero-cta" id="heroCta">
+ <span class="hero-cta-text">📬 Get the latest picks delivered to your inbox</span>
+ <form class="hero-cta-form" id="heroCtaForm">
+ <input type="email" id="heroCtaEmail" placeholder="your@email.com" required>
+ <button type="submit">Subscribe</button>
+ </form>
+ <div class="nl-prefs">
+ <label class="nl-pref-option">
+ <input type="checkbox" id="prefPicks" checked>
+ <span><strong>Picks &amp; roundups</strong></span>
+ </label>
+ <label class="nl-pref-option">
+ <input type="checkbox" id="prefComparisons" checked>
+ <span><strong>Comparisons</strong></span>
+ </label>
+ </div>
+ <div id="heroCtaMsg" class="newsletter-msg"></div>
+ </div>
+ </div>
+ </div>
+ <section class="products-section">
+ <div class="section-header">
+ <h2>Latest Posts</h2>
+ <p>Newest guides and gear picks at the top.</p>
+ </div>
+ <div class="product-grid">
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41fcOe8VpYL._SL500_.jpg" alt="INIU 45W vs Anker Nano: Best 10,000mAh Power Bank" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/iniu-45w-vs-anker-nano-power-bank.html" style="text-decoration: none; color: inherit;">INIU 45W vs Anker Nano: Best 10,000mAh Power Bank</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">2026-12-29 · Comparison</p>
-                    <p class="short-desc">INIU delivers 45W fast charging for 4.99 with a detachable cable and 3-year warranty. Anker charges 9.99 for 30W. We put them head-to-head.</p>
-                    <a href="comparisons/iniu-45w-vs-anker-nano-power-bank.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper"><img src="https://m.media-amazon.com/images/I/51oYgF8VM3L._SL500_.jpg" alt="🎁 Holiday Gift Guide picks" loading="lazy" width="200" height="200"></div>
+ <h3><a href="blog/2026-11-28-seasonal-holiday_gifts.html" style="text-decoration: none; color: inherit;">🎁 Holiday Gift Guide — 11 Hand-Picked Worth-It Picks</a></h3>
+ <p>Seasonal gear worth your money and time.</p>
+ <a href="blog/2026-11-28-seasonal-holiday_gifts.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
 <div class="product-card blog-card">
-        <div class="image-wrapper"><img src="https://m.media-amazon.com/images/I/51oYgF8VM3L._SL500_.jpg" alt="🎁 Holiday Gift Guide picks" loading="lazy" width="200" height="200"></div>
-        <h3><a href="blog/2026-11-28-seasonal-holiday_gifts.html" style="text-decoration: none; color: inherit;">🎁 Holiday Gift Guide — 11 Hand-Picked Worth-It Picks</a></h3>
-        <p>Seasonal gear worth your money and time.</p>
-        <a href="blog/2026-11-28-seasonal-holiday_gifts.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
-<div class="product-card blog-card">
-    <div class="image-wrapper"><img src="https://m.media-amazon.com/images/I/41eWSOkaKuL._SL500_.jpg" alt="Roasting pan comparison" loading="lazy"></div>
-    <div class="content">
-        <h3><a href="comparisons/circulon-vs-cuisinart-vs-enamel-roasting-pan.html" style="text-decoration:none;color:inherit;">🍗 Best Roasting Pan for Thanksgiving: Circulon vs Cuisinart vs the Enamel Workhorse</a></h3>
-        <p style="color:#666;font-size:0.95rem;margin-bottom:1rem;">Thursday, November 17, 2026</p>
-        <p class="short-desc">Three pans from our curated picks, judged on coating, capacity, and the gravy question — ratings pulled from Amazon listing data, not lab tests.</p>
-        <a href="comparisons/circulon-vs-cuisinart-vs-enamel-roasting-pan.html" class="cta" style="margin-top:auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper"><img src="https://m.media-amazon.com/images/I/41eWSOkaKuL._SL500_.jpg" alt="Roasting pan comparison" loading="lazy"></div>
+ <div class="content">
+ <h3><a href="comparisons/circulon-vs-cuisinart-vs-enamel-roasting-pan.html" style="text-decoration:none;color:inherit;">🍗 Best Roasting Pan for Thanksgiving: Circulon vs Cuisinart vs…</a></h3>
+ <p style="color:#666;font-size:0.95rem;margin-bottom:1rem;">Thursday, November 17, 2026</p>
+ <p class="short-desc">Three pans from our curated picks, judged on coating, capacity, and the gravy question — ratings pulled from Amazon listing data, not lab tests.</p>
+ <a href="comparisons/circulon-vs-cuisinart-vs-enamel-roasting-pan.html" class="cta" style="margin-top:auto;">Read More →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-    <div class="image-wrapper"><img src="https://m.media-amazon.com/images/I/31VvJnvlOLL._SL500_.jpg" alt="Pie plate comparison" loading="lazy"></div>
-    <div class="content">
-        <h3><a href="comparisons/letauci-ceramic-vs-usa-pan-pie-pan.html" style="text-decoration:none;color:inherit;">🥧 Ceramic vs Metal Pie Plate: LE TAUCI vs USA Pan, Settled by Physics</a></h3>
-        <p style="color:#666;font-size:0.95rem;margin-bottom:1rem;">Thursday, November 17, 2026</p>
-        <p class="short-desc">The bottom-crust question answered with materials science and thousands of verified ratings — ceramic gentleness vs steel conductivity.</p>
-        <a href="comparisons/letauci-ceramic-vs-usa-pan-pie-pan.html" class="cta" style="margin-top:auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper"><img src="https://m.media-amazon.com/images/I/31VvJnvlOLL._SL500_.jpg" alt="Pie plate comparison" loading="lazy"></div>
+ <div class="content">
+ <h3><a href="comparisons/letauci-ceramic-vs-usa-pan-pie-pan.html" style="text-decoration:none;color:inherit;">🥧 Ceramic vs Metal Pie Plate: LE TAUCI vs USA Pan, Settled by…</a></h3>
+ <p style="color:#666;font-size:0.95rem;margin-bottom:1rem;">Thursday, November 17, 2026</p>
+ <p class="short-desc">The bottom-crust question answered with materials science and thousands of verified ratings — ceramic gentleness vs steel conductivity.</p>
+ <a href="comparisons/letauci-ceramic-vs-usa-pan-pie-pan.html" class="cta" style="margin-top:auto;">Read More →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/41eWSOkaKuL._SL500_.jpg" alt="Thanksgiving Hosting Picks" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="blog/2026-11-17-seasonal-thanksgiving_host.html" style="text-decoration: none; color: inherit;">🦃 Thanksgiving Hosting — 14 Picks That Save the Big Day</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Thursday, November 17, 2026</p>
-        <p class="short-desc">One roaster, a real carving board, a wine opener worth unwrapping — the whole hosting table, every item through the taste gate.</p>
-        <a href="blog/2026-11-17-seasonal-thanksgiving_host.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41eWSOkaKuL._SL500_.jpg" alt="Thanksgiving Hosting Picks" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-11-17-seasonal-thanksgiving_host.html" style="text-decoration: none; color: inherit;">🦃 Thanksgiving Hosting — 14 Picks That Save the Big Day</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">November 17, 2026</p>
+ <p class="short-desc">One roaster, a real carving board, a wine opener worth unwrapping — the whole hosting table, every item through the taste gate.</p>
+ <a href="blog/2026-11-17-seasonal-thanksgiving_host.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-    <div class="image-wrapper"><img src="https://m.media-amazon.com/images/I/51QAxJlD4-L._SL400_.jpg" alt="Holiday Gift Guide" loading="lazy"></div>
-    <div class="content">
-        <h3><a href="blog/2026-11-07-seasonal-holiday_gifts.html" style="text-decoration:none;color:inherit;">🎁 Holiday Gift Guide — 10 Picks Worth Gifting</a></h3>
-        <p style="color:#666;font-size:0.95rem;margin-bottom:1rem;">Saturday, November 7, 2026</p>
-        <p class="short-desc">Barware, tech, kitchen, outdoor — every pick hand-vetted. No filler.</p>
-        <a href="blog/2026-11-07-seasonal-holiday_gifts.html" class="cta" style="margin-top:auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper"><img src="https://m.media-amazon.com/images/I/51QAxJlD4-L._SL400_.jpg" alt="Holiday Gift Guide" loading="lazy"></div>
+ <div class="content">
+ <h3><a href="blog/2026-11-07-seasonal-holiday_gifts.html" style="text-decoration:none;color:inherit;">🎁 Holiday Gift Guide — 10 Picks Worth Gifting</a></h3>
+ <p style="color:#666;font-size:0.95rem;margin-bottom:1rem;">November 7, 2026</p>
+ <p class="short-desc">Barware, tech, kitchen, outdoor — every pick hand-vetted. No filler.</p>
+ <a href="blog/2026-11-07-seasonal-holiday_gifts.html" class="cta" style="margin-top:auto;">Read More →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/71NZXah-fRL._AC_SL1500_.jpg" alt="Gift Ideas That Don&#x27;t Feel Like a Gift Card" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="blog/2026-10-25-gift-ideas.html" style="text-decoration: none; color: inherit;">Gift Ideas That Don&#x27;t Feel Like a Gift Card</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, October 25, 2026</p>
-        <p class="short-desc">Thoughtful presents that show you paid attention. No clutter, no junk.</p>
-        <a href="blog/2026-10-25-gift-ideas.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/71NZXah-fRL._AC_SL1500_.jpg" alt="Gift Ideas That Don&#x27;t Feel Like a Gift Card" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-10-25-gift-ideas.html" style="text-decoration: none; color: inherit;">Gift Ideas That Don&#x27;t Feel Like a Gift Card</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">October 25, 2026</p>
+ <p class="short-desc">Thoughtful presents that show you paid attention. No clutter, no junk.</p>
+ <a href="blog/2026-10-25-gift-ideas.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/91d6JVxM6FL._SL500_.jpg" alt="Hey, Have You Tried Cheese vs Secret Ingredient Dish Towel: Which Funny Kitchen Towel Wins?" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/cheese-dish-towel-vs-secret-ingredient.html" style="text-decoration: none; color: inherit;">Hey, Have You Tried Cheese vs Secret Ingredient Dish Towel: Which Funny Kitchen Towel Wins?</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">October 22, 2026 · Comparison</p>
-                    <p class="short-desc">Two Blue Q cotton dish towels compared — the wholesome cheese joke vs the bolder "secret ingredient" line. Same fabric, same size, different gift.</p>
-                    <a href="comparisons/cheese-dish-towel-vs-secret-ingredient.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/91d6JVxM6FL._SL500_.jpg" alt="Hey, Have You Tried Cheese vs Secret Ingredient Dish Towel: Which Funny Kitchen…" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/cheese-dish-towel-vs-secret-ingredient.html" style="text-decoration: none; color: inherit;">Hey, Have You Tried Cheese vs Secret Ingredient Dish Towel…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">October 22, 2026 · Comparison</p>
+ <p class="short-desc">Two Blue Q cotton dish towels compared — the wholesome cheese joke vs the bolder "secret ingredient" line. Same fabric, same size, different gift.</p>
+ <a href="comparisons/cheese-dish-towel-vs-secret-ingredient.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 <div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/51PKNy6v7+L._AC_.jpg" alt="Outdoor &amp; Trail Gear That Holds Up" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="blog/2026-10-11-outdoor-trail.html" style="text-decoration: none; color: inherit;">Outdoor &amp; Trail Gear That Holds Up</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, October 11, 2026</p>
-        <p class="short-desc">Camping, hiking, and survival gear that won't let you down when it matters.</p>
-        <a href="blog/2026-10-11-outdoor-trail.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/51PKNy6v7+L._AC_.jpg" alt="Outdoor &amp; Trail Gear That Holds Up" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-10-11-outdoor-trail.html" style="text-decoration: none; color: inherit;">Outdoor &amp; Trail Gear That Holds Up</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">October 11, 2026</p>
+ <p class="short-desc">Camping, hiking, and survival gear that won't let you down when it matters.</p>
+ <a href="blog/2026-10-11-outdoor-trail.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
 </div>
 <!-- NEWSLETTER SIGNUP - after row 2 (between cards 6 and 7) -->
-    <section id="newsletter" class="newsletter-section">
-        <div class="nl-icon">✉</div>
-        <h2>Get the Worth-It List</h2>
-        <p>No filler — just the finds worth your money, plus real side-by-side comparisons. Choose what you want to receive.</p>
-        <form class="newsletter-form" id="blogNewsletterForm">
-            <input type="email" id="blogNlEmail" placeholder="your@email.com" required>
-            <button type="submit">Subscribe</button>
-        </form>
-        <div class="nl-prefs">
-            <label class="nl-pref-option">
-                <input type="checkbox" id="prefPicks" checked>
-                <span><strong>Product picks & roundups</strong> — new worth-it finds, batch posts, and seasonal guides</span>
-            </label>
-            <label class="nl-pref-option">
-                <input type="checkbox" id="prefComparisons" checked>
-                <span><strong>Side-by-side comparisons</strong> — head-to-head articles comparing top products</span>
-            </label>
-        </div>
-        <div id="blogNlMsg" class="newsletter-msg"></div>
-        <div class="nl-guarantee">No spam &middot; Unsubscribe with 1 click &middot; Hand-picked only</div>
-    </section>
+ <section id="newsletter" class="newsletter-section">
+ <div class="nl-icon">✉</div>
+ <h2>Get the Worth-It List</h2>
+ <p>No filler — just the finds worth your money, plus real side-by-side comparisons. Choose what you want to receive.</p>
+ <form class="newsletter-form" id="blogNewsletterForm">
+ <input type="email" id="blogNlEmail" placeholder="your@email.com" required>
+ <button type="submit">Subscribe</button>
+ </form>
+ <div class="nl-prefs">
+ <label class="nl-pref-option">
+ <input type="checkbox" id="prefPicks" checked>
+ <span><strong>Product picks & roundups</strong> — new worth-it finds, batch posts, and seasonal guides</span>
+ </label>
+ <label class="nl-pref-option">
+ <input type="checkbox" id="prefComparisons" checked>
+ <span><strong>Side-by-side comparisons</strong> — head-to-head articles comparing top products</span>
+ </label>
+ </div>
+ <div id="blogNlMsg" class="newsletter-msg"></div>
+ <div class="nl-guarantee">No spam &middot; Unsubscribe with 1 click &middot; Hand-picked only</div>
+ </section>
 <div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/617qkj0pgBL._SL500_.jpg" alt="Halloween Fun — Spooky Decorations, Party Games &amp; Costume Accessories" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="blog/2026-10-01-seasonal-halloween.html" style="text-decoration: none; color: inherit;">🎃 Halloween Fun — Spooky Decorations, Party Games &amp; Treats</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Thursday, October 1, 2026</p>
-        <p class="short-desc">Pin your Halloween shopping list! 🎃 Mugshot photo booth, giant ghost window clings, 50ft creepy cloth, funny stickers, and more — hand-picked spooky finds that make Halloween actually fun.</p>
-        <a href="blog/2026-10-01-seasonal-halloween.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/617qkj0pgBL._SL500_.jpg" alt="Halloween Fun — Spooky Decorations, Party Games & Costume Accessories" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-10-01-seasonal-halloween.html" style="text-decoration: none; color: inherit;">🎃 Halloween Fun — Spooky Decorations, Party Games &amp; Treats</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Thursday, October 1, 2026</p>
+ <p class="short-desc">Pin your Halloween shopping list! 🎃 Mugshot photo booth, giant ghost window clings, 50ft creepy cloth, funny stickers, and more — hand-picked spooky finds that make Halloween actually fun.</p>
+ <a href="blog/2026-10-01-seasonal-halloween.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/51R+hYL6gXL._SL500_.jpg" alt="Camping Body Wipes vs DUDE Wipes: Best No-Rinse Shower for Camping" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/camping-body-wipes-vs-dude-wipes.html" style="text-decoration: none; color: inherit;">Camping Body Wipes vs DUDE Wipes: Best No-Rinse Shower for Camping</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">October 29, 2026 · Comparison</p>
-                    <p class="short-desc">50 XL bamboo-fiber body wipes for the listed price vs DUDE Wipes' 24 for the current price on Amazon. We tested both on a real camping trip to find the best value.</p>
-                    <a href="comparisons/camping-body-wipes-vs-dude-wipes.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/51R+hYL6gXL._SL500_.jpg" alt="Camping Body Wipes vs DUDE Wipes: Best No-Rinse Shower for Camping" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/camping-body-wipes-vs-dude-wipes.html" style="text-decoration: none; color: inherit;">Camping Body Wipes vs DUDE Wipes: Best No-Rinse Shower for…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">October 29, 2026 · Comparison</p>
+ <p class="short-desc">50 XL bamboo-fiber body wipes for the listed price vs DUDE Wipes' 24 for a budget price. We tested both on a real camping trip to find the best value.</p>
+ <a href="comparisons/camping-body-wipes-vs-dude-wipes.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 <div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/31Faeo2ENiL._SL500_.jpg" alt="Kitchen Essentials That Earn Their Drawer Space" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="blog/2026-09-27-kitchen-essentials.html" style="text-decoration: none; color: inherit;">Kitchen Essentials That Earn Their Drawer Space</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, September 27, 2026</p>
-        <p class="short-desc">Real tools that make cooking less frustrating. No unitaskers, no gimmicks.</p>
-        <a href="blog/2026-09-27-kitchen-essentials.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/31Faeo2ENiL._SL500_.jpg" alt="Kitchen Essentials That Earn Their Drawer Space" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-09-27-kitchen-essentials.html" style="text-decoration: none; color: inherit;">Kitchen Essentials That Earn Their Drawer Space</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, September 27, 2026</p>
+ <p class="short-desc">Real tools that make cooking less frustrating. No unitaskers, no gimmicks.</p>
+ <a href="blog/2026-09-27-kitchen-essentials.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/61+AbmIWsBL._AC_SL1500_.jpg" alt="Gadgets &amp; Geekery Worth Your Money" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="blog/2026-09-13-gadgets-geekery.html" style="text-decoration: none; color: inherit;">Gadgets &amp; Geekery Worth Your Money</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, September 13, 2026</p>
-        <p class="short-desc">From retro Pi cases to smart lamps — tech that's actually fun to use.</p>
-        <a href="blog/2026-09-13-gadgets-geekery.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/61+AbmIWsBL._AC_SL1500_.jpg" alt="Gadgets &amp; Geekery Worth Your Money" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-09-13-gadgets-geekery.html" style="text-decoration: none; color: inherit;">Gadgets &amp; Geekery Worth Your Money</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, September 13, 2026</p>
+ <p class="short-desc">From retro Pi cases to smart lamps — tech that's actually fun to use.</p>
+ <a href="blog/2026-09-13-gadgets-geekery.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/51UNOR+ag6L._SL500_.jpg" alt="Everyday Carry: Gear You&#x27;ll Actually Use" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="blog/2026-08-30-edc-pocket-gear.html" style="text-decoration: none; color: inherit;">Everyday Carry: Gear You&#x27;ll Actually Use</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, August 30, 2026</p>
-        <p class="short-desc">Pocket-sized tools that earn their spot in your bag or pocket.</p>
-        <a href="blog/2026-08-30-edc-pocket-gear.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/51UNOR+ag6L._SL500_.jpg" alt="Everyday Carry: Gear You&#x27;ll Actually Use" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-08-30-edc-pocket-gear.html" style="text-decoration: none; color: inherit;">Everyday Carry: Gear You&#x27;ll Actually Use</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, August 30, 2026</p>
+ <p class="short-desc">Pocket-sized tools that earn their spot in your bag or pocket.</p>
+ <a href="blog/2026-08-30-edc-pocket-gear.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41Edid0L3kL._SL500_.jpg" alt="4 Kitchen Tools at a budget-friendly price That Fix Annoying Problems — Splatypus, Measuring Spoons, Zester, and More" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/kitchen-tools-under-11.html" style="text-decoration: none; color: inherit;">4 Kitchen Tools at a budget-friendly price That Fix Annoying Problems — Splatypus, Measuring Spoons, Zester, and More</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 20, 2026 · Comparison</p>
-                    <p class="short-desc">Four kitchen tools at a budget-friendly price that solve specific, annoying problems. The Splatypus Jar Spatula, Magnetic Measuring Spoons, Deiss PRO Zester, and Red the Crab Utensil Rest.</p>
-                    <a href="comparisons/kitchen-tools-under-11.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41Edid0L3kL._SL500_.jpg" alt="4 Kitchen Tools at a budget-friendly price That Fix Annoying Problems —…" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/kitchen-tools-under-11.html" style="text-decoration: none; color: inherit;">4 Kitchen Tools at a budget-friendly price That Fix Annoying…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 20, 2026 · Comparison</p>
+ <p class="short-desc">Four kitchen tools at a budget-friendly price that solve specific, annoying problems. The Splatypus Jar Spatula, Magnetic Measuring Spoons, Deiss PRO Zester, and Red the Crab Utensil Rest.</p>
+ <a href="comparisons/kitchen-tools-under-11.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41nLAgVUSVL._SL500_.jpg" alt="100W GaN Charger vs 30W Charger: Do You Actually Need the Fast One?" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/100w-gan-vs-30w-charger.html" style="text-decoration: none; color: inherit;">100W GaN Charger vs 30W Charger: Do You Actually Need the Fast One?</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 10, 2026 · Comparison</p>
-                    <p class="short-desc">Two USB-C GaN chargers at very different prices. The INIU 100W charges a laptop. The UGREEN Uno 30W fits in your pocket. Here's when each one makes sense.</p>
-                    <a href="comparisons/100w-gan-vs-30w-charger.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41nLAgVUSVL._SL500_.jpg" alt="100W GaN Charger vs 30W Charger: Do You Actually Need the Fast One?" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/100w-gan-vs-30w-charger.html" style="text-decoration: none; color: inherit;">100W GaN Charger vs 30W Charger: Do You Actually Need the Fast…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 10, 2026 · Comparison</p>
+ <p class="short-desc">Two USB-C GaN chargers at very different prices. The INIU 100W charges a laptop. The UGREEN Uno 30W fits in your pocket. Here's when each one makes sense.</p>
+ <a href="comparisons/100w-gan-vs-30w-charger.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/41+zj4AfOUL._SL500_.jpg" alt="Outdoor &amp; Trail Gear That Holds Up" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="blog/2026-08-02-outdoor-trail.html" style="text-decoration: none; color: inherit;">Outdoor &amp; Trail Gear That Holds Up</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, August 02, 2026</p>
-        <p class="short-desc">Camping, hiking, and survival gear that won't let you down when it matters.</p>
-        <a href="blog/2026-08-02-outdoor-trail.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/31Sgi6zbRlL._SL500_.jpg" alt="HOTLIGH ZF8313 vs OLIGHT ArkPro Ultra -- Best EDC Flashlight (2026)" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/hotligh-zf8313-vs-olight-arkpro-ultra.html" style="text-decoration: none; color: inherit;">HOTLIGH ZF8313 vs OLIGHT ArkPro Ultra -- Best EDC Flashlight…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 3, 2026 · Comparison</p>
+ <p class="short-desc">Two EDC flashlights at very different price points. The HOTLIGH packs 2000 lumens, RGB, and UV for a budget price. The OLIGHT delivers a premium flat-carry that disappears in your pocket for a budget price. Which one do you actually need?</p>
+ <a href="comparisons/hotligh-zf8313-vs-olight-arkpro-ultra.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/31Sgi6zbRlL._SL500_.jpg" alt="HOTLIGH ZF8313 vs OLIGHT ArkPro Ultra -- Best EDC Flashlight (2026)" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/hotligh-zf8313-vs-olight-arkpro-ultra.html" style="text-decoration: none; color: inherit;">HOTLIGH ZF8313 vs OLIGHT ArkPro Ultra -- Best EDC Flashlight (2026)</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 3, 2026 · Comparison</p>
-                    <p class="short-desc">Two EDC flashlights at very different price points. The HOTLIGH packs 2000 lumens, RGB, and UV for the current price on Amazon. The OLIGHT delivers a premium flat-carry that disappears in your pocket for the current price on Amazon. Which one do you actually need?</p>
-                    <a href="comparisons/hotligh-zf8313-vs-olight-arkpro-ultra.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/716Gs25jxsL._SL500_.jpg" alt="STEM Magnetic Tiles vs Magna-Tiles -- Best Budget Magnetic Tile Set (2026)" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/stem-magnetic-tiles-vs-magna-tiles.html" style="text-decoration: none; color: inherit;">STEM Magnetic Tiles vs Magna-Tiles -- Best Budget Magnetic Tile…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 1, 2026 · Comparison</p>
+ <p class="short-desc">STEM Magnetic Tiles vs Magna-Tiles -- two magnetic tile building sets compared for creative play, durability, and value. Which is the better buy for your kids?</p>
+ <a href="comparisons/stem-magnetic-tiles-vs-magna-tiles.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
 </div>
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/716Gs25jxsL._SL500_.jpg" alt="STEM Magnetic Tiles vs Magna-Tiles -- Best Budget Magnetic Tile Set (2026)" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/stem-magnetic-tiles-vs-magna-tiles.html" style="text-decoration: none; color: inherit;">STEM Magnetic Tiles vs Magna-Tiles -- Best Budget Magnetic Tile Set (2026)</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 1, 2026 · Comparison</p>
-                    <p class="short-desc">STEM Magnetic Tiles vs Magna-Tiles -- two magnetic tile building sets compared for creative play, durability, and value. Which is the better buy for your kids?</p>
-                    <a href="comparisons/stem-magnetic-tiles-vs-magna-tiles.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-</div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41SEgwRnBaL._SL500_.jpg" alt="TrendPlain vs Evo Olive Oil Sprayer: Which Sprayer Beats a quality Icon?" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/trendplain-vs-evo-olive-oil-sprayer.html" style="text-decoration: none; color: inherit;">TrendPlain vs Evo Olive Oil Sprayer: Which Sprayer Beats a…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 29, 2026 · Comparison</p>
+ <p class="short-desc">Two refillable olive oil sprayers, same 16oz capacity, very different prices. We put TrendPlain against Evo to see if the extra moneybuys you anything real.</p>
+ <a href="comparisons/trendplain-vs-evo-olive-oil-sprayer.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41SEgwRnBaL._SL500_.jpg" alt="TrendPlain vs Evo Olive Oil Sprayer: Which the current price on Amazon Sprayer Beats a quality Icon?" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/trendplain-vs-evo-olive-oil-sprayer.html" style="text-decoration: none; color: inherit;">TrendPlain vs Evo Olive Oil Sprayer: Which the current price on Amazon Sprayer Beats a quality Icon?</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 29, 2026 · Comparison</p>
-                    <p class="short-desc">Two refillable olive oil sprayers, same 16oz capacity, very different prices. We put TrendPlain against Evo to see if the extra moneybuys you anything real.</p>
-                    <a href="comparisons/trendplain-vs-evo-olive-oil-sprayer.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
-<div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41+3PcFwzIL._SL500_.jpg" alt="Camping Lantern vs Neck Light vs Spotlight — Which Light Do You Actually Need?" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/camping-lantern-vs-neck-light-vs-spotlight.html" style="text-decoration: none; color: inherit;">Camping Lantern vs Neck Light vs Spotlight — Which Light Do You Actually Need?</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 31, 2026 · Comparison</p>
-                    <p class="short-desc">Three very different portable lights for camping, emergencies, and outdoor use. The tent lamp (3.99), the neck light (8.99), and the spotlight (6.96). Here's when each one makes sense.</p>
-                    <a href="comparisons/camping-lantern-vs-neck-light-vs-spotlight.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41+3PcFwzIL._SL500_.jpg" alt="Camping Lantern vs Neck Light vs Spotlight — Which Light Do You Actually Need?" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/camping-lantern-vs-neck-light-vs-spotlight.html" style="text-decoration: none; color: inherit;">Camping Lantern vs Neck Light vs Spotlight — Which Light Do You…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 31, 2026 · Comparison</p>
+ <p class="short-desc">Three very different portable lights for camping, emergencies, and outdoor use. The tent lamp , the neck light , and the spotlight . Here's when each one makes sense.</p>
+ <a href="comparisons/camping-lantern-vs-neck-light-vs-spotlight.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/81h+zUx++tL._SL500_.jpg" alt="Souper Cubes vs Walfos Freezer Trays -- Best Meal Prep Freezer Molds (2026)" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/souper-cubes-vs-walfos-freezer-trays.html" style="text-decoration: none; color: inherit;">Souper Cubes vs Walfos Freezer Trays -- Best Meal Prep Freezer Molds (2026)</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 29, 2026 · Comparison</p>
-                    <p class="short-desc">Souper Cubes vs Walfos Silicone Freezer Trays -- two silicone meal prep freezer molds compared. We test quality, durability, capacity, and value to find the best freezer tray for serious meal preppers.</p>
-                    <a href="comparisons/souper-cubes-vs-walfos-freezer-trays.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/81h+zUx++tL._SL500_.jpg" alt="Souper Cubes vs Walfos Freezer Trays -- Best Meal Prep Freezer Molds (2026)" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/souper-cubes-vs-walfos-freezer-trays.html" style="text-decoration: none; color: inherit;">Souper Cubes vs Walfos Freezer Trays -- Best Meal Prep Freezer…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 29, 2026 · Comparison</p>
+ <p class="short-desc">Souper Cubes vs Walfos Silicone Freezer Trays -- two silicone meal prep freezer molds compared. We test quality, durability, capacity, and value to find the best freezer tray for serious meal preppers.</p>
+ <a href="comparisons/souper-cubes-vs-walfos-freezer-trays.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/416XVlobCvL._SL500_.jpg" alt="Ninja SLUSHi vs Homintell Slushie Machine — Best Frozen Drink Maker (2026)" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/ninja-slushi-vs-homintell-slushie.html" style="text-decoration: none; color: inherit;">Ninja SLUSHi vs Homintell Slushie Machine — Best Frozen Drink Maker (2026)</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 28, 2026 · Comparison</p>
-                    <p class="short-desc">Ninja SLUSHi (98.49) vs Homintell 68oz Slushie Machine (49.99) — two no-ice frozen drink machines compared. We test freezing speed, capacity, texture, and value to find the best slushie maker for home.</p>
-                    <a href="comparisons/ninja-slushi-vs-homintell-slushie.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/416XVlobCvL._SL500_.jpg" alt="Ninja SLUSHi vs Homintell Slushie Machine — Best Frozen Drink Maker (2026)" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/ninja-slushi-vs-homintell-slushie.html" style="text-decoration: none; color: inherit;">Ninja SLUSHi vs Homintell Slushie Machine — Best Frozen Drink…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 28, 2026 · Comparison</p>
+ <p class="short-desc">Ninja SLUSHi vs Homintell 68oz Slushie Machine — two no-ice frozen drink machines compared. We test freezing speed, capacity, texture, and value to find the best slushie maker for home.</p>
+ <a href="comparisons/ninja-slushi-vs-homintell-slushie.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
+
+
 
 
 <div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/41GTcsw-oFL._SL500_.jpg" alt="Gift Ideas That Don&#x27;t Feel Like a Gift Card" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="blog/2026-07-26-gift-ideas.html" style="text-decoration: none; color: inherit;">Gift Ideas That Don&#x27;t Feel Like a Gift Card</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, July 26, 2026</p>
-        <p class="short-desc">Thoughtful presents that show you paid attention. No clutter, no junk.</p>
-        <a href="blog/2026-07-26-gift-ideas.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/51upeHnXyuL._SL500_.jpg" alt="TOSY Flying Disc vs Nite Ize Flashflight — Best LED Flying Disc" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/tosy-flying-disc-vs-nite-ize-flashflight.html" style="text-decoration: none; color: inherit;">TOSY Flying Disc vs Nite Ize Flashflight — The LED Frisbee…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 27, 2026 · Comparison</p>
+ <p class="short-desc">Two LED flying discs go head-to-head. The TOSY packs 108 RGB LEDs with 16 million colors for just a budget price — a TIME Best Inventions 2024 winner. The Nite Ize Flashflight is the budget classic at its listed price. We test brightness, battery, flight, and value so you can pick the right one.</p>
+ <a href="comparisons/tosy-flying-disc-vs-nite-ize-flashflight.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
 </div>
 
 
 <div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/51upeHnXyuL._SL500_.jpg" alt="TOSY Flying Disc vs Nite Ize Flashflight — Best LED Flying Disc" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="comparisons/tosy-flying-disc-vs-nite-ize-flashflight.html" style="text-decoration: none; color: inherit;">TOSY Flying Disc vs Nite Ize Flashflight — The LED Frisbee That&#x27;s a TIME Best Invention</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 27, 2026 · Comparison</p>
-        <p class="short-desc">Two LED flying discs go head-to-head. The TOSY packs 108 RGB LEDs with 16 million colors for just the current price on Amazon — a TIME Best Inventions 2024 winner. The Nite Ize Flashflight is the budget classic at its listed price. We test brightness, battery, flight, and value so you can pick the right one.</p>
-        <a href="comparisons/tosy-flying-disc-vs-nite-ize-flashflight.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-    </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/51OkKSO3omL._SL500_.jpg" alt="Cocktail Smoker Kit vs Aged &amp; Charred — Best Bourbon Smoker" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/cocktail-smoker-vs-aged-charred-smoker.html" style="text-decoration: none; color: inherit;">Cocktail Smoker Kit vs Aged &amp; Charred — Best Bourbon Whiskey…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 24, 2026 · Comparison</p>
+ <p class="short-desc">Two whiskey smoker kits at very different price points. The Cocktail Smoker Kit is a complete set with torch, while Aged &amp; Charred brings professional smoke infusions. Which makes the best old fashioned?</p>
+ <a href="comparisons/cocktail-smoker-vs-aged-charred-smoker.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
+
+
+<div class="product-card blog-card">
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41+rovzQcSL._SL500_.jpg" alt="Vivere vs Amazon Basics Hammock — Best Double Hammock with Stand" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/vivere-vs-amazon-basics-hammock.html" style="text-decoration: none; color: inherit;">Vivere vs Amazon Basics Hammock — Best Double Hammock with Stand…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 24, 2026 · Comparison</p>
+ <p class="short-desc">Two hammocks with stands at very different prices. The Vivere is USA-grown cotton with a sturdier stand, while Amazon Basics is a budget-friendly alternative. Which one lets you relax best?</p>
+ <a href="comparisons/vivere-vs-amazon-basics-hammock.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
+
+
+<div class="product-card blog-card">
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/51eMZsVjirL._SL500_.jpg" alt="Portable First Aid Kits — BAND-AID vs Surviveware" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/bandaid-vs-surviveware-first-aid-kit.html" style="text-decoration: none; color: inherit;">Portable First Aid Kits — BAND-AID vs Surviveware</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 23, 2026 · Comparison</p>
+ <p class="short-desc">Two portable first aid kits at very different price points. One is a wallet-size essential, the other is a rugged adventure kit. Which emergency kit do you really need?</p>
+ <a href="comparisons/bandaid-vs-surviveware-first-aid-kit.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
+
+
+<div class="product-card blog-card">
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41sdKgclicL._SL500_.jpg" alt="Victorinox Tinker vs Leatherman Rev — Best Pocket Multitool (2026)" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/victorinox-vs-leatherman-rev-multitool.html" style="text-decoration: none; color: inherit;">Victorinox Tinker vs Leatherman Rev — The Knife vs Pliers…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 22, 2026 · Comparison</p>
+ <p class="short-desc">Two iconic EDC tools at different price points: the Victorinox Tinker is Swiss precision in your pocket. The Leatherman Rev is pliers-based utility. Here's which earns your pocket space.</p>
+ <a href="comparisons/victorinox-vs-leatherman-rev-multitool.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
+
+
+<div class="product-card blog-card">
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/51osqsImfOL._SL500_.jpg" alt="DEET-Free Mosquito Repellent — Cliganic vs OFF! Clip-On" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/cliganic-vs-off-clip-on-mosquito-repellent.html" style="text-decoration: none; color: inherit;">DEET-Free Mosquito Repellent — Cliganic vs OFF! Clip-On</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 22, 2026 · Comparison</p>
+ <p class="short-desc">Two popular DEET-free mosquito repellents. One is a 10-pack of bracelets, the other a wearable clip-on fan. Which keeps bugs away better for less?</p>
+ <a href="comparisons/cliganic-vs-off-clip-on-mosquito-repellent.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
+
+
+<div class="product-card blog-card">
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41+3PcFwzIL._SL500_.jpg" alt="Budget Camping Lanterns — FLY2SKY vs BioLite Luci" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/fly2sky-vs-biolite-luci-lantern.html" style="text-decoration: none; color: inherit;">Budget Camping Lanterns — FLY2SKY vs BioLite Luci</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 21, 2026 · Comparison</p>
+ <p class="short-desc">Two portable camping lanterns at very different prices. A budget-friendly 4-pack vs the solar-powered classic. Which one lights up your campsite for less?</p>
+ <a href="comparisons/fly2sky-vs-biolite-luci-lantern.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
+
+
+<div class="product-card blog-card">
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/51UNOR+ag6L._SL500_.jpg" alt="Back to School — Dorm & Campus Essentials" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-07-20-seasonal-back_to_school.html" style="text-decoration: none; color: inherit;">🎒 Back to School — Smart Dorm & Campus Essentials</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 21, 2026 · 14 Products</p>
+ <p class="short-desc">Smart dorm & school essentials that actually make campus life better. Lenovo IdeaPad 3, JanSport backpack, Owala FreeSip, laptop stand, power bank, and more. 14 products with verified ratings — pin this for dorm shopping.</p>
+ <a href="blog/2026-07-20-seasonal-back_to_school.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
 </div>
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/51OkKSO3omL._SL500_.jpg" alt="Cocktail Smoker Kit vs Aged &amp; Charred — Best Bourbon Smoker" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/cocktail-smoker-vs-aged-charred-smoker.html" style="text-decoration: none; color: inherit;">Cocktail Smoker Kit vs Aged &amp; Charred — Best Bourbon Whiskey Smoker</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 24, 2026 · Comparison</p>
-                    <p class="short-desc">Two whiskey smoker kits at very different price points. The Cocktail Smoker Kit is a complete set with torch, while Aged &amp; Charred brings professional smoke infusions. Which makes the best old fashioned?</p>
-                    <a href="comparisons/cocktail-smoker-vs-aged-charred-smoker.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41vqIYmiqsL._SL500_.jpg" alt="DEYACE vs tomtoc Sling Bag" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/deyace-vs-tomtoc-sling-bag.html" style="text-decoration: none; color: inherit;">DEYACE Small Sling Bag vs tomtoc SlingBean T32 — Best Budget EDC…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 19, 2026 · Comparison</p>
+ <p class="short-desc">DEYACE Small Sling Bag vs tomtoc SlingBean T32 — budget EDC sling bags compared. We test capacity, durability, and value to find the best crossbody bag.</p>
+ <a href="comparisons/deyace-vs-tomtoc-sling-bag.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41+rovzQcSL._SL500_.jpg" alt="Vivere vs Amazon Basics Hammock — Best Double Hammock with Stand" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/vivere-vs-amazon-basics-hammock.html" style="text-decoration: none; color: inherit;">Vivere vs Amazon Basics Hammock — Best Double Hammock with Stand (2026)</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 24, 2026 · Comparison</p>
-                    <p class="short-desc">Two hammocks with stands at very different prices. The Vivere is USA-grown cotton with a sturdier stand, while Amazon Basics is a budget-friendly alternative. Which one lets you relax best?</p>
-                    <a href="comparisons/vivere-vs-amazon-basics-hammock.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41U7VPCed0L._SL500_.jpg" alt="Handheld Turbo Fan vs JISULIFE" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/handheld-turbo-fan-vs-jisulife.html" style="text-decoration: none; color: inherit;">Portable Handheld Turbo Fan vs JISULIFE Life9 — Which Fan Is…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 2026 · Comparison</p>
+ <p class="short-desc">Diveblues Portable Handheld Turbo Fan vs JISULIFE Life9 Turbo Fan. Two popular portable fans compared on battery, power, features, and value.</p>
+ <a href="comparisons/handheld-turbo-fan-vs-jisulife.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/51eMZsVjirL._SL500_.jpg" alt="Portable First Aid Kits — BAND-AID vs Surviveware" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/bandaid-vs-surviveware-first-aid-kit.html" style="text-decoration: none; color: inherit;">Portable First Aid Kits — BAND-AID vs Surviveware</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 23, 2026 · Comparison</p>
-                    <p class="short-desc">Two portable first aid kits at very different price points. One is a wallet-size essential, the other is a rugged adventure kit. Which emergency kit do you really need?</p>
-                    <a href="comparisons/bandaid-vs-surviveware-first-aid-kit.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
-
-
-<div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41sdKgclicL._SL500_.jpg" alt="Victorinox Tinker vs Leatherman Rev — Best Pocket Multitool (2026)" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/victorinox-vs-leatherman-rev-multitool.html" style="text-decoration: none; color: inherit;">Victorinox Tinker vs Leatherman Rev — The Knife vs Pliers Philosophy</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 22, 2026 · Comparison</p>
-                    <p class="short-desc">Two iconic EDC tools at different price points: the Victorinox Tinker is Swiss precision in your pocket. The Leatherman Rev is pliers-based utility. Here's which earns your pocket space.</p>
-                    <a href="comparisons/victorinox-vs-leatherman-rev-multitool.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
-
-
-<div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/51osqsImfOL._SL500_.jpg" alt="DEET-Free Mosquito Repellent — Cliganic vs OFF! Clip-On" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/cliganic-vs-off-clip-on-mosquito-repellent.html" style="text-decoration: none; color: inherit;">DEET-Free Mosquito Repellent — Cliganic vs OFF! Clip-On</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 22, 2026 · Comparison</p>
-                    <p class="short-desc">Two popular DEET-free mosquito repellents. One is a 10-pack of bracelets, the other a wearable clip-on fan. Which keeps bugs away better for less?</p>
-                    <a href="comparisons/cliganic-vs-off-clip-on-mosquito-repellent.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
-
-
-<div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41+3PcFwzIL._SL500_.jpg" alt="Budget Camping Lanterns — FLY2SKY vs BioLite Luci" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/fly2sky-vs-biolite-luci-lantern.html" style="text-decoration: none; color: inherit;">Budget Camping Lanterns — FLY2SKY vs BioLite Luci</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 21, 2026 · Comparison</p>
-                    <p class="short-desc">Two portable camping lanterns at very different prices. A budget-friendly 4-pack vs the solar-powered classic. Which one lights up your campsite for less?</p>
-                    <a href="comparisons/fly2sky-vs-biolite-luci-lantern.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
-
-
-<div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/51UNOR+ag6L._SL500_.jpg" alt="Back to School — Dorm & Campus Essentials" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="blog/2026-07-20-seasonal-back_to_school.html" style="text-decoration: none; color: inherit;">🎒 Back to School — Smart Dorm & Campus Essentials</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 21, 2026 · 14 Products</p>
-        <p class="short-desc">Smart dorm & school essentials that actually make campus life better. Lenovo IdeaPad 3, JanSport backpack, Owala FreeSip, laptop stand, power bank, and more. 14 products with verified ratings — pin this for dorm shopping.</p>
-        <a href="blog/2026-07-20-seasonal-back_to_school.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
-</div>
-
-
-<div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41vqIYmiqsL._SL500_.jpg" alt="DEYACE vs tomtoc Sling Bag" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/deyace-vs-tomtoc-sling-bag.html" style="text-decoration: none; color: inherit;">DEYACE Small Sling Bag vs tomtoc SlingBean T32 — Best Budget EDC Sling Bag (2026)</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 19, 2026 · Comparison</p>
-                    <p class="short-desc">DEYACE Small Sling Bag vs tomtoc SlingBean T32 — budget EDC sling bags compared. We test capacity, durability, and value to find the best crossbody bag.</p>
-                    <a href="comparisons/deyace-vs-tomtoc-sling-bag.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
-
-
-<div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41U7VPCed0L._SL500_.jpg" alt="Handheld Turbo Fan vs JISULIFE" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/handheld-turbo-fan-vs-jisulife.html" style="text-decoration: none; color: inherit;">Portable Handheld Turbo Fan vs JISULIFE Life9 — Which Fan Is Worth It?</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 2026 · Comparison</p>
-                    <p class="short-desc">Diveblues Portable Handheld Turbo Fan vs JISULIFE Life9 Turbo Fan. Two popular portable fans compared on battery, power, features, and value.</p>
-                    <a href="comparisons/handheld-turbo-fan-vs-jisulife.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
-
-
-<div class="product-card blog-card">
-    <div class="image-wrapper">
-        <img src="https://m.media-amazon.com/images/I/51tXEs69Q5L._SL500_.jpg" alt="Home &amp; Desk Upgrades That Make a Difference" loading="lazy">
-    </div>
-    <div class="content">
-        <h3><a href="blog/2026-07-19-home-office.html" style="text-decoration: none; color: inherit;">Home &amp; Desk Upgrades That Make a Difference</a></h3>
-        <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, July 19, 2026</p>
-        <p class="short-desc">Small improvements for where you spend most of your time.</p>
-        <a href="blog/2026-07-19-home-office.html" class="cta" style="margin-top: auto;">Read More →</a>
-    </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/51tXEs69Q5L._SL500_.jpg" alt="Home &amp; Desk Upgrades That Make a Difference" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-07-19-home-office.html" style="text-decoration: none; color: inherit;">Home &amp; Desk Upgrades That Make a Difference</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">Sunday, July 19, 2026</p>
+ <p class="short-desc">Small improvements for where you spend most of your time.</p>
+ <a href="blog/2026-07-19-home-office.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
 </div>
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/414BWzB7-NL._SL500_.jpg" alt="GoveeLife Mini Air Purifier vs LEVOIT: Best Smart Bedroom Purifier (2026)" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/goveelife-vs-levoit-mini-air-purifier.html" style="text-decoration: none; color: inherit;">GoveeLife Mini Air Purifier vs LEVOIT: Best Smart Bedroom Purifier (2026)</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 18, 2026 · Comparison</p>
-                    <p class="short-desc"> GoveeLife vs LEVOIT — smarter app, quieter operation, real-time AQI display. The premium buys a genuinely better experience.</p>
-                    <a href="comparisons/goveelife-vs-levoit-mini-air-purifier.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/414BWzB7-NL._SL500_.jpg" alt="GoveeLife Mini Air Purifier vs LEVOIT: Best Smart Bedroom Purifier (2026)" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/goveelife-vs-levoit-mini-air-purifier.html" style="text-decoration: none; color: inherit;">GoveeLife Mini Air Purifier vs LEVOIT: Best Smart Bedroom…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 18, 2026 · Comparison</p>
+ <p class="short-desc"> GoveeLife vs LEVOIT — smarter app, quieter operation, real-time AQI display. The premium buys a genuinely better experience.</p>
+ <a href="comparisons/goveelife-vs-levoit-mini-air-purifier.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/31-Zd23NLpL._SL500_.jpg" alt="Addtam Surge Protector vs Belkin: Best Wall Outlet Extender (2026)" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/addtam-vs-belkin-surge-protector.html" style="text-decoration: none; color: inherit;">Addtam Surge Protector vs Belkin: Best Wall Outlet Extender (2026)</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 18, 2026 · Comparison</p>
-                    <p class="short-desc"> Addtam vs Belkin — USB-C fast charging, built-in night light, and a rotating plug that fits behind furniture. The smarter outlet upgrade for less than half the price.</p>
-                    <a href="comparisons/addtam-vs-belkin-surge-protector.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/31-Zd23NLpL._SL500_.jpg" alt="Addtam Surge Protector vs Belkin: Best Wall Outlet Extender (2026)" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/addtam-vs-belkin-surge-protector.html" style="text-decoration: none; color: inherit;">Addtam Surge Protector vs Belkin: Best Wall Outlet Extender…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 18, 2026 · Comparison</p>
+ <p class="short-desc"> Addtam vs Belkin — USB-C fast charging, built-in night light, and a rotating plug that fits behind furniture. The smarter outlet upgrade for less than half the price.</p>
+ <a href="comparisons/addtam-vs-belkin-surge-protector.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41BXuhGwdQL._SL500_.jpg" alt="HOMPOW Mini Projector vs WiMiUS: Best Budget Projector at a budget-friendly price (2026)" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/hompow-vs-wimius-mini-projector.html" style="text-decoration: none; color: inherit;">HOMPOW Mini Projector vs WiMiUS: Best Budget Projector at a budget-friendly price (2026)</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 18, 2026 · Comparison</p>
-                    <p class="short-desc"> HOMPOW Mini Projector vs WiMiUS — two-way Bluetooth, 1080p support, and a compact design make the HOMPOW the smartest budget projector on Amazon right now.</p>
-                    <a href="comparisons/hompow-vs-wimius-mini-projector.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41BXuhGwdQL._SL500_.jpg" alt="HOMPOW Mini Projector vs WiMiUS: Best Budget Projector at a budget-friendly…" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/hompow-vs-wimius-mini-projector.html" style="text-decoration: none; color: inherit;">HOMPOW Mini Projector vs WiMiUS: Best Budget Projector at a…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 18, 2026 · Comparison</p>
+ <p class="short-desc"> HOMPOW Mini Projector vs WiMiUS — two-way Bluetooth, 1080p support, and a compact design make the HOMPOW the smartest budget projector on Amazon right now.</p>
+ <a href="comparisons/hompow-vs-wimius-mini-projector.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/41pVZYqoMXL._SL500_.jpg" alt="Sawyer Permethrin vs Ben's: Which Clothing Bug Spray Actually Wins?" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/sawyer-permethrin-vs-bens-clothing-gear.html" style="text-decoration: none; color: inherit;">Sawyer Permethrin vs Ben's: Which Clothing Bug Spray Actually Wins?</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 12, 2026 · Comparison</p>
-                    <p class="short-desc">Sawyer SP657 (8.49) vs Ben's Clothing & Gear (0.99) — two best-selling permethrin sprays compared. Wirecutter's favorite vs New Hampshire's rugged contender. Which one actually protects you from ticks and mosquitoes?</p>
-                    <a href="comparisons/sawyer-permethrin-vs-bens-clothing-gear.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/41pVZYqoMXL._SL500_.jpg" alt="Sawyer Permethrin vs Ben's: Which Clothing Bug Spray Actually Wins?" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/sawyer-permethrin-vs-bens-clothing-gear.html" style="text-decoration: none; color: inherit;">Sawyer Permethrin vs Ben's: Which Clothing Bug Spray Actually…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">August 12, 2026 · Comparison</p>
+ <p class="short-desc">Sawyer SP657 vs Ben's Clothing & Gear — two best-selling permethrin sprays compared. Wirecutter's favorite vs New Hampshire's rugged contender. Which one actually protects you from ticks and mosquitoes?</p>
+ <a href="comparisons/sawyer-permethrin-vs-bens-clothing-gear.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/31DSbW1Q0bL._SL500_.jpg" alt="TENS Unit vs Muscle Roller Stick Comparison" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="comparisons/tens-unit-vs-muscle-roller.html" style="text-decoration: none; color: inherit;">TENS Unit vs Muscle Roller Stick — Which Actually Fixes Your Pain?</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 14, 2026 · Comparison</p>
-                    <p class="short-desc">Two very different approaches to muscle pain relief. One costs the current price on Amazon, the other costs the current price on Amazon. We break down when each one makes sense — and why you might want both.</p>
-                    <a href="comparisons/tens-unit-vs-muscle-roller.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/31DSbW1Q0bL._SL500_.jpg" alt="TENS Unit vs Muscle Roller Stick Comparison" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="comparisons/tens-unit-vs-muscle-roller.html" style="text-decoration: none; color: inherit;">TENS Unit vs Muscle Roller Stick — Which Actually Fixes Your…</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 14, 2026 · Comparison</p>
+ <p class="short-desc">Two very different approaches to muscle pain relief. One costs the going rate, the other costs the going rate. We break down when each one makes sense — and why you might want both.</p>
+ <a href="comparisons/tens-unit-vs-muscle-roller.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
+ </div>
+ </div>
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="/assets/wig-kitchen-blog-pin.png" alt="5 Kitchen Tools That Earn Their Counter Space" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="blog/2026-07-08-5-kitchen-tools.html" style="text-decoration: none; color: inherit;">5 Kitchen Tools That Earn Their Counter Space</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 8, 2026</p>
-                    <p class="short-desc">A brutally honest look at 5 kitchen tools — spoons that don't drip, cleaners that actually earn their cabinet space, and organizers for people who hate clutter.</p>
-                    <a href="blog/2026-07-08-5-kitchen-tools.html" class="cta" style="margin-top: auto;">Read More →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="/assets/wig-kitchen-blog-pin.png" alt="5 Kitchen Tools That Earn Their Counter Space" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-07-08-5-kitchen-tools.html" style="text-decoration: none; color: inherit;">5 Kitchen Tools That Earn Their Counter Space</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">July 8, 2026</p>
+ <p class="short-desc">A brutally honest look at 5 kitchen tools — spoons that don't drip, cleaners that actually earn their cabinet space, and organizers for people who hate clutter.</p>
+ <a href="blog/2026-07-08-5-kitchen-tools.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
+ </div>
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="/assets/july-fourth-hero.jpg" alt="America's 250th Birthday: 4th of July & Summer Fun" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="blog/250th-product-milestone-4th-of-july-summer-fun.html" style="text-decoration: none; color: inherit;">America's 250th Birthday: 4th of July & Summer Fun</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">June 15, 2026 · 25 Products</p>
-                    <p class="short-desc">Celebrate America’s 250th with fireworks, BBQ, yard games, SUP boards, and more — 25 brand-new patriotic finds plus premium summer gear.</p>
-                    <a href="blog/250th-product-milestone-4th-of-july-summer-fun.html" class="cta" style="margin-top: auto;">Read More →</a>
-                </div>
-            </div>
-
-
-
-<div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="/assets/fathers-day-hero.jpg" alt="15 Father's Day Gifts Actually Worth It in 2026" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="blog/2026-06-21-batch-16-fathers-day.html" style="text-decoration: none; color: inherit;">15 Father's Day Gifts Actually Worth It in 2026</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">June 21, 2026</p>
-                    <p class="short-desc">Practical picks for every dad: car detailing, grilling tools, funny drinkware, safety gear, and more. Honest "Why It's Worth It" notes for each item.</p>
-                    <a href="blog/2026-06-21-batch-16-fathers-day.html" class="cta" style="margin-top: auto;">Read More →</a>
-                </div>
-            </div>
-
+ <div class="image-wrapper">
+ <img src="/assets/july-fourth-hero.jpg" alt="America's 250th Birthday: 4th of July & Summer Fun" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/250th-product-milestone-4th-of-july-summer-fun.html" style="text-decoration: none; color: inherit;">America's 250th Birthday: 4th of July & Summer Fun</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">June 15, 2026 · 25 Products</p>
+ <p class="short-desc">Celebrate America’s 250th with fireworks, BBQ, yard games, SUP boards, and more — 25 brand-new patriotic finds plus premium summer gear.</p>
+ <a href="blog/250th-product-milestone-4th-of-july-summer-fun.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
+ </div>
 
 
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/91M86uflhuL._AC_SL1500_.jpg" alt="Batch 14: Newest Worth-It Picks" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="blog/2026-05-08-batch14-latest-picks.html" style="text-decoration: none; color: inherit;">Batch 14: Newest Worth-It Picks</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">May 8, 2026</p>
-                    <p class="short-desc">Kinetic Sand toys, Shart Kit novelty, GaN chargers, Ninja blenders, wood docks, UA duffles, Souper Cubes, Pi cases—fresh vetted variety.</p>
-                    <a href="blog/2026-05-08-batch14-latest-picks.html" class="cta" style="margin-top: auto;">Read More →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="/assets/fathers-day-hero.jpg" alt="15 Father's Day Gifts Actually Worth It in 2026" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-06-21-fathers-day-gifts.html" style="text-decoration: none; color: inherit;">15 Father's Day Gifts Actually Worth It in 2026</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">June 21, 2026</p>
+ <p class="short-desc">Practical picks for every dad: car detailing, grilling tools, funny drinkware, safety gear, and more. Honest "Why It's Worth It" notes for each item.</p>
+ <a href="blog/2026-06-21-fathers-day-gifts.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
+ </div>
+
+
+
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/71w7jfdY+0L._AC_SL1500_.jpg" alt="Best Kitchen Tools at a budget-friendly price" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="blog/2026-04-29-best-kitchen-tools.html" style="text-decoration: none; color: inherit;">Best Kitchen Tools at a budget-friendly price</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 29, 2026</p>
-                    <p class="short-desc">Salt cellars, angled measuring cups, jar spatulas and more that solve everyday cooking frustrations without breaking the bank. Real pros, cons, and why they're keepers.</p>
-                    <a href="blog/2026-04-29-best-kitchen-tools.html" class="cta" style="margin-top: auto;">Read More →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/91M86uflhuL._AC_SL1500_.jpg" alt="new arrivals: Newest Worth-It Picks" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-05-08-summer-gear-and-upgrades.html" style="text-decoration: none; color: inherit;">Summer Gear Refresh: Fast Chargers, Mess-Free Fun & Kitchen Wins</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">May 8, 2026</p>
+ <p class="short-desc">Kinetic Sand toys, Shart Kit novelty, GaN chargers, Ninja blenders, wood docks, UA duffles, Souper Cubes, Pi cases—fresh vetted variety.</p>
+ <a href="blog/2026-05-08-summer-gear-and-upgrades.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
+ </div>
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/61osRWOfgNL._SL1500_.jpg" alt="Outdoor Survival Essentials" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="blog/2026-04-29-outdoor-survival-essentials.html" style="text-decoration: none; color: inherit;">Outdoor Survival Essentials</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 29, 2026</p>
-                    <p class="short-desc">Multitools, survival kits, and gear you can trust for hikes, camping, or emergencies. Compact, reliable picks tested for the trail.</p>
-                    <a href="blog/2026-04-29-outdoor-survival-essentials.html" class="cta" style="margin-top: auto;">Read More →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/71w7jfdY+0L._AC_SL1500_.jpg" alt="Best Kitchen Tools at a budget-friendly price" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-04-29-best-kitchen-tools.html" style="text-decoration: none; color: inherit;">Best Kitchen Tools at a budget-friendly price</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 29, 2026</p>
+ <p class="short-desc">Salt cellars, angled measuring cups, jar spatulas and more that solve everyday cooking frustrations without breaking the bank. Real pros, cons, and why they're keepers.</p>
+ <a href="blog/2026-04-29-best-kitchen-tools.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
+ </div>
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/616diPRG1AL._AC_SL1500_.jpg" alt="Tech Fitness Gear Worth Buying" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="blog/2026-04-29-tech-fitness-gear.html" style="text-decoration: none; color: inherit;">Tech Fitness Gear Worth Buying</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 29, 2026</p>
-                    <p class="short-desc">Smartwatches, running trackers, and gadgets that actually improve workouts—no gimmicks, just data-driven tools for better performance.</p>
-                    <a href="blog/2026-04-29-tech-fitness-gear.html" class="cta" style="margin-top: auto;">Read More →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/61osRWOfgNL._SL1500_.jpg" alt="Outdoor Survival Essentials" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-04-29-outdoor-survival-essentials.html" style="text-decoration: none; color: inherit;">Outdoor Survival Essentials</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 29, 2026</p>
+ <p class="short-desc">Multitools, survival kits, and gear you can trust for hikes, camping, or emergencies. Compact, reliable picks tested for the trail.</p>
+ <a href="blog/2026-04-29-outdoor-survival-essentials.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
+ </div>
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/81jVjL7vP3L._AC_SL1500_.jpg" alt="Top Gifts for Home Enthusiasts" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="blog/2026-04-29-top-gifts-home.html" style="text-decoration: none; color: inherit;">Top Gifts for Home Enthusiasts</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 29, 2026</p>
-                    <p class="short-desc">Home enthusiast picks: PCB circuit board coasters, Deiss lemon zester, and Star Wars Darth Vader phone/controller holders.</p>
-                    <a href="blog/2026-04-29-top-gifts-home.html" class="cta" style="margin-top: auto;">Read More →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/616diPRG1AL._AC_SL1500_.jpg" alt="Tech Fitness Gear Worth Buying" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-04-29-tech-fitness-gear.html" style="text-decoration: none; color: inherit;">Tech Fitness Gear Worth Buying</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 29, 2026</p>
+ <p class="short-desc">Smartwatches, running trackers, and gadgets that actually improve workouts—no gimmicks, just data-driven tools for better performance.</p>
+ <a href="blog/2026-04-29-tech-fitness-gear.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
+ </div>
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/813LdJTDCGL._AC_SL1500_.jpg" alt="Batch 12: Newest Worth-It Picks" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="blog/2026-04-29-batch12-latest-picks.html" style="text-decoration: none; color: inherit;">Batch 12: Newest Worth-It Picks</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 29, 2026</p>
-                    <p class="short-desc">Batch 12 mix: Dumpster Fire challenge coin, Uno USB-C charger, freeze-dried emergency food, and practical picks for everyday use.</p>
-                    <a href="blog/2026-04-29-batch12-latest-picks.html" class="cta" style="margin-top: auto;">Read More →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/81jVjL7vP3L._AC_SL1500_.jpg" alt="Top Gifts for Home Enthusiasts" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-04-29-top-gifts-home.html" style="text-decoration: none; color: inherit;">Top Gifts for Home Enthusiasts</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 29, 2026</p>
+ <p class="short-desc">Home enthusiast picks: PCB circuit board coasters, Deiss lemon zester, and Star Wars Darth Vader phone/controller holders.</p>
+ <a href="blog/2026-04-29-top-gifts-home.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
+ </div>
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/713zZiMwgFL._AC_SL1500_.jpg" alt="Batch 13: Freshest Worth-It Picks" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="blog/2026-04-30-batch13-latest-picks.html" style="text-decoration: none; color: inherit;">Batch 13: Freshest Worth-It Picks</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 30, 2026</p>
-                    <p class="short-desc">Batch 13 lineup: Rechargeable spotlight flashlight, Klein Tools multi-bit screwdriver, and stress-relief squishy toys.</p>
-                    <a href="blog/2026-04-30-batch13-latest-picks.html" class="cta" style="margin-top: auto;">Read More →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/813LdJTDCGL._AC_SL1500_.jpg" alt="new arrivals: Newest Worth-It Picks" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-04-29-party-trail-everyday-picks.html" style="text-decoration: none; color: inherit;">Party & Trail Essentials: Summer Picks Worth Grabbing</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 29, 2026</p>
+ <p class="short-desc">new arrivals mix: Dumpster Fire challenge coin, Uno USB-C charger, freeze-dried emergency food, and practical picks for everyday use.</p>
+ <a href="blog/2026-04-29-party-trail-everyday-picks.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
+ </div>
 
 <div class="product-card blog-card">
-                <div class="image-wrapper">
-                    <img src="https://m.media-amazon.com/images/I/61c6VLGknJL._AC_SL1500_.jpg" alt="Batch 10: Latest Worth-It Picks" loading="lazy">
-                </div>
-                <div class="content">
-                    <h3><a href="blog/2026-04-29-batch10-latest-picks.html" style="text-decoration: none; color: inherit;">Batch 10: Latest Worth-It Picks</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 29, 2026</p>
-                    <p class="short-desc">Fresh grid picks: Red The Crab utensil rest, angled measuring cups, glass cookie jars, marble salt cellar, and more kitchen gadgets that solve real problems.</p>
-                    <a href="blog/2026-04-29-batch10-latest-picks.html" class="cta" style="margin-top: auto;">Read More →</a>
-                </div>
-            </div>
+ <div class="image-wrapper">
+ <img src="https://m.media-amazon.com/images/I/713zZiMwgFL._AC_SL1500_.jpg" alt="new arrivals: Freshest Worth-It Picks" loading="lazy">
+ </div>
+ <div class="content">
+ <h3><a href="blog/2026-04-30-tools-toys-and-treats.html" style="text-decoration: none; color: inherit;">Tools, Toys & Treats: Quirky Finds Worth a Look</a></h3>
+ <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">April 30, 2026</p>
+ <p class="short-desc">new arrivals lineup: Rechargeable spotlight flashlight, Klein Tools multi-bit screwdriver, and stress-relief squishy toys.</p>
+ <a href="blog/2026-04-30-tools-toys-and-treats.html" class="cta" style="margin-top: auto;">Read More →</a>
+ </div>
+ </div>
+
+
 
 </div>
 </section>
-    <footer style="text-align: center; padding: 40px 20px 30px; background: #1f2937; color: #aaa;">
-        <div style="margin-bottom: 18px;">
-            <a href="/" style="color: #ff9a56; text-decoration: none; margin: 0 10px;">Home</a>
-            <a href="/blog.html" style="color: #ff9a56; text-decoration: none; margin: 0 10px;">Blog</a>
-            <a href="/#products" style="color: #ff9a56; text-decoration: none; margin: 0 10px;">All Products</a>
-            <a href="/privacy.html" style="color: #ff9a56; text-decoration: none; margin: 0 10px;">Privacy</a>
-        </div>
-        <p>© 2026 WorthIt Goods. Honest picks, no hype.</p>
-        <p>As an Amazon Associate we earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of the product.</p>
-    <p style="font-size:0.8rem;color:#6b7280;margin:12px 0 0;">As an Amazon Associate we earn from qualifying purchases. Amazon pricing is not included in price tracking/graph. We do not issue alerts for any products through Amazon.</p></footer>
+ <footer style="text-align: center; padding: 40px 20px 30px; background: #1f2937; color: #aaa;">
+ <div style="margin-bottom: 18px;">
+ <a href="/" style="color: #ff9a56; text-decoration: none; margin: 0 10px;">Home</a>
+ <a href="/made-in-usa/" style="color: #ff9a56; text-decoration: none; margin: 0 10px;">Made in USA</a>
+ <a href="/about.html" style="color: #ff9a56; text-decoration: none; margin: 0 10px;">About</a>
+ <a href="/blog.html" style="color: #ff9a56; text-decoration: none; margin: 0 10px;">Blog</a>
+ <a href="/#products" style="color: #ff9a56; text-decoration: none; margin: 0 10px;">All Products</a>
+ <a href="/privacy.html" style="color: #ff9a56; text-decoration: none; margin: 0 10px;">Privacy</a>
+ </div>
+ <p>© 2026 WorthIt Goods. Honest picks, no hype.</p>
+ <p>As an Amazon Associate we earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of the product.</p>
+ <p style="font-size:0.8rem;color:#6b7280;margin:12px 0 0;">As an Amazon Associate we earn from qualifying purchases. Amazon pricing is not included in price tracking/graph. We do not issue alerts for any products through Amazon.</p></footer>
 
-    <script>
-    function getSelectedPrefs() {
-        const parts = [];
-        if (document.getElementById('prefPicks').checked) parts.push('picks');
-        if (document.getElementById('prefComparisons').checked) parts.push('comparisons');
-        return parts.length === 0 ? 'picks' : parts.join(',');  // default picks
-    }
+ <script>
+ function getSelectedPrefs() {
+ const parts = [];
+ if (document.getElementById('prefPicks').checked) parts.push('picks');
+ if (document.getElementById('prefComparisons').checked) parts.push('comparisons');
+ return parts.length === 0 ? 'picks' : parts.join(','); // default picks
+ }
 
-    function submitForm(formId, emailId, msgId, successCb) {
-        const form = document.getElementById(formId);
-        const email = document.getElementById(emailId).value;
-        const msg = document.getElementById(msgId);
-        const prefs = getSelectedPrefs();
-        msg.className = 'newsletter-msg';
-        msg.textContent = 'Subscribing...';
-        fetch('https://chipradar.io/api/worthitgoods/subscribe', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            body: 'email=' + encodeURIComponent(email)
-        })
-        .then(r => r.json())
-        .then(data => {
-            msg.className = 'newsletter-msg ' + (data.success ? 'success' : 'error');
-            msg.textContent = data.message;
-            if (data.success) {
-                document.getElementById(emailId).value = '';
-                if (successCb) successCb();
-            }
-        })
-        .catch(() => {
-            msg.className = 'newsletter-msg error';
-            msg.textContent = 'Something went wrong. Please try again later.';
-        });
-    }
+ function submitForm(formId, emailId, msgId, successCb) {
+ const form = document.getElementById(formId);
+ const email = document.getElementById(emailId).value;
+ const msg = document.getElementById(msgId);
+ const prefs = getSelectedPrefs();
+ msg.className = 'newsletter-msg';
+ msg.textContent = 'Subscribing...';
+ fetch('https://chipradar.io/api/worthitgoods/subscribe', {
+ method: 'POST',
+ headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+ body: 'email=' + encodeURIComponent(email)
+ })
+ .then(r => r.json())
+ .then(data => {
+ msg.className = 'newsletter-msg ' + (data.success ? 'success' : 'error');
+ msg.textContent = data.message;
+ if (data.success) {
+ document.getElementById(emailId).value = '';
+ if (successCb) successCb();
+ }
+ })
+ .catch(() => {
+ msg.className = 'newsletter-msg error';
+ msg.textContent = 'Something went wrong. Please try again later.';
+ });
+ }
 
-    document.getElementById('blogNewsletterForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        submitForm('blogNewsletterForm', 'blogNlEmail', 'blogNlMsg');
-    });
+ document.getElementById('blogNewsletterForm').addEventListener('submit', function(e) {
+ e.preventDefault();
+ submitForm('blogNewsletterForm', 'blogNlEmail', 'blogNlMsg');
+ });
 
-    document.getElementById('heroCtaForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        submitForm('heroCtaForm', 'heroCtaEmail', 'heroCtaMsg', function() {
-            // On success, scroll down to the newsletter card
-            document.getElementById('newsletter').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
-    });
+ document.getElementById('heroCtaForm').addEventListener('submit', function(e) {
+ e.preventDefault();
+ submitForm('heroCtaForm', 'heroCtaEmail', 'heroCtaMsg', function() {
+ // On success, scroll down to the newsletter card
+ document.getElementById('newsletter').scrollIntoView({ behavior: 'smooth', block: 'center' });
+ });
+ });
 
-    /* Scroll-based visibility: hide hero CTA when newsletter card is near */
-    const heroCta = document.getElementById('heroCta');
-    const nlSection = document.getElementById('newsletter');
-    if (heroCta && nlSection && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    heroCta.style.opacity = '0';
-                    heroCta.style.pointerEvents = 'none';
-                } else {
-                    heroCta.style.opacity = '1';
-                    heroCta.style.pointerEvents = 'auto';
-                }
-            });
-        }, { threshold: 0.1 });
-        observer.observe(nlSection);
-    }
-    /* ── Blog card-wide click: navigate to post ── */
-    document.querySelectorAll('.blog-card').forEach(function(card) {
-        card.addEventListener('click', function(e) {
-            // Don't navigate if clicking on the newsletter section
-            if (e.target.closest('.newsletter-section')) return;
-            const link = this.querySelector('h3 a, .cta');
-            if (link) {
-                window.location.href = link.getAttribute('href');
-            }
-        });
-        card.style.cursor = 'pointer';
-    });
-    </script>
+ /* Scroll-based visibility: hide hero CTA when newsletter card is near */
+ const heroCta = document.getElementById('heroCta');
+ const nlSection = document.getElementById('newsletter');
+ if (heroCta && nlSection && 'IntersectionObserver' in window) {
+ const observer = new IntersectionObserver(function(entries) {
+ entries.forEach(function(entry) {
+ if (entry.isIntersecting) {
+ heroCta.style.opacity = '0';
+ heroCta.style.pointerEvents = 'none';
+ } else {
+ heroCta.style.opacity = '1';
+ heroCta.style.pointerEvents = 'auto';
+ }
+ });
+ }, { threshold: 0.1 });
+ observer.observe(nlSection);
+ }
+ /* ── Blog card-wide click: navigate to post ── */
+ document.querySelectorAll('.blog-card').forEach(function(card) {
+ card.addEventListener('click', function(e) {
+ // Don't navigate if clicking on the newsletter section
+ if (e.target.closest('.newsletter-section')) return;
+ const link = this.querySelector('h3 a, .cta');
+ if (link) {
+ window.location.href = link.getAttribute('href');
+ }
+ });
+ card.style.cursor = 'pointer';
+ });
+ </script>
 
 <script src="/assets/exit-capture.js" defer></script>
 </body>

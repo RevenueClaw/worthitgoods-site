@@ -105,6 +105,15 @@ function sanitizePriceText(v) {
         .replace(/\b([Tt]he) the\b/g, '$1')
         .replace(/\b([Aa]) the\b(?= [a-z$])/g, '$1')
         .replace(/\b([Aa]) a\b/g, '$1')
+        // 2026-12-01: kill the mid-phrase collisions the old blind scrub baked into copy
+        // ("Which the current price on Amazon Sprayer…", "sub-the current price on…")
+        // and the orphan naked decimals ("(98.49)", "for 4.99", "charges 9.99").
+        .replace(/\bsub-? ?the current price on Amazon\b/gi, 'sub-budget')
+        .replace(/\b([A-Za-z])-the current price on Amazon\b/g, '$1-budget')
+        .replace(/\b([Ww]hich|[Ww]hat|[Hh]ow|[Oo]ne|[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|[Ss]ix|[Ss]even|[Ee]ight|[Nn]ine|[Tt]en|Both|Just|Only|Costs|charges)\s+the current price on Amazon\s+(?=[A-Z])/g, '$1 ')
+        .replace(/\bthe current price on Amazon\b/gi, 'the current Amazon price')
+        .replace(/\((?:was |now |only |just )?\d{1,4}(?:,\d{3})*\.\d{2}\)/g, '')
+        .replace(/\b([Ff]or|[Aa]t|[Uu]nder|[Jj]ust|[Oo]nly|[Cc]osts|[Cc]harges?)\s+\d{1,4}\.\d{2}\b/g, '$1 less')
         .replace(/ {2,}/g, ' ');
     if (!/\$\s?\d/.test(s)) return repair(s);
     // K/M magnitude tokens ($200K warranty) — consume the suffix so it can never strand.
@@ -122,9 +131,15 @@ function sanitizePriceText(v) {
         (m, art) => (art.charAt(0) === 'A' ? 'An affordable' : 'an affordable'));
     // Demonstrative + price: "this $28 gadget" -> "this budget-friendly gadget".
     s = s.replace(/\b([Tt]his|[Tt]hese|[Tt]hat|[Tt]hose)\s+\$\s?\d[\d,]*(?:\.\d{1,2})?(?=\s+[a-z])/g, '$1 budget-friendly');
+    // Parenthetical / magnitude-prefixed prices consume the whole token (no orphans).
+    s = s.replace(/\((?:was |now |only |just )?\$\s?\d[\d,]*(?:\.\d{1,2})?\)/gi, 'a budget price');
+    s = s.replace(/\bsub-\s?\$\s?\d[\d,]*(?:\.\d{1,2})?\b/gi, 'sub-budget');
+    s = s.replace(/\b([Ww]hich|[Ww]hat|[Oo]ne|[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|Both|Just|Only|Even)\s+\$\s?\d[\d,]*(?:\.\d{1,2})?(?=\s+[A-Za-z])/g, '$1');
     // Remaining bare prices (incl. "/mo" forms): neutral in-context phrase.
+    // 2026-12-01: phrase chosen so it can never read mid-noun-phrase and never
+    // reproduces the banned "the current price on Amazon" collision string.
     s = s.replace(/\$\s?\d[\d,]*(?:\.\d{1,2})?(?:\s*\/\s*(?:mo|month|yr|year))?/g,
-        'the current price on Amazon');
+        'the current Amazon price');
     return repair(s);
 }
 products.forEach(function (p) {
@@ -226,9 +241,13 @@ function asinFromUrl(url) {
     return m ? m[1] : '';
 }
 
-// v2026-12-01: direct tagged Amazon links (no /go/asin redirect; all URLs already carry affiliate tag).
+// Click rail 2026-11-24: CTAs route /go/asin/:asin → Pages Function logs wig_clicks → 301 → tagged Amazon URL.
+// 2026-12-01 RESTORE: the same-day "direct links" rewrite starved the live tracking rail
+// (PROJECTS.md money rail; functions/go/asin/[asin].js verified live — 301 with tag).
 function amzHref(u, name) {
     if (!u) return "https://www.amazon.com/s?k=" + encodeURIComponent(name || "gifts") + "&tag=worthitgoods-20";
+    const a = asinFromUrl(u);
+    if (a) return `/go/asin/${a}`;
     return u;
 }
 
@@ -755,7 +774,10 @@ const indexHTML = `<!DOCTYPE html>
         <a href="/" class="logo">WorthItGoods</a>
         <ul>
           <li><a href="/">Home</a></li>
+          <li><a href="/made-in-usa/">Made in USA</a></li>
           <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
         </ul>
       </nav>
     </header>

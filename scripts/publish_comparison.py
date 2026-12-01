@@ -35,6 +35,13 @@ def main():
     short_desc = sys.argv[4]
     image_url = sys.argv[5]
 
+    # 2026-12-01 date hygiene: internal ISO + EST publish-date gate. Future dates are
+    # staged to blog_scheduled/ (released by the 00:55 EST cron), never shown early.
+    sys.path.insert(0, str(Path(__file__).parent))
+    from blog_dates import parse_date, fmt_display, today_est
+    _iso = parse_date(date_str) or today_est()
+    _display_date = fmt_display(_iso)
+
     blog_path = REPO_ROOT / "blog.html"
     article_path = REPO_ROOT / "comparisons" / f"{slug}.html"
 
@@ -97,22 +104,17 @@ def main():
     print(f"✅ Card image resolves OK")
     # === END CARD IMAGE VALIDATION ===
 
-    # === TOPIC RECENCY CHECK (soft warning) ===
-    topic_keywords = set()
-    skip_words = {'the', 'a', 'an', 'and', 'or', 'for', 'that', 'this', 'with', 'under', 'over', 'is', 'are', 'not', 'but', 'vs', 'in', 'on', 'at', 'to', 'of', 'it', 'its'}
-    for word in title.lower().split():
-        word = word.strip("$₿\"'.,;:!?()[]")
-        if word not in skip_words and len(word) > 3:
-            topic_keywords.add(word)
+    # === TITLE-SIMILARITY GUARD (2026-12-01: >=0.80 token overlap = HARD reject) ===
+    from title_guard import max_overlap, strip_tags
     card_h3s = re.findall(r'<h3>.*?</h3>', html, re.S)
-    for card_h3 in card_h3s:
-        card_text = card_h3.lower()
-        matches = sum(1 for kw in topic_keywords if kw in card_text)
-        if matches >= 3:
-            print(f"⚠️  WARNING: Similar topic exists in another blog card!")
-            print(f"    Found {matches} shared keywords — possible duplicate topic.")
-            print(f"    Existing: {card_h3[:80]}...")
-    # === END TOPIC CHECK ===
+    _ov, _hit = max_overlap(title, [strip_tags(h) for h in card_h3s])
+    if _ov >= 0.80:
+        print(f"FATAL: blog title >=0.80 overlap with existing card: {_hit[:70]!r}")
+        print("    Duplicate roundup blocked — retitle/rethink the angle (title_guard.py).")
+        sys.exit(1)
+    if _ov >= 0.55:
+        print(f"⚠️  Title overlap {_ov:.2f} with existing card: {_hit[:70]!r}")
+    # === END TITLE GUARD ===
 
     # === DUPLICATE COMPARISON CHECK ===
     # Extract ASINs from this article and check if any pair has already
@@ -196,13 +198,19 @@ def main():
     # === END VALIDATION ===
 
     # Build the blog card
+    # 2026-12-01: scrub price-fragment artifacts out of card copy before it can bake in.
+    short_desc = re.sub(r"\((?:was |now |only |just )?\$?\d{1,4}(?:,\d{3})*\.\d{2}\)", "", short_desc, flags=re.I)
+    short_desc = re.sub(r"\bthe current price on Amazon\b", "the current Amazon price", short_desc, flags=re.I)
+    short_desc = re.sub(r"\b(for|at|under|just|only|costs|charges?)\s+\$?\d{1,4}\.\d{2}\b", r"\1 less", short_desc, flags=re.I)
+    short_desc = re.sub(r"\b(for|at|under|just|only|costs|charges?)\s+\$?\d[\d,]*\b", r"\1 a budget price", short_desc, flags=re.I)
+    short_desc = re.sub(r" {2,}", " ", short_desc).strip()
     card = f"""<div class="product-card blog-card">
                 <div class="image-wrapper">
                     <img src="{image_url}" alt="{title}" loading="lazy">
                 </div>
                 <div class="content">
                     <h3><a href="comparisons/{slug}.html" style="text-decoration: none; color: inherit;">{title}</a></h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">{date_str} · Comparison</p>
+                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">{_display_date} · Comparison</p>
                     <p class="short-desc">{short_desc}</p>
                     <a href="comparisons/{slug}.html" class="cta" style="margin-top: auto;">Read Comparison →</a>
                 </div>
@@ -218,15 +226,23 @@ def main():
             print("FATAL: Could not find product-grid tag in blog.html")
             sys.exit(1)
 
-    html = html.replace(insert_marker, insert_marker + card, 1)
+    if _iso > today_est():
+        sched_dir = REPO_ROOT / "blog_scheduled"
+        sched_dir.mkdir(exist_ok=True)
+        (sched_dir / f"{_iso}__{slug}.json").write_text(
+            json.dumps({"iso": _iso, "slug": slug, "card": card}))
+        print(f"⏳ Date-gated: card for '{title}' ({_iso}) saved to blog_scheduled/ — "
+              "the 00:55 EST cron releases it on its date")
+    else:
+        html = html.replace(insert_marker, insert_marker + card, 1)
 
-    # Enforce exactly 9 cards before newsletter
-    from enforce_blog_layout import enforce_9_cards_before_nl
-    html = enforce_9_cards_before_nl(html)
+        # Enforce exactly 9 cards before newsletter
+        from enforce_blog_layout import enforce_9_cards_before_nl
+        html = enforce_9_cards_before_nl(html)
 
-    with open(blog_path, 'w') as f:
-        f.write(html)
-    print(f"✅ blog.html updated with card for '{title}'")
+        with open(blog_path, 'w') as f:
+            f.write(html)
+        print(f"✅ blog.html updated with card for '{title}'")
 
     # v2026-11-23 guard: sync before building so a diverged/stale clone can never
     # rebuild + publish a retired link scheme (the /go shadowing bug class).
@@ -242,18 +258,18 @@ def main():
     except Exception as e:
         print(f"FATAL: cannot read generate-pages.js: {e}")
         sys.exit(1)
-    if "/go/asin/" in gen_src:
-        print("FATAL: generate-pages.js still emits retired /go/asin links; refusing to build/publish")
+    if "/go/asin/" not in gen_src:
+        print("FATAL: generate-pages.js lost the tracked /go/asin click-rail scheme (drift?); refusing to build/publish")
         sys.exit(1)
 
     # Build the site
     rc, out, err = run_cmd("bash build.sh")
     if rc != 0:
-        print(f"WARNING: Build returned exit code {rc}")
+        print(f"FATAL: build.sh returned exit code {rc} — a pipeline gate failed; NOT pushing")
         if err:
-            print(f"  Stderr: {err[:200]}")
-    else:
-        print(f"✅ Site built successfully")
+            print(f"  Stderr: {err[:300]}")
+        sys.exit(1)
+    print(f"✅ Site built successfully (all pipeline gates pass)")
 
     # v2026-11-23 post-build gate: never push a build containing dead link schemes
     idx_path = os.path.join(str(REPO_ROOT), "_site", "index.html")
@@ -262,8 +278,11 @@ def main():
     except Exception as e:
         print(f"FATAL: _site/index.html unreadable after build: {e}")
         sys.exit(1)
-    if "/go/asin" in idx_html:
-        print("FATAL: built _site contains retired /go/asin links; aborting before push")
+    if 'href="/go/asin/"' in idx_html:
+        print("FATAL: built _site contains empty-ASIN /go href; aborting before push")
+        sys.exit(1)
+    if 'vhicklegar' in idx_html or 'affiliateseoagent' in idx_html:
+        print("FATAL: built _site contains foreign affiliate tag; aborting before push")
         sys.exit(1)
 
     # Git: add, commit, push
@@ -295,9 +314,9 @@ def rebuild_and_push(slug):
     os.chdir(str(REPO_ROOT))
     rc, out, err = run_cmd("bash build.sh")
     if rc != 0:
-        print(f"WARNING: Build returned exit code {rc}")
-    else:
-        print(f"✅ Site rebuilt (idempotent update)")
+        print(f"FATAL: build.sh returned exit code {rc} — gate failed; NOT pushing")
+        sys.exit(1)
+    print(f"✅ Site rebuilt (idempotent update, gates pass)")
 
     run_cmd("git add -A")
     run_cmd(f'git commit -m "rebuild: {slug} [idempotent]"')

@@ -4,3 +4,13 @@
 worthitgoods.com/*  https://www.worthitgoods.com/:splat  301
 /media /press 301
 /rss.xml /feed.xml 301
+/blog/2026-04-29-batch10-latest-picks.html /blog/2026-04-29-party-trail-everyday-picks.html 301
+/blog/2026-04-29-batch12-latest-picks.html /blog/2026-04-29-party-trail-everyday-picks.html 301
+/blog/2026-04-30-batch13-latest-picks.html /blog/2026-04-30-tools-toys-and-treats.html 301
+/blog/2026-05-08-batch14-latest-picks.html /blog/2026-05-08-summer-gear-and-upgrades.html 301
+/blog/2026-08-02-outdoor-trail.html /blog/2026-10-11-outdoor-trail.html 301
+/blog/2026-08-02-outdoor-trail /blog/2026-10-11-outdoor-trail 301
+/blog/2026-07-26-gift-ideas.html /blog/2026-10-25-gift-ideas.html 301
+/blog/2026-07-26-gift-ideas /blog/2026-10-25-gift-ideas 301
+/blog/2026-06-21-batch-16-fathers-day.html /blog/2026-06-21-fathers-day-gifts.html 301
+/blog/2026-06-21-batch-16-fathers-day /blog/2026-06-21-fathers-day-gifts 301

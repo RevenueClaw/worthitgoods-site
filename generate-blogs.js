@@ -16,6 +16,15 @@ const batch12Prods = JSON.parse(fs.readFileSync('data/new_batch12.json', 'utf8')
 const batch13Prods = JSON.parse(fs.readFileSync('data/new_batch15.json', 'utf8'));
 const batch14Prods = JSON.parse(fs.readFileSync('data/new_batch14_readd.json', 'utf8'));
 
+// 2026-12-01: word-boundary-safe clip (no mid-word truncation) + banned-copy scrub.
+function clipW(s, n) {
+  s = String(s || '');
+  if (s.length <= n) return s;
+  const cut = s.slice(0, n);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > 20 ? cut.slice(0, sp) : cut) + '...';
+}
+
 const categorizeProduct = (title, blurb, desc) => {
   const text = (title + ' ' + (blurb || '') + ' ' + (desc || '')).toLowerCase();
   const t = title.toLowerCase();
@@ -50,7 +59,7 @@ const parseProductDetails = (p) => {
   let pros = `High quality, reliable performance.`;
   let cons = `Minor limitations in niche uses.`;
   let bestFor = `Everyday users and enthusiasts.`;
-  let short = (p.blurb || p.description || p.title).substring(0, 80) + '...';
+  let short = clipW(p.blurb || p.description || p.title, 80);
   let vs = `Better than typical alternatives in function and longevity.`;
 
   const whyMatch = desc.match(/Why It's Worth It[:\s]*([\s\S]*?)(?=Pros:|Cons:|Best for|\[Blurb|$)/i);
@@ -65,7 +74,7 @@ const parseProductDetails = (p) => {
   const bestMatch = desc.match(/Best for[:\s]*([\s\S]*?)(?=\.|\[Blurb|$)/i);
   if (bestMatch) bestFor = bestMatch[1].trim();
 
-  if (p.blurb) short = p.blurb.substring(0, 100) + (p.blurb.length > 100 ? '...' : '');
+  if (p.blurb) short = clipW(p.blurb, 100);
 
   return {
     name: p.title,
@@ -83,7 +92,7 @@ const parseProductDetails = (p) => {
 const parseBatchProduct = (p) => {
   return {
     name: p.title,
-    short: (p.blurb || p.description || p.title).substring(0, 100) + '...',
+    short: clipW(p.blurb || p.description || p.title, 100),
     why: p.description || 'Practical upgrade solving real problems with durability and value.',
     pros: 'Key strengths: durable build, versatile use.',
     cons: 'Potential drawbacks: size/weight, niche fit.',
@@ -96,10 +105,9 @@ const parseBatchProduct = (p) => {
 
 const categoryBlogs = [
 
-  { slug: '2026-05-08-batch14-latest-picks', title: 'Batch 14: Newest Worth-It Picks', heroSubtitle: 'Fresh drops: From kinetic sand toys to GaN chargers—gear that earns its spot.', category: 'batch14', desc: 'Batch 14: Kinetic Sand toys, emergency kits, GaN chargers, Ninja blenders, wood docks, UA duffles, Souper Cubes, Pi cases.', introPara1: "Toys to tech, kitchen to makers.", introPara2: "Fresh vetted variety.", introPara3: "Grab these gems." },
-  { slug: '2026-04-30-batch13-latest-picks', title: 'Batch 13: Freshest Worth-It Picks', heroSubtitle: 'Curated finds: Tools, toys, and treats sorted by actual usefulness.', category: 'batch13', desc: 'Batch 13: Flashlights, screwdrivers, squishy toys, slushie machines, Pi cases.', introPara1: "Quirky car/party/kitchen upgrades.", introPara2: "Instant fixes, laughs, clean.", introPara3: "Latest gems." },
-  { slug: '2026-04-29-batch12-latest-picks', title: 'Batch 12: Newest Worth-It Picks', heroSubtitle: 'Smart picks for parties, trails, and everyday life—vetted and ready.', category: 'batch12', desc: 'Batch 12: Wine glasses, coolers, coasters, sunglasses, zesters.', introPara1: "Fun/utility mix from recent drop.", introPara2: "Party prep, geek tables, trails.", introPara3: "Solid starters." },
-  { slug: '2026-04-29-batch10-latest-picks', title: 'Batch 10: Latest Worth-It Picks', heroSubtitle: 'Quality arrivals worth adding to cart—no fluff, just function.', category: 'batch10', desc: 'Fresh vetted kitchen/home gems.', introPara1: "New quality arrivals.", introPara2: "Highlights from batch.", introPara3: "Versatile essentials." },
+  { slug: '2026-05-08-summer-gear-and-upgrades', title: 'Summer Gear Refresh: Fast Chargers, Mess-Free Fun & Kitchen Wins', heroSubtitle: 'Fresh drops from kinetic sand toys to GaN chargers — gear that earns its spot.', category: 'batch14', desc: 'Kinetic Sand toys, emergency kits, GaN chargers, blenders, wood docks, duffels, freezer cubes, Pi cases.', introPara1: "Toys to tech, kitchen to makers.", introPara2: "Fresh vetted variety.", introPara3: "Grab these gems." },
+  { slug: '2026-04-30-tools-toys-and-treats', title: 'Tools, Toys & Treats: Quirky Finds Worth a Look', heroSubtitle: 'Curated finds: tools, toys, and treats sorted by actual usefulness.', category: 'batch13', desc: 'Flashlights, screwdrivers, squishy toys, slushie machines, Pi cases.', introPara1: "Quirky car/party/kitchen upgrades.", introPara2: "Instant fixes, laughs, clean.", introPara3: "Latest gems." },
+  { slug: '2026-04-29-party-trail-everyday-picks', title: 'Party & Trail Essentials: Summer Picks Worth Grabbing', heroSubtitle: 'Smart picks for parties, trails, and everyday life — vetted and ready.', category: 'batch12', desc: 'Wine glasses, coolers, coasters, sunglasses, zesters, and fresh kitchen/home arrivals.', introPara1: "Fun/utility mix from recent drops.", introPara2: "Party prep, geek tables, trails.", introPara3: "Solid starters." },
   { slug: '2026-04-29-best-kitchen-tools', title: 'Best Kitchen Tools Worth Buying in 2026', heroSubtitle: 'Durable, well-designed tools that make cooking less frustrating and more enjoyable.', category: 'kitchen', desc: 'Curated kitchen essentials for prep, storage, cleaning.', introPara1: "Frustrated by flimsy tools? Durable standouts here.", introPara2: "Ergonomic, easy-clean, chef-approved.", introPara3: "Transform your kitchen." },
   { slug: '2026-04-29-top-gifts-home', title: 'Top Home Gifts Worth Buying in 2026', heroSubtitle: "Thoughtful gifts that blend style with utility—something they'll actually use.", category: 'homegifts', desc: 'Decorative keepsakes, coasters, and home joys.', introPara1: "Gifts blending beauty and utility.", introPara2: "Handcrafted, practical picks.", introPara3: "Perfect for gifting." },
   { slug: '2026-04-29-tech-fitness-gear', title: 'Top Tech Fitness Gear in 2026', heroSubtitle: 'Smart wearables and gadgets that track progress without draining your wallet.', category: 'techfitness', desc: 'Wearables, lights, organizers—no subs.', introPara1: "Tech for data and motivation.", introPara2: "Long battery, intuitive.", introPara3: "Upgrade routine." },
@@ -113,13 +121,13 @@ categoryBlogs.forEach(blog => {
 
   if (blog.category === 'batch14') {
     catProds = batch14Prods.map(parseBatchProduct);
-    advice = `Batch 14 highlights: Kinetic Sand for kid creativity, Emergency Shart Kit for mishap prep, 100W GaN Charger for multi-device power, Ninja BlendPro for kitchen power, Wood Dock for desk org, UA Duffle for gym hauls, Souper Cubes for meal prep, GeeekPi Case for Pi projects. Playful to pro; mess-free, portable, durable.`;
+    advice = `What's inside: Kinetic Sand for kid creativity, Emergency kit for mishap prep, 100W GaN Charger for multi-device power, Ninja BlendPro for kitchen power, Wood Dock for desk org, UA Duffle for gym hauls, Souper Cubes for meal prep, GeeekPi Case for Pi projects. Playful to pro; mess-free, portable, durable.`;
   } else if (blog.category === 'batch13') {
     catProds = batch13Prods.slice(0, 5).map(parseBatchProduct);
-    advice = `Batch 13 showcases: Rechargeable Spotlight for outdoor adventures, Klein Tools Screwdriver for DIY, Squishy Toys for stress relief, Ninja SLUSHi for frozen treats, RETROFLAG Pi Case for retro gaming. Versatile fun/practical; compact, rechargeable.`;
+    advice = `What's inside: Rechargeable Spotlight for outdoor adventures, Klein Tools Screwdriver for DIY, Squishy Toys for stress relief, Ninja SLUSHi for frozen treats, RETROFLAG Pi Case for retro gaming. Versatile fun/practical; compact, rechargeable.`;
   } else if (blog.category === 'batch12' || blog.category === 'batch10') {
     catProds = batch12Prods.map(parseBatchProduct);
-    advice = `Batch 12 variety: Funny Stemless Wine Glass for parties, Coleman Cooler for trails, PCB Circuit Coasters for tech tables, Heat Wave Sunglasses for style, Deiss PRO Zester for chefs. Fun/utility mix; store dry, dishwasher ok.`;
+    advice = `What's inside: Funny Stemless Wine Glass for parties, Coleman Cooler for trails, PCB Circuit Coasters for tech tables, Heat Wave Sunglasses for style, Deiss PRO Zester for chefs. Fun/utility mix; store dry, dishwasher safe.`;
   } else {
     // Category-based blogs - skip Father's Day products (0-14) and batch products (15-37) without proper categories
     catProds = products

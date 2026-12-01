@@ -74,6 +74,8 @@ mkdir -p _site/api && cp api/deals.json _site/api/deals.json
 
 # Generate blogs
 node generate-blogs.js
+# Generated posts re-render raw $ from data JSON each build — scrub at build time
+python3 scripts/scrub_built_copy.py blog
 
 # Generate RSS feed
 node generate-rss.js
@@ -84,13 +86,26 @@ node generate-rss.js
 # Copy assets (css, images, etc.)
 cp -r assets _site/
 
+# ── Blog pipeline guards (2026-12-01 directive) ──
+# Future-date gate + ISO reverse-chron sort (cards dated > today EST move to
+# blog_scheduled/ and are released by the 00:55 EST cron, never shipped early)
+python3 scripts/gate_blog_dates.py || { echo "FATAL: blog date gate failed"; exit 1; }
 # Enforce exactly 9 cards before newsletter section
 python3 scripts/enforce_blog_layout.py blog.html
+# Unify header/footer nav on sources (Home · Made in USA · Blog · About · Privacy)
+python3 scripts/unify_nav.py blog.html blog comparisons
 
 # Copy blog
 mkdir -p _site/blog
 cp blog.html _site/
-cp blog/*.html _site/blog/
+TODAY_EST=$(TZ=America/New_York date +%Y-%m-%d)
+for f in blog/*.html; do
+  _d=$(basename "$f")
+  case "$_d" in custom-*) continue;; esac
+  _p="${_d:0:10}"
+  case "$_p" in 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]) [[ "$_p" > "$TODAY_EST" ]] && { echo "skip future copy: $_d"; continue; };; esac
+  cp "$f" "_site/blog/$_d"
+done
 
 # === Overlay with custom blog post (hand-crafted prose, real product images) ===
 cp blog/custom-5-kitchen-tools.html _site/blog/2026-07-08-5-kitchen-tools.html
@@ -118,11 +133,8 @@ fi
 # Blog overlay: 2026-07-19-home-office
 cp blog/custom-2026-07-19-home-office.html _site/blog/2026-07-19-home-office.html
 
-# Blog overlay: 2026-07-26-gift-ideas
-cp blog/custom-2026-07-26-gift-ideas.html _site/blog/2026-07-26-gift-ideas.html
-
-# Blog overlay: 2026-08-02-outdoor-trail
-cp blog/custom-2026-08-02-outdoor-trail.html _site/blog/2026-08-02-outdoor-trail.html
+# (2026-12-01 dedup: 2026-07-26-gift-ideas + 2026-08-02-outdoor-trail retired — 301 to the
+#  2026-10-25 / 2026-10-11 editions in _redirects; custom sources deleted from repo.)
 
 
 # Blog overlay: 2026-08-30-edc-pocket-gear
@@ -195,6 +207,9 @@ sed -i "s/XML_TODAY/$TODAY/g" _site/sitemap.xml
 for f in blog/*.html; do
   slug=$(basename "$f" .html)
   [[ $slug == custom-* ]] && continue
+  # date gate: future-dated posts never enter the sitemap early
+  _p="${slug:0:10}"
+  case "$_p" in 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]) [[ "$_p" > "${TODAY_EST:-$TODAY}" ]] && { echo "sitemap: defer future $slug"; continue; };; esac
   # Use git log for lastmod date, fall back to file mtime
   LASTMOD=$(git log -1 --format=%aI "$f" 2>/dev/null | head -c 10 || stat -c %y "$f" | head -c 10)
   printf '  <url><loc>https://www.worthitgoods.com/blog/%s</loc><priority>0.7</priority><lastmod>%s</lastmod></url>\n' "$slug" "${LASTMOD:-$TODAY}" >> _site/sitemap.xml
@@ -233,4 +248,10 @@ find _site -name '*.html' | wc -l | xargs -I{} echo "{} HTML pages built."
 # ── Gate 1 (2026-12-01): Made-in-USA collection + holiday conversion UI (date-gated) ──
 python3 scripts/build_made_in_usa.py || echo "WARN: build_made_in_usa failed"
 python3 scripts/holiday_ui_inject.py || echo "WARN: holiday_ui_inject failed"
+# ── Final pipeline gates (2026-12-01): unified nav on built output, title audit, copy lint ──
+python3 scripts/unify_nav.py _site _site/blog _site/comparisons _site/blog.html
+python3 scripts/scrub_built_copy.py _site/blog _site/blog.html
+python3 scripts/title_guard.py . || { echo "FATAL: duplicate blog titles (>=0.80 overlap)"; exit 1; }
+python3 scripts/blog_lint.py _site || { echo "FATAL: blog lint violations — build NOT deployable"; exit 1; }
+echo "PIPELINE GUARDS: date gate + title guard + copy lint all PASS"
 

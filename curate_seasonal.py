@@ -361,16 +361,37 @@ def is_duplicate(title):
 # blog date format for seasonal batches
 def _noprice(s):
     """Strip dollar figures from rendered prose — site doctrine: no cached/unstamped
-    prices in content (Amazon Associates timestamp rules + our own compliance pass)."""
+    prices in content (Amazon Associates timestamp rules + our own compliance pass).
+    2026-12-01: also kills orphan naked decimals ("(98.49)", "for 4.99") and the
+    mid-sentence "the current price on Amazon" collision artifact."""
     import re as _re
-    return _re.sub(r"\$\s?\d[\d,.]*\s?", "", str(s or ""))
+    t = str(s or "")
+    t = _re.sub(r"\b(under|for|at|to|just|only|around|about|costs?|charges?)\s+\$\s?\d[\d,.]*", r"\1 a budget price", t, flags=_re.I)
+    t = _re.sub(r"\bsub-?\s?\$\s?\d[\d,.]*", "sub-budget", t, flags=_re.I)
+    t = _re.sub(r"\$\s?\d[\d,.]*\s?", "", t)
+    t = _re.sub(r"\((?:was |now |only |just )?\d{1,4}(?:,\d{3})*\.\d{2}\)", "", t, flags=_re.I)
+    t = _re.sub(r"\b(for|at|under|to|was|just|only|around|about|costs|charges?)\s+\d{1,4}\.\d{2}\b", r"\1 less", t, flags=_re.I)
+    t = _re.sub(r"\bthe current price on Amazon\b", "the current Amazon price", t, flags=_re.I)
+    return _re.sub(r" {2,}", " ", t).strip()
+
+
+def _trunc_words(s, n=65):
+    """2026-12-01: word-boundary title truncation — never cut mid-word, <=n chars."""
+    s = str(s or "").strip()
+    if len(s) <= n:
+        return s
+    cut = s[:n]
+    sp = cut.rfind(" ")
+    if sp > 20:
+        cut = cut[:sp]
+    return cut.rstrip(" ,;:-|/&(") + "…"
 
 
 def generate_blog_post(theme_key, theme_data, products):
     """Generate an HTML blog post with improved pick-card format."""
     today = date.today()
     slug = f"{today}-seasonal-{theme_key}"
-    title = f"{theme_data['emoji']} {theme_data['label']} — WorthItGoods Picks"
+    title = f"{theme_data['emoji']} {theme_data['label']} — {today.strftime('%b %d')} Curated Picks"  # 2026-12-01: dated title kills same-theme collisions
     h1_title = f"{theme_data['emoji']} {theme_data['label']} Picks"
     og_title = f"{theme_data['label']} — {len(products)} Hand-Picked Picks"
 
@@ -389,25 +410,16 @@ def generate_blog_post(theme_key, theme_data, products):
         desc = _noprice((p.get('description') or '')[:200])
         img = p.get('image') or p.get('image_url', '')
 
-        # Rating display
+        # ToS 2026-12-01: no static star icons and no fabricated rating fallback on cards.
         rating_html = ''
-        if rating:
-            stars = '★' * int(round(float(rating)))
-            rev_text = f"{int(reviews):,}" if reviews else ''
-            rating_html = f'<span class="pick-rating"><span class="pick-stars">{stars}</span> {rating}</span>'
-        else:
-            rating_html = '<span class="pick-rating"><span class="pick-stars">★★★★★</span> 4.5+</span>'
 
         # Best-for tag from category or theme
         best_for = p.get('_best_for', 'Great gift idea')
 
         product_cards.append(f'''<div class="pick-card">
-    <img src="{img}" alt="{p['title'][:80]}" loading="lazy" class="pick-card-img">
+    <img src="{img}" alt="{_trunc_words(p['title'], 65)}" loading="lazy" class="pick-card-img">
     <div class="pick-card-body">
-        <div class="pick-card-meta">
-            {rating_html}
-        </div>
-        <h2>{p['title'][:90]}</h2>
+        <h2>{_trunc_words(p['title'], 65)}</h2>
         <p class="pick-quick-take">{blurb}</p>
         <p class="pick-body-text">{desc}</p>
         <ul class="pick-highlights">
@@ -462,7 +474,7 @@ def generate_blog_post(theme_key, theme_data, products):
 {css}
 </head>
 <body>
-<header><nav><a href="/" class="logo">WorthItGoods</a><ul><li><a href="/">Home</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/privacy.html">Privacy</a></li></ul></nav></header>
+<header><nav><a href="/" class="logo">WorthItGoods</a><ul><li><a href="/">Home</a></li><li><a href="/made-in-usa/">Made in USA</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/about.html">About</a></li><li><a href="/privacy.html">Privacy</a></li></ul></nav></header>
 <main class="container blog-post" style="max-width:800px;margin:0 auto;padding:2rem 1rem;">
 
 <h1 style="font-size:1.7em;margin:0 0 0.2em;line-height:1.2;">{h1_title}</h1>
@@ -698,14 +710,29 @@ def _add_blog_card(theme_key, theme_data, products):
         print("  blog card already present"); return
     img = next((x.get("image") for x in products if x.get("image")), "")
     label = f"{theme_data.get('emoji','')} {theme_data.get('label','Seasonal')}".strip()
+    post_title = f"{label} — {len(products)} Hand-Picked Worth-It Picks"
+    txt = blog_html.read_text()
+    # Title-similarity guard (2026-12-01): >=0.80 token overlap with an existing card = reject.
+    import sys as _sys
+    import re as _re2
+    _sys.path.insert(0, str(REPO_DIR / "scripts"))
+    try:
+        from title_guard import max_overlap, strip_tags
+        _ov, _hit = max_overlap(post_title, [strip_tags(h) for h in _re2.findall(r'<h3>.*?</h3>', txt, _re2.S)])
+        if _ov >= 0.80:
+            print(f"  blog card REJECTED by title guard (overlap {_ov:.2f} vs {_hit[:60]!r})"); return
+    except ImportError:
+        pass
     card = f"""<div class="product-card blog-card">
         <div class="image-wrapper"><img src="{img}" alt="{label} picks" loading="lazy" width="200" height="200"></div>
-        <h3><a href="blog/{slug}" style="text-decoration: none; color: inherit;">{label} — {len(products)} Hand-Picked Worth-It Picks</a></h3>
-        <p>{theme_data.get('tagline','Seasonal gear worth your money and time.')}</p>
-        <a href="blog/{slug}" class="cta" style="margin-top: auto;">Read More →</a>
+        <div class="content">
+            <h3><a href="blog/{slug}" style="text-decoration: none; color: inherit;">{post_title}</a></h3>
+            <p style="color: #666; font-size: 0.95rem; margin-bottom: 1rem;">{date.today():%B} {date.today():%d}, {date.today():%Y} · Seasonal</p>
+            <p class="short-desc">{theme_data.get('tagline','Seasonal gear worth your money and time.')}</p>
+            <a href="blog/{slug}" class="cta" style="margin-top: auto;">Read More →</a>
+        </div>
     </div>
     """
-    txt = blog_html.read_text()
     i = txt.find('<div class="product-card blog-card">')
     if i == -1:
         print("  blog-card anchor missing; skipped"); return
