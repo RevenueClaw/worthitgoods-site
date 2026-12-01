@@ -1,0 +1,30 @@
+# Worth It Goods (worthitgoods.com)
+
+Curated deal pages for everyday products — Amazon deals surfaced through our own
+click rail, with evergreen category hubs and seasonal landing pages. All prices are
+pulled from the product catalog at build/refresh time and change constantly; check
+each product page for the live price.
+
+## Categories (evergreen hubs)
+- General picks: https://worthitgoods.com/categories/general/
+- Kitchen: https://worthitgoods.com/categories/kitchen/
+- Electronics & desk tech: https://worthitgoods.com/categories/electronics/
+- Toys & Games: https://worthitgoods.com/categories/toys-games/
+- Health: https://worthitgoods.com/categories/health/
+- Automotive: https://worthitgoods.com/categories/automotive/
+- Outdoor & Travel: https://worthitgoods.com/categories/outdoor/
+- Seasonal landings + Deal of the Day: https://worthitgoods.com/
+
+## How outbound links work
+- Product CTAs route through https://worthitgoods.com/go/asin/<ASIN> which logs the
+  click and redirects to Amazon with our associate tag.
+- Affiliate disclosure: As an Amazon Associate we earn from qualifying purchases.
+  Prices/availability shown are subject to change on Amazon.
+
+## Content
+- Buying guides and product-milestone roundups: https://worthitgoods.com/blog/
+- Newsletter (opt-in, first Monday of month): linked from homepage
+
+## Sister properties
+- Live AI compute/API price telemetry: https://chipradar.io
+- Agent automation kits: https://shaynesailab.com
