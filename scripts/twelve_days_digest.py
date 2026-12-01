@@ -11,6 +11,7 @@ Usage:
   twelve_days_digest.py --fake-today 2026-12-15   # guard self-test override
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -77,27 +78,22 @@ def get_subscribers():
 
 
 def send_agentmail(to, subject, html):
-    key = None
-    for line in AGENTMAIL_ENV.read_text().splitlines():
-        m = re.match(r"^(?:AGENTMAIL_API_KEY|AM_KEY)=(.*)$", line.strip())
-        if m:
-            key = m.group(1).strip('"\'')
-    body = json.dumps({"from": SENDER, "to": [to], "subject": subject,
-                       "html": html}).encode()
-    req = urllib.request.Request("https://api.agentmail.to/v0/emails/send", data=body,
-                                 headers={"Authorization": "Bearer " + (key or ""),
-                                          "Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.status
-    except urllib.error.HTTPError as e:
-        # retry once from the proven fallback inbox
-        body = body.replace(SENDER.encode(), FALLBACK_SENDER.encode())
-        req = urllib.request.Request("https://api.agentmail.to/v0/emails/send", data=body,
-                                     headers={"Authorization": "Bearer " + (key or ""),
-                                              "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.status
+    if not os.environ.get("AGENTMAIL_API_KEY") and AGENTMAIL_ENV.exists():
+        for line in AGENTMAIL_ENV.read_text().splitlines():
+            m = re.match(r"^(?:AGENTMAIL_API_KEY|AM_KEY)=(.*)$", line.strip())
+            if m:
+                os.environ["AGENTMAIL_API_KEY"] = m.group(1).strip('"\'')
+    from agentmail import AgentMail
+    client = AgentMail()
+    last = None
+    for inbox in (SENDER, FALLBACK_SENDER):
+        try:
+            client.inboxes.messages.send(inbox_id=inbox, to=to, subject=subject, html=html)
+            print(f"sent via {inbox}")
+            return "OK"
+        except Exception as e:
+            last = e
+    raise last
 
 
 def main():
