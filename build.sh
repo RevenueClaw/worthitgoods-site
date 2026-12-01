@@ -152,6 +152,13 @@ cp blog/custom-2026-10-11-outdoor-trail.html _site/blog/2026-10-11-outdoor-trail
 # Blog overlay: 2026-10-25-gift-ideas
 cp blog/custom-2026-10-25-gift-ideas.html _site/blog/2026-10-25-gift-ideas.html
 
+# ── Layer-6 (2026-12-01): budget/recipient hub pages + roundup enrichment ──
+# hubs are linked from nav + sitemap → must exist before deploy
+python3 scripts/build_hubs.py || { echo "FATAL: hub pages build failed"; exit 1; }
+# stored roundup posts (pick-card articles): at-a-glance matrix, anchors, ownership
+# verdicts, USA callout, smart pairings (idempotent, marker-guarded)
+python3 scripts/roundup_enrich.py _site || echo "WARN: roundup enrich failed (non-fatal)"
+
 # Copy privacy page
 cp unsubscribe.html _site/
 cp privacy.html _site/
@@ -203,6 +210,11 @@ cat > _site/sitemap.xml << 'XML_EOF'
 XML_EOF
 
 sed -i "s/XML_TODAY/$TODAY/g" _site/sitemap.xml
+
+# ── Layer-6 hub pages in sitemap (2026-12-01) ──
+for _hub in under-25 under-50 gifts-for-him gifts-for-her; do
+  printf '  <url><loc>https://www.worthitgoods.com/%s/</loc><priority>0.8</priority><lastmod>%s</lastmod></url>\n' "$_hub" "$TODAY" >> _site/sitemap.xml
+done
 
 for f in blog/*.html; do
   slug=$(basename "$f" .html)

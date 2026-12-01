@@ -387,6 +387,37 @@ def _trunc_words(s, n=65):
     return cut.rstrip(" ,;:-|/&(") + "…"
 
 
+import html as _html_mod
+
+
+def _esc(s):
+    return _html_mod.escape(str(s or ""))
+
+
+_NOTES = None
+
+
+def _notes_cache():
+    """ASIN -> ownership verdicts (data/durability_notes.json, Layer-6 item 2)."""
+    global _NOTES
+    if _NOTES is None:
+        try:
+            _NOTES = json.loads((REPO_DIR / "data" / "durability_notes.json").read_text())
+        except Exception:
+            _NOTES = {}
+    return _NOTES
+
+
+def _durability_html(p, asin):
+    d = p.get("durability") or (_notes_cache().get(asin) if asin else None) or {}
+    if not (d.get("lifespan") or d.get("wears")):
+        return ""
+    return ('<div class="verdict-box"><h4>Durability &amp; Ownership Verdict</h4>'
+            f'<p><strong>Expected lifespan:</strong> {_esc(d.get("lifespan") or "Depends on use.")}</p>'
+            f'<p><strong>What wears out first:</strong> {_esc(d.get("wears") or "Check recent reviews.")}</p>'
+            f'<p><strong>Repairability / warranty:</strong> {_esc(d.get("repair") or "Confirm terms on the live listing.")}</p></div>')
+
+
 def generate_blog_post(theme_key, theme_data, products):
     """Generate an HTML blog post with improved pick-card format."""
     today = date.today()
@@ -397,7 +428,8 @@ def generate_blog_post(theme_key, theme_data, products):
 
     # Build product cards in the improved pick-card format
     product_cards = []
-    for p in products:
+    matrix_rows = []
+    for _ci, p in enumerate(products):
         asin = ''
         url = p.get('affiliate_url', '')
         import re as _re
@@ -415,13 +447,15 @@ def generate_blog_post(theme_key, theme_data, products):
 
         # Best-for tag from category or theme
         best_for = p.get('_best_for', 'Great gift idea')
+        matrix_rows.append((p['title'], best_for, f"/go/asin/{asin}" if asin else url))
 
         product_cards.append(f'''<div class="pick-card">
-    <img src="{img}" alt="{_trunc_words(p['title'], 65)}" loading="lazy" class="pick-card-img">
+    <img src="{img}" id="pick-{_ci + 1}" alt="{_trunc_words(p['title'], 65)}" loading="lazy" class="pick-card-img">
     <div class="pick-card-body">
         <h2>{_trunc_words(p['title'], 65)}</h2>
         <p class="pick-quick-take">{blurb}</p>
         <p class="pick-body-text">{desc}</p>
+        {_durability_html(p, asin)}
         <ul class="pick-highlights">
             <li>Verified rating{'s' if reviews and int(reviews) > 500 else ''} — {'{:,}'.format(int(reviews)) if reviews else 'real reviews'}</li>
             <li>Hand-picked for the {theme_data['label'].lower()} season</li>
@@ -454,7 +488,41 @@ def generate_blog_post(theme_key, theme_data, products):
 .pick-cta:hover { background:#e55a2b }
 .pick-disclaimer { text-align:center;font-size:.75rem;color:#9ca3af;margin-top:4px }
 @media(max-width:600px){.pick-card-body{padding:0 1rem 1.2rem}.pick-card h2{font-size:1.15rem}.pick-card-meta{font-size:.82rem}}
+/* Layer-6 (2026-12-01): at-a-glance matrix, ownership verdict, USA callout, smart pairing */
+main.blog-post{max-width:720px}
+.at-a-glance.pick-matrix{max-width:720px;margin:0 auto 2.2rem;overflow-x:auto}
+.at-a-glance.pick-matrix h2{font-size:1.25rem;margin:0 0 .6rem}
+.at-a-glance.pick-matrix table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
+.at-a-glance.pick-matrix th{background:#f8f9fa;text-align:left;padding:.55rem .8rem;color:#374151}
+.at-a-glance.pick-matrix td{padding:.55rem .8rem;border-top:1px solid #f0f0f0}
+.at-a-glance.pick-matrix a{color:#16a34a;text-decoration:none;font-weight:600}
+.verdict-box{margin:.7rem 0;background:#f8fafc;border-left:4px solid #ff6b35;border-radius:0 10px 10px 0;padding:.7rem 1rem}
+.verdict-box h4{margin:0 0 .35rem;font-size:.95rem;color:#1a1a1a}
+.verdict-box p{margin:.15rem 0;font-size:.86rem;line-height:1.5;color:#374151}
+.usa-callout{margin:2rem 0;border:1px solid #d1fae5;background:#f0fdf4;border-radius:12px;padding:.9rem 1.2rem}
+.usa-callout h4{margin:0 0 .3rem;font-size:1rem;color:#166534}
+.usa-callout p{margin:0;font-size:.9rem;line-height:1.55;color:#374151}
+.smart-pair{margin:.5rem 0 0;font-size:.82rem}
+.smart-pair a{color:#16a34a;text-decoration:none;font-weight:600}
+.pick-card-img{height:260px;object-fit:contain;background:#fff}
 </style>'''
+    matrix_html = ''
+    if len(matrix_rows) >= 4:
+        _rows = "".join(
+            f'<tr><td><a href="#pick-{i + 1}">{_esc(_trunc_words(t, 58))}</a></td>'
+            f'<td>{_esc(_trunc_words(b, 60))}</td>'
+            f'<td><a href="{u}" rel="nofollow sponsored" target="_blank">See it →</a></td></tr>'
+            for i, (t, b, u) in enumerate(matrix_rows))
+        matrix_html = ('<div class="at-a-glance pick-matrix"><h2>⚡ At a Glance</h2><table>'
+                       '<tr><th>Pick</th><th>Best For</th><th>Action</th></tr>' + _rows + '</table></div>')
+    _hay = f"{theme_key} {theme_data.get('label','')} {theme_data.get('description','')}".lower()
+    usa_html = ''
+    if any(k in _hay for k in ('tool', 'kitchen', 'outdoor', 'camp', 'survival', 'edc', 'everyday carry', 'home')):
+        usa_html = ('<div class="usa-callout"><h4>🇺🇸 Built in the USA Alternative</h4>'
+                    '<p>Want this category sourced from American factories? Our '
+                    '<a href="/made-in-usa/" style="color:#166534;font-weight:700">Made-in-USA collection</a> lists '
+                    'verified US-made everyday goods — and every new verified find goes out in the weekly '
+                    'American-Made Roundup (<a href="/newsletter.html" style="color:#166534;font-weight:700">subscribe free</a>).</p></div>')
 
     content = f'''<!DOCTYPE html>
 <html lang="en">
@@ -475,14 +543,16 @@ def generate_blog_post(theme_key, theme_data, products):
 </head>
 <body>
 <header><nav><a href="/" class="logo">WorthItGoods</a><ul><li><a href="/">Home</a></li><li><a href="/made-in-usa/">Made in USA</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/about.html">About</a></li><li><a href="/privacy.html">Privacy</a></li></ul></nav></header>
-<main class="container blog-post" style="max-width:800px;margin:0 auto;padding:2rem 1rem;">
+<main class="container blog-post" style="max-width:720px;margin:0 auto;padding:2rem 1rem;">
 
 <h1 style="font-size:1.7em;margin:0 0 0.2em;line-height:1.2;">{h1_title}</h1>
 <p class="subtitle" style="color:#666;margin:0.5em 0 1.3em;line-height:1.55;">{theme_data['description']} — <strong>{len(products)} picks</strong>, curated {today.strftime('%b %d, %Y')}.</p>
 <p style="font-size:.92rem;color:#888;margin:0 0 2rem;line-height:1.5;">📌 <strong>Pinterest-ready:</strong> save this guide and share it — every product image links back here.</p>
+{matrix_html}
 
 {"\\n".join(product_cards)}
 
+{usa_html}
 <div class="section-header" style="max-width:650px;margin:0 auto 2rem;">
 <h2>Why You Can Trust These Picks</h2>
 <p>We don\'t take payments for placement. Every product on WorthItGoods is chosen because <em>we</em> would buy it. We check ratings, read reviews, and look for the hidden gems that most people scroll past. Every item on this page has been verified with real Amazon ratings — no placeholders, no guesses.</p>
@@ -751,8 +821,11 @@ def _describe(products):
     info = "\n".join(f"PRODUCT {i}: {p['title'][:90]}" for i, p in enumerate(products))
     prompt = ("You are writing product copy for WorthItGoods.com, an honest curation site. "
               "Voice: direct, slightly irreverent, no hype, contractions. For each product return "
-              "BLURB (under 15 words) and DESCRIPTION (2-4 sentences, under 60 words, why it's worth it). "
-              "Format EXACTLY:\nPRODUCT [i]:\nBLURB: ...\nDESCRIPTION: ...\n---\n" + info)
+              "BLURB (under 15 words), DESCRIPTION (2-4 sentences, under 60 words, why it's worth it), "
+              "and an OWNERSHIP verdict: LIFESPAN (typical expected lifespan of THIS product type, hedged), "
+              "WEARS (the part most likely to fail first), REPAIR (repairability/warranty reality — "
+              "'check the listing' when unknown). No dollar figures, no invented test claims. "
+              "Format EXACTLY:\nPRODUCT [i]:\nBLURB: ...\nDESCRIPTION: ...\nLIFESPAN: ...\nWEARS: ...\nREPAIR: ...\n---\n" + info)
     try:
         import urllib.request
         req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions",
@@ -769,7 +842,13 @@ def _describe(products):
             m = _re.match(r"BLURB:\s*(.+)", line)
             if m and idx is not None and idx < len(products): products[idx]["blurb"] = m.group(1).strip(); continue
             m = _re.match(r"DESCRIPTION:\s*(.+)", line)
-            if m and idx is not None and idx < len(products): products[idx]["description"] = m.group(1).strip()
+            if m and idx is not None and idx < len(products): products[idx]["description"] = m.group(1).strip(); continue
+            m = _re.match(r"LIFESPAN:\s*(.+)", line)
+            if m and idx is not None and idx < len(products): products[idx].setdefault("durability", {})["lifespan"] = m.group(1).strip()[:130]; continue
+            m = _re.match(r"WEARS:\s*(.+)", line)
+            if m and idx is not None and idx < len(products): products[idx].setdefault("durability", {})["wears"] = m.group(1).strip()[:130]; continue
+            m = _re.match(r"REPAIR:\s*(.+)", line)
+            if m and idx is not None and idx < len(products): products[idx].setdefault("durability", {})["repair"] = m.group(1).strip()[:130]
         n = sum(1 for p in products if "(edit me" not in str(p.get("description", "")))
         print(f"  auto-described {n}/{len(products)} products")
     except Exception as e:

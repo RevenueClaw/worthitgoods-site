@@ -30,7 +30,7 @@ COLLISION = [
 ORPHAN = re.compile(r"\((?:was |now |only |just )?\$?\d{1,4}(?:,\d{3})*\.\d{2}\)", re.I)
 ORPHAN2 = re.compile(r"\b(for|at|under|around|about|costs|charges?|charging)\s+\$?\d{1,4}\.\d{2}\b(?!\s*(?:%|stars?|out of|/|x\b|W\b|oz|lb|kg|sq|cm|mm|mi))", re.I)
 STARS = re.compile(r"★{2,}|pick-stars")
-DOLLAR = re.compile(r"\$\s?\d")
+DOLLAR = re.compile(r"(?i)(?<!under )(?<!sub-)\$\s?\d")
 BATCH = re.compile(r"\bbatch[- ]?\d+\b", re.I)
 FOREIGN = re.compile(r"vhicklegar|affiliateseoagent")
 CARD_DATE = re.compile(
@@ -49,7 +49,9 @@ def main():
     def add(f, msg):
         errors.append(f"{f}: {msg}")
 
-    strict_files = [root / "blog.html"] + sorted((root / "blog").glob("*.html"))
+    strict_files = ([root / "blog.html"] + sorted((root / "blog").glob("*.html"))
+                    + [root / s / "index.html" for s in
+                       ("under-25", "under-50", "gifts-for-him", "gifts-for-her")])
     for f in strict_files:
         if not f.exists():
             continue

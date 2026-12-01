@@ -25,6 +25,28 @@ function clipW(s, n) {
   return (sp > 20 ? cut.slice(0, sp) : cut) + '...';
 }
 
+// Layer-6 (2026-12-01): ownership verdict notes + tracked /go/asin rail + summary matrix
+let DUR_NOTES = {};
+try { DUR_NOTES = JSON.parse(fs.readFileSync('data/durability_notes.json', 'utf8')); } catch (e) {}
+function asinOf(u) { const m = String(u || '').match(/\/dp\/([A-Z0-9]{10})/); return m ? m[1] : ''; }
+function goUrl(u) { const a = asinOf(u); return a ? '/go/asin/' + a : u; }
+function escA(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function verdictHtml(p) {
+  const d = DUR_NOTES[asinOf(p.affurl)] || {};
+  if (!d.lifespan && !d.wears) return '';
+  return `<div class="verdict-box"><h4>Durability &amp; Ownership Verdict</h4><p><strong>Expected lifespan:</strong> ${escA(d.lifespan || 'Depends on use \u2014 see the listing.')}</p><p><strong>What wears out first:</strong> ${escA(d.wears || 'Check recent reviews.')}</p><p><strong>Repairability / warranty:</strong> ${escA(d.repair || 'Confirm warranty terms on the live listing.')}</p></div>`;
+}
+function matrixHtml(list) {
+  if (!list || list.length < 4) return '';
+  const rows = list.map((p, i) => `<tr><td><a href="#pick-${i + 1}">${clipW(p.name, 58)}</a></td><td>${clipW(p.bestFor || 'Everyday use', 60)}</td><td><a class="matrix-cta" href="${goUrl(p.affurl)}" rel="nofollow sponsored" target="_blank">See it \u2192</a></td></tr>`).join('');
+  return `<div class="pick-matrix"><h2>\u26A1 At a Glance</h2><table><tr><th>Pick</th><th>Best For</th><th>Action</th></tr>${rows}</table></div>`;
+}
+function usaCallout(slug) {
+  return /(kitchen|outdoor|survival|tools|hardware|pocket|edc|trail)/.test(String(slug || ''))
+    ? `<div class="usa-callout"><h4>\uD83C\uDDFA\uD83C\uDDF8 Built in the USA Alternative</h4><p>Want this category sourced from American factories? Browse our <a href="/made-in-usa/">Made-in-USA collection</a> \u2014 verified origins, no hype \u2014 and get 2\u20135 new verified finds in the <a href="/newsletter.html">weekly American-Made Roundup</a>.</p></div>`
+    : '';
+}
+
 const categorizeProduct = (title, blurb, desc) => {
   const text = (title + ' ' + (blurb || '') + ' ' + (desc || '')).toLowerCase();
   const t = title.toLowerCase();
@@ -184,6 +206,20 @@ categoryBlogs.forEach(blog => {
     <style>
         /* ── Mobile Responsive for Blog Posts ── */
         @media (max-width: 640px) {
+.pick-matrix { max-width:650px;margin:0 auto 2rem;overflow-x:auto }
+.pick-matrix h2 { font-size:1.3rem;margin:0 0 .6rem }
+.pick-matrix table { width:100%;border-collapse:collapse;font-size:.9rem;background:#fff;border:1px solid #e5e7eb;border-radius:10px }
+.pick-matrix th { background:#f8f9fa;text-align:left;padding:.5rem .7rem;color:#374151 }
+.pick-matrix td { padding:.5rem .7rem;border-top:1px solid #f0f0f0 }
+.pick-matrix a { color:#16a34a;text-decoration:none;font-weight:600 }
+.matrix-cta { color:#ff6b35!important }
+.verdict-box { margin:.7rem 0;background:#f8fafc;border-left:4px solid #ff6b35;border-radius:0 10px 10px 0;padding:.65rem .9rem }
+.verdict-box h4 { margin:0 0 .3rem;font-size:.95rem }
+.verdict-box p { margin:.15rem 0;font-size:.85rem;line-height:1.5;color:#374151 }
+.usa-callout { max-width:720px;margin:2rem auto;border:1px solid #d1fae5;background:#f0fdf4;border-radius:12px;padding:.9rem 1.2rem }
+.usa-callout h4 { margin:0 0 .3rem;font-size:1rem;color:#166534 }
+.usa-callout p { margin:0;font-size:.9rem;line-height:1.55;color:#374151 }
+.usa-callout a { color:#166534;font-weight:700 }
             .product-highlight { padding: 1rem !important; margin-left: 0.5rem !important; margin-right: 0.5rem !important; }
             .product-highlight div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; gap: 1rem !important; }
             .section-header { padding: 1rem !important; margin-left: 0.5rem !important; margin-right: 0.5rem !important; }
@@ -205,9 +241,10 @@ ${blog.heroSubtitle ? `<p style="font-size:1.2em;opacity:0.9;margin-top:0.5rem;"
 <h2 style="margin-top:0;font-size:1.35rem;color:#1a1a1a;margin-bottom:0.8rem;">Introduction</h2>
 <p style="line-height:1.75;font-size:1.05rem;color:#333;margin-bottom:0.8rem;">${intro}</p>
 </div>
-<h2>Top Picks</h2>
-${catProds.map(p => `
-<section class="product-highlight" style="max-width:650px;margin:0 auto 2.5rem auto;padding:1.5rem;border:1px solid #ddd;border-radius:12px;background:#fafafa;box-shadow:0 4px 12px rgba(0,0,0,.05);">
+<h2 id="top-picks">Top Picks</h2>
+${matrixHtml(catProds)}
+${catProds.map((p, _pi) => `
+<section id="pick-${_pi + 1}" class="product-highlight" style="max-width:650px;margin:0 auto 2.5rem auto;padding:1.5rem;border:1px solid #ddd;border-radius:12px;background:#fafafa;box-shadow:0 4px 12px rgba(0,0,0,.05);">
 ${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" style="max-width:100%;max-height:280px;height:auto;object-fit:contain;display:block;margin:0 auto 1.5rem;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,.1);">` : ''}
 <h2>${p.name}</h2>
 <p class="short" style="font-size:1.1em;font-style:italic;color:#555;margin-bottom:1.5rem;">${p.short}</p>
@@ -225,9 +262,10 @@ ${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" style="max-wid
 </div>
 <h4>Best For</h4>
 <p style="line-height:1.6;font-weight:500;margin-bottom:1rem;">${p.bestFor}</p>
+${verdictHtml(p)}
 <h4>Vs Alternatives</h4>
 <p style="line-height:1.6;">${p.vs}</p>
-<a href="${p.affurl}" target="_blank" class="cta" style="display:inline-block;padding:1rem 2rem;background:#ff6b35;color:white;text-decoration:none;border-radius:8px;font-weight:bold;margin-top:1rem;">Shop on Amazon →</a>
+<a href="${goUrl(p.affurl)}" target="_blank" class="cta" style="display:inline-block;padding:1rem 2rem;background:#ff6b35;color:white;text-decoration:none;border-radius:8px;font-weight:bold;margin-top:1rem;">Shop on Amazon \u2192</a>
 </section>
 `).join('')}
 <div style="max-width:650px;margin:3rem auto 0;padding:1.5rem 2rem;background:linear-gradient(135deg,#f8f9fa,#f0f0f0);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.04);">

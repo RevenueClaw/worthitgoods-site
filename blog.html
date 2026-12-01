@@ -33,9 +33,21 @@
  border-radius: 8px;
  }
  .blog-card .image-wrapper {
- background: #f8f9fa;
+ background: #ffffff;
  padding: 1rem;
+ aspect-ratio: 1 / 1;
+ min-height: 200px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
  }
+ /* Layer-6 (2026-12-01): blog category filter pills */
+ .blog-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 0 0 22px; }
+ .bpill { padding: 8px 18px; border-radius: 999px; border: 1.5px solid #e5e7eb; background: #fff; color: #374151; font-size: .88rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
+ .bpill:hover { border-color: #ff9a56; color: #ff6b6b; }
+ .bpill.bon { background: linear-gradient(135deg,#ff9a56,#ff6b6b); color: #fff; border-color: transparent; }
+ .bpill-static { font-size: .85rem; color: #6b7280; margin-left: 6px; }
+ .bpill-static a { color: #16a34a; text-decoration: none; font-weight: 600; }
  .newsletter-section {
  background: white;
  border-radius: 20px;
@@ -201,6 +213,13 @@
  <div class="section-header">
  <h2>Latest Posts</h2>
  <p>Newest guides and gear picks at the top.</p>
+ </div>
+<div class="blog-pills" id="blogPills">
+  <button class="bpill bon" data-f="all">All</button>
+  <button class="bpill" data-f="guide">Guides</button>
+  <button class="bpill" data-f="comparison">Comparisons</button>
+  <button class="bpill" data-f="seasonal">Seasonal</button>
+  <span class="bpill-static">More picks: <a href="/under-25/">Under $25</a> · <a href="/under-50/">Under $50</a> · <a href="/gifts-for-him/">For Him</a> · <a href="/gifts-for-her/">For Her</a> · <a href="/made-in-usa/">Made in USA</a></span>
  </div>
  <div class="product-grid">
 <div class="product-card blog-card">
@@ -881,6 +900,22 @@
  card.style.cursor = 'pointer';
  });
  </script>
+<script>
+// Layer-6 (2026-12-01): /blog/ category filter pills
+(function(){
+ var pills=document.querySelectorAll('#blogPills .bpill');
+ var cards=document.querySelectorAll('.product-grid .blog-card');
+ pills.forEach(function(btn){btn.addEventListener('click',function(){
+  pills.forEach(function(b){b.classList.remove('bon')});btn.classList.add('bon');
+  var f=btn.dataset.f;
+  cards.forEach(function(c){
+   var a=c.getAttribute('data-cat')||((c.querySelector('a')||{}).getAttribute?c.querySelector('a').getAttribute('href'):'')||'';
+   var kind=/comparisons\//.test(a)?'comparison':(/seasonal/.test(a)?'seasonal':'guide');
+   c.style.display=(f==='all'||f===kind)?'':'none';
+  });
+ });});
+})();
+</script>
 
 </body>
 </html>
