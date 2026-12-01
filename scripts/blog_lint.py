@@ -31,6 +31,7 @@ ORPHAN = re.compile(r"\((?:was |now |only |just )?\$?\d{1,4}(?:,\d{3})*\.\d{2}\)
 ORPHAN2 = re.compile(r"\b(for|at|under|around|about|costs|charges?|charging)\s+\$?\d{1,4}\.\d{2}\b(?!\s*(?:%|stars?|out of|/|x\b|W\b|oz|lb|kg|sq|cm|mm|mi))", re.I)
 STARS = re.compile(r"★{2,}|pick-stars")
 DOLLAR = re.compile(r"(?i)(?<!under )(?<!sub-)\$\s?\d")
+SEARCH_URL = re.compile(r"amazon\.com/s\?k=", re.I)
 BATCH = re.compile(r"\bbatch[- ]?\d+\b", re.I)
 FOREIGN = re.compile(r"vhicklegar|affiliateseoagent")
 CARD_DATE = re.compile(
@@ -97,6 +98,12 @@ def main():
             m = rx.search(t)
             if m:
                 add(f, f"collision price phrase -> {m.group(0)[:50]!r}")
+    # made-in-usa: zero search URLs allowed (Layer-7 2026-12-01)
+    miu = root / "made-in-usa" / "index.html"
+    if miu.exists():
+        t = body(miu.read_text(errors="ignore"))
+        for m in SEARCH_URL.finditer(t):
+            add(miu, f"Amazon search URL on /made-in-usa/ -> {m.group(0)[:60]!r}")
 
     for f in root.rglob("*.html"):
         t = f.read_text(errors="ignore")

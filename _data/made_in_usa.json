@@ -19,7 +19,13 @@
    "price_class": "budget",
    "search_query": "Lodge 10.25 pre-seasoned cast iron skillet",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\"",
+   "asin": "B00006JSUA",
+   "affiliate_url": "https://www.amazon.com/dp/B00006JSUA?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/41lHERKWzHL._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B00006JSUA?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Lodge Pre-Seasoned Cast Iron Skillet, PFAS-Free, 10.25 Inches | Non-Toxic & Naturally Non-Stick Cast Iron Pan, Compatibl",
+   "availability": "IN_STOCK"
   },
   {
    "id": "estwing-framing-hammer",
@@ -38,7 +44,13 @@
    "price_class": "mid",
    "search_query": "Estwing E3-22P framing hammer",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"tools\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"tools\"",
+   "asin": "B0000224V9",
+   "affiliate_url": "https://www.amazon.com/dp/B0000224V9?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/31QtZl8dNoL._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B0000224V9?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "ESTWING Framing Hammer, 22oz Long Handle Straight Rip, Milled Face, E3-22SM | Made in USA, Rip Claw Versatility, Milled ",
+   "availability": "IN_STOCK"
   },
   {
    "id": "channellock-6c",
@@ -56,7 +68,13 @@
    "price_class": "budget",
    "search_query": "Channellock 6C long nose pliers",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"tools\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"tools\"",
+   "asin": "B000189GN8",
+   "affiliate_url": "https://www.amazon.com/dp/B000189GN8?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/31CTBTxiDcL._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B000189GN8?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Channellock 3026 6-Inch Long Nose Plier Blue, 6-Inch No Cutter",
+   "availability": "IN_STOCK"
   },
   {
    "id": "buck-110",
@@ -74,7 +92,13 @@
    "price_class": "mid",
    "search_query": "Buck 110 folding hunter made in USA",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"tools\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"tools\"",
+   "asin": "B000EHYZKK",
+   "affiliate_url": "https://www.amazon.com/dp/B000EHYZKK?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/31UPtx22l3L._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B000EHYZKK?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Buck Knives 110 Folding Hunter Knife with Sheath, Ebony & Brass, 7.2 oz | 3-3/4\" Clip Point 420HC Steel Blade, Lockback ",
+   "availability": "IN_STOCK"
   },
   {
    "id": "zippo-classic",
@@ -93,7 +117,13 @@
    "price_class": "budget",
    "search_query": "Zippo classic brushed chrome",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"everyday\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"everyday\"",
+   "asin": "B001E5FLT0",
+   "affiliate_url": "https://www.amazon.com/dp/B001E5FLT0?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/41MPUbK3ngL._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B001E5FLT0?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Zippo Classic Brushed Chrome Pocket Lighter - Windproof & Refillable Flip-Top Metal Lighter - Everyday Use Pocket Lighte",
+   "availability": "IN_STOCK"
   },
   {
    "id": "darntough-crew",
@@ -111,7 +141,13 @@
    "price_class": "premium",
    "search_query": "Darn Tough merino crew socks",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"apparel\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"apparel\"",
+   "asin": "B01AC4CUII",
+   "affiliate_url": "https://www.amazon.com/dp/B01AC4CUII?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/515g+H7lZSS._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B01AC4CUII?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Darn Tough (Style #1466) Men's Merino Wool Hiker Micro Crew Cushion Socks (as1, alpha, l, regular, regular, Charcoal)",
+   "availability": "IN_STOCK"
   },
   {
    "id": "wrightsock-coolmesh",
@@ -129,7 +165,13 @@
    "price_class": "mid",
    "search_query": "Wrightsock CoolMesh II crew",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"apparel\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"apparel\"",
+   "asin": "B0059H37FE",
+   "affiliate_url": "https://www.amazon.com/dp/B0059H37FE?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/31G8JuAeWfL._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B0059H37FE?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Wrightsock CoolMesh II Crew Running Socks | Double Layer Socks | Lightweight design delivers breathable comfort with rec",
+   "availability": "IN_STOCK"
   },
   {
    "id": "redwing-8111",
@@ -148,7 +190,13 @@
    "price_class": "premium",
    "search_query": "Red Wing 8111 Iron Ranger",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"footwear\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"footwear\"",
+   "asin": "B001IOLGI2",
+   "affiliate_url": "https://www.amazon.com/dp/B001IOLGI2?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/31urfte313L._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B001IOLGI2?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Red Wing Shoes Heritage Iron Ranger 8111 Men Boot, Amber, 9 D | Medium (D), Amber Harness Leather, Full Grain Oiled, Goo",
+   "availability": "IN_STOCK"
   },
   {
    "id": "fieldnotes-original",
@@ -166,7 +214,13 @@
    "price_class": "budget",
    "search_query": "Field Notes original memo books",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"stationery\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"stationery\"",
+   "asin": "B0034KD9EW",
+   "affiliate_url": "https://www.amazon.com/dp/B0034KD9EW?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/31kg0XR6b0L._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B0034KD9EW?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Field Notes: Original Kraft 3-Pack - Plain Paper Memo Books - Blank 48 Page Pocket Notebooks - 3.5\" x 5.5\"",
+   "availability": "IN_STOCK_SCARCE"
   },
   {
    "id": "nalgene-wide-32",
@@ -184,7 +238,13 @@
    "price_class": "budget",
    "search_query": "Nalgene wide mouth 32 oz made in USA",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"everyday\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"everyday\"",
+   "asin": "B0B9T4KCV7",
+   "affiliate_url": "https://www.amazon.com/dp/B0B9T4KCV7?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/31k-kMFzY3L._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B0B9T4KCV7?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Nalgene 32 oz Wide Mouth Water Bottle, Gray w/ Black Lid | BPA-Free, Durable & Lightweight, Leak Proof, Dishwasher Safe,",
+   "availability": "IN_STOCK"
   },
   {
    "id": "ball-quart-12",
@@ -202,7 +262,13 @@
    "price_class": "budget",
    "search_query": "Ball mason jars quart 12 pack",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\"",
+   "asin": "B0756KHJWH",
+   "affiliate_url": "https://www.amazon.com/dp/B0756KHJWH?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/31IjCLExKnL._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B0756KHJWH?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Ball Regular Mouth Quart 12 Pieces Jars (32oz) Made in USA, Clear",
+   "availability": "IN_STOCK"
   },
   {
    "id": "libman-1865",
@@ -221,7 +287,13 @@
    "price_class": "budget",
    "search_query": "Libman 1865 broom made in USA",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"home\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"home\"",
+   "asin": "B07NPQMFRV",
+   "affiliate_url": "https://www.amazon.com/dp/B07NPQMFRV?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/31DwjAlStwL._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B07NPQMFRV?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Lehman's Authentic Corn House Brooms, Handcrafted, Traditional Brooms for Sweeping, Cleaning and Dusting, Durable, Made ",
+   "availability": "IN_STOCK"
   },
   {
    "id": "bunn-grb",
@@ -240,7 +312,13 @@
    "price_class": "premium",
    "search_query": "Bunn GRB Velocity 12 cup",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\"",
+   "asin": "B000FFRZ26",
+   "affiliate_url": "https://www.amazon.com/dp/B000FFRZ26?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/414K65iKv3L._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B000FFRZ26?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "BUNN GRB Velocity Brew 10-Cup Home Coffee Brewer, Black",
+   "availability": "IN_STOCK"
   },
   {
    "id": "vitamix-5200",
@@ -259,7 +337,13 @@
    "price_class": "premium",
    "search_query": "Vitamix 5200",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\"",
+   "asin": "B008H4SLV6",
+   "affiliate_url": "https://www.amazon.com/dp/B008H4SLV6?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/31pCllcsKFL._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B008H4SLV6?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "Vitamix 5200 Professional-Grade Blender, 64 oz. Container, Black | Countertop Blender for Smoothies, Soups, Frozen Drink",
+   "availability": "IN_STOCK"
   },
   {
    "id": "kitchenaid-artisan",
@@ -278,7 +362,13 @@
    "price_class": "premium",
    "search_query": "KitchenAid Artisan 5 quart",
    "origin_flag": "US",
-   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\""
+   "card_attrs": "data-origin=\"US\" data-cat=\"kitchen\"",
+   "asin": "B00007G309",
+   "affiliate_url": "https://www.amazon.com/dp/B00007G309?tag=worthitgoods-20",
+   "image": "https://m.media-amazon.com/images/I/41BsmUfuEKL._SL500_.jpg",
+   "detail_page_url": "https://www.amazon.com/dp/B00007G309?tag=worthitgoods-20&linkCode=osi&th=1&psc=1",
+   "search_response_title": "KitchenAid Artisan, 5-Qt Tilt Head Stand Mixer, KSM150PS, Almond Cream | Includes Pouring Shield for Mess-Free Mixing, 1",
+   "availability": "IN_STOCK"
   }
  ]
 }

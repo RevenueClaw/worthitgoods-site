@@ -262,7 +262,7 @@ python3 scripts/build_made_in_usa.py || echo "WARN: build_made_in_usa failed"
 python3 scripts/holiday_ui_inject.py || echo "WARN: holiday_ui_inject failed"
 # ── Final pipeline gates (2026-12-01): unified nav on built output, title audit, copy lint ──
 python3 scripts/unify_nav.py _site _site/blog _site/comparisons _site/blog.html
-python3 scripts/scrub_built_copy.py _site/blog _site/blog.html
+python3 scripts/scrub_built_copy.py _site/blog _site/blog.html _site/index.html
 python3 scripts/title_guard.py . || { echo "FATAL: duplicate blog titles (>=0.80 overlap)"; exit 1; }
 python3 scripts/blog_lint.py _site || { echo "FATAL: blog lint violations — build NOT deployable"; exit 1; }
 echo "PIPELINE GUARDS: date gate + title guard + copy lint all PASS"
