@@ -1,22 +1,50 @@
 {
-  "generated_at": "2026-11-01T15:00:08.826925+00:00",
+  "generated_at": "2026-12-01T15:00:09.695695+00:00",
   "report": {
-    "total_products": 380,
-    "unique_asins_found": 266,
-    "already_compared": 257,
-    "remaining_candidates": 4,
+    "total_products": 554,
+    "unique_asins_found": 387,
+    "already_compared": 306,
+    "remaining_candidates": 43,
     "by_category": {
-      "kitchen": 1,
+      "kitchen": 12,
       "car care": 1,
-      "electronics": 2,
-      "outdoor": 0,
-      "health": 0,
-      "tools": 0,
+      "electronics": 18,
+      "outdoor": 4,
+      "health": 2,
+      "tools": 6,
       "home": 0
     },
-    "existing_comparison_pairs": 322
+    "existing_comparison_pairs": 349
   },
   "candidates": [
+    {
+      "asin": "B0B9GGFNLB",
+      "title": "AFunCrafter Cord Organizer Kitchen Appliances, Wrap Holder for Stand Mixer, Cable Keeper Hook Clip Electric Wire Hider, ",
+      "price": 7.99,
+      "category": "kitchen",
+      "url": "https://www.amazon.com/dp/B0B9GGFNLB?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B000VB6M3W",
+      "title": "Amco 2-in-1 8.8-Inch Aluminum Squeezer - Comfortable Juicing for Strain-Free Experience, Kitchen Gadget for Juicing Lemo",
+      "price": 21.99,
+      "category": "kitchen",
+      "url": "https://www.amazon.com/dp/B000VB6M3W?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B094QHMHBM",
+      "title": "Empune Extra Large Cutting Board, 20\" Bamboo Cutting Boards for Kitchen | Heavy Duty Wood Cutting Board with Juice Groov",
+      "price": 29.98,
+      "category": "kitchen",
+      "url": "https://www.amazon.com/dp/B094QHMHBM?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B000KSCEH4",
+      "title": "Gerber Gear Paraframe Mini Pocket Knife, 2.2\" Fine Edge Small EDC Folding Knife with Safety Lock for Everyday Carry, Gif",
+      "price": 15.82,
+      "category": "kitchen",
+      "url": "https://www.amazon.com/dp/B000KSCEH4?tag=worthitgoods-20"
+    },
     {
       "asin": "B0BRNDZBDY",
       "title": "Kitchen Gadgets Set 6 Pieces, Outdoor Camping Glamping Essentials",
@@ -25,11 +53,88 @@
       "url": "https://www.amazon.com/dp/B0BRNDZBDY?tag=worthitgoods-20"
     },
     {
-      "asin": "B08H57SN7G",
-      "title": "Pink Car Emergency Kit",
-      "price": null,
+      "asin": "B00C0QJWAQ",
+      "title": "KitchenAid 7 Speed Hand Mixer, KHM7210, White | 7 Speeds, Pro whisk attachment, Stainless Steel Turbo Beater II, lockabl",
+      "price": 74.99,
+      "category": "kitchen",
+      "url": "https://www.amazon.com/dp/B00C0QJWAQ?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B09YQ4C9KR",
+      "title": "Ourokhome Meat Chopper and Potato Masher, Heat Resistant Nylon Ground Beef Smasher for Hamburger, 5 Curved Blades Nonsti",
+      "price": 7.99,
+      "category": "kitchen",
+      "url": "https://www.amazon.com/dp/B09YQ4C9KR?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B09ZLT4FZJ",
+      "title": "Pyrex Deep (9x13\") Glass Baking Dish with Lid, Deep Casserole Dish | Preheated oven, freezer & microwave safe",
+      "price": 27.99,
+      "category": "kitchen",
+      "url": "https://www.amazon.com/dp/B09ZLT4FZJ?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0B6HLRF7G",
+      "title": "Rerdeim 5Pcs Putty Knife, Set, 1\" 2\" 3\" 4\" 5\" Scraper, Spackle Knife, Paint Scraper, Scraper Tool, No Rusting, Perfect F",
+      "price": 8.98,
+      "category": "kitchen",
+      "url": "https://www.amazon.com/dp/B0B6HLRF7G?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0CGL6H1F7",
+      "title": "Silicone Spatula Set,5 Piece Food Grade Rubber Spatulas,Multicolor",
+      "price": 6.99,
+      "category": "kitchen",
+      "url": "https://www.amazon.com/dp/B0CGL6H1F7?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0FNN9LGJD",
+      "title": "Stainless Steel Turkey Baster, 6 Piece Set, Thanksgiving Essentials & Gifts | Heavy Duty, Include 1 Baster for Cooking, ",
+      "price": 0.0,
+      "category": "kitchen",
+      "url": "https://www.amazon.com/dp/B0FNN9LGJD?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B08JLB2PQ2",
+      "title": "Walfos Silicone Trivet Mats - 4 Heat Resistant Pot Holders, Multipurpose Non-Slip Hot Pads for Kitchen Potholders, Hot D",
+      "price": 9.99,
+      "category": "kitchen",
+      "url": "https://www.amazon.com/dp/B08JLB2PQ2?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B07WD5462C",
+      "title": "OXO Good Grips Keyboard & Screen Deep Cleaning Set | Office Supplies, Computer Cleaning Set, Microfiber Cloth and Brush,",
+      "price": 14.99,
       "category": "car care",
-      "url": "https://www.amazon.com/dp/B08H57SN7G?coliid=IUHG6FRS3A9ZS&colid=300RVEMPRMDH&th=1&linkCode=ll2&tag=worthitgoods-20&linkId=a5feb8c7040823704354458c807c162f&language=en_US&ref_=as_li_ss_tl"
+      "url": "https://www.amazon.com/dp/B07WD5462C?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0FSZ61H24",
+      "title": "9X6ft Fabric Elegant Dessert Display Set, White Ceramic Cake Stands, Multi-Tiered Party Serving Platters for Events, Wed",
+      "price": 0.0,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B0FSZ61H24?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B08JXZSQ3Y",
+      "title": "Aokeo Microphone Isolation Shield, Foldable Mic Shield with Triple Sound Insulation, Reflection Filter with 3/8\" and 5/8",
+      "price": 39.99,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B08JXZSQ3Y?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B07L3Q7Y4F",
+      "title": "APPS2Car Magnetic Phone Mount for Car, Dashboard & Windshield Suction Cup | Telescopic Arm, Metal Plate Required for All",
+      "price": 18.99,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B07L3Q7Y4F?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0995JWCHF",
+      "title": "Bluetooth Beanie Headphones Hat Unique Tech Gifts Stocking Stuffer",
+      "price": 23.91,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B0995JWCHF?tag=worthitgoods-20"
     },
     {
       "asin": "B0F1ZY5QNL",
@@ -39,11 +144,179 @@
       "url": "https://www.amazon.com/dp/B0F1ZY5QNL?tag=worthitgoods-20"
     },
     {
-      "asin": "B0GK93SXHV",
-      "title": "Lamicall Gooseneck Tablet Holder for Bed, Unique Tapered Flexible Arm",
-      "price": 25.97,
+      "asin": "B0DFLNL3XM",
+      "title": "INIU 45W Fast Charging Portable Charger, 40% Smaller 10000mAh with Detachable Cable, Flight-Safe Travel Power Bank, USB ",
+      "price": 22.49,
       "category": "electronics",
-      "url": "https://www.amazon.com/dp/B0GK93SXHV?tag=worthitgoods-20"
+      "url": "https://www.amazon.com/dp/B0DFLNL3XM?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B07T6FNLQV",
+      "title": "LC-dolida Sleep Headphones, 3D Sleep Mask Bluetooth Wireless Music Eye Mask, Sleeping Headphones for Side Sleepers Sleep",
+      "price": 0.0,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B07T6FNLQV?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B01AVTQ1D4",
+      "title": "Le Chateau Large Elegant Crystal Wine Decanter with Built-in Aerator | 100% Lead-free Crystal Glass Red Wine Decanter, A",
+      "price": 59.99,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B01AVTQ1D4?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0F217D84G",
+      "title": "Mzmaxy Cable Management, 25'' Cable Management Under Desk, Cable Tray",
+      "price": 23.99,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B0F217D84G?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0C3L93F2Q",
+      "title": "Nelko P21 Label Maker Machine with Tape, Bluetooth Label Printer, White | Creative App & Multiple Templates, Inkless Pri",
+      "price": 16.98,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B0C3L93F2Q?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B00PY05VMS",
+      "title": "Nostalgia Tabletop Indoor Electric S'mores Maker - Smores Kit With Marshmallow Roasting Sticks and 4 Trays for Graham Cr",
+      "price": 23.99,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B00PY05VMS?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0744DM3Y3",
+      "title": "OMOTON Adjustable Cell Phone Stand, Aluminum Desktop Cellphone Stand with Anti-Slip Base and Convenient Charging Port, F",
+      "price": 9.99,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B0744DM3Y3?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B07HPFF3KC",
+      "title": "Piper Computer Kit: Award-Winning, STEAM Learning, with Raspberry Pi, Drag-n-Drop Coding, StoryMode, Games, Python, and ",
+      "price": 0.0,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B07HPFF3KC?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0HMNRVX71",
+      "title": "Solinder Creative Lip Shape Landline, Eyecatching Telephone | Durable ABS material, Unique design, Ideal for gifts, Attr",
+      "price": 0.0,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B0HMNRVX71?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B000SKHSRU",
+      "title": "Stylophone The Original Pocket Electronic Synthesizer | Synth Musical Instrument | Synthesizer Keyboard | Stylophone Ins",
+      "price": 39.95,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B000SKHSRU?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0DTVC7WH2",
+      "title": "ToteScan Intelligent QR Labels for Organization/Moving/Storage (45 Unique Labels, 2.5\"x3\") Multi-Color (red/Green/Blue/Y",
+      "price": 12.95,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B0DTVC7WH2?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0DFWL6JNV",
+      "title": "Uniwolk Book Lovers Gifts BookLamp - 5 Color Lights, 1200mah Battery, Foldable Paper Lamp as Book Decor & Accessories, H",
+      "price": 0.0,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B0DFWL6JNV?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B07SYPLVTG",
+      "title": "YOUDENOVA Hanging Closet Organizer and Storage, 6-Shelf Closet Hanging Storage Shelves, Grey",
+      "price": 15.98,
+      "category": "electronics",
+      "url": "https://www.amazon.com/dp/B07SYPLVTG?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0039PV1QK",
+      "title": "Dorcy 150 Lumen LED Flashlight, Yellow | Floats",
+      "price": 9.99,
+      "category": "outdoor",
+      "url": "https://www.amazon.com/dp/B0039PV1QK?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B07GCHLDWR",
+      "title": "Electric Dual Arc Lighter Mens Stocking Stuffers Camping Gadgets Gifts Men",
+      "price": 8.99,
+      "category": "outdoor",
+      "url": "https://www.amazon.com/dp/B07GCHLDWR?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B075WNJGCQ",
+      "title": "Monocular Telescope High Power 8x42 Monoculars Scope Compact Waterproof Fogproof Shockproof with Hand Strap for Adults K",
+      "price": 35.99,
+      "category": "outdoor",
+      "url": "https://www.amazon.com/dp/B075WNJGCQ?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B01BI9TTAI",
+      "title": "Streamlight 44945 Super Siege 1,100-Lumen USB Rechargeable Lantern, Yellow | 1,100 lumens; USB rechargeable capable; mul",
+      "price": 149.99,
+      "category": "outdoor",
+      "url": "https://www.amazon.com/dp/B01BI9TTAI?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0DB794BKQ",
+      "title": "Mini First Aid Kit - 150 Piece Small Waterproof Hard Shell Medical Kit",
+      "price": 8.99,
+      "category": "health",
+      "url": "https://www.amazon.com/dp/B0DB794BKQ?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B004H89KFC",
+      "title": "Repel 100 Mosquito & Insect Repellent 4 Oz, 98% DEET",
+      "price": 7.48,
+      "category": "health",
+      "url": "https://www.amazon.com/dp/B004H89KFC?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B0DHP8WXMF",
+      "title": "8V Cordless Drill Set, 132-Piece Home Tool Set for DIY & Home Improvement",
+      "price": 0.0,
+      "category": "tools",
+      "url": "https://www.amazon.com/dp/B0DHP8WXMF?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B07B9W1R1L",
+      "title": "Duratool BPSTL10406-D00197 D00197 25PC Mini Tool Kit Set",
+      "price": 11.99,
+      "category": "tools",
+      "url": "https://www.amazon.com/dp/B07B9W1R1L?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B09B9XNRKV",
+      "title": "Eva Solo Salad Spinner, Green Tool | Danish Design & Functionality",
+      "price": 41.95,
+      "category": "tools",
+      "url": "https://www.amazon.com/dp/B09B9XNRKV?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B08QW7K1JJ",
+      "title": "Klein Tools RT250 GFCI Outlet Tester with LCD Display, Electric Voltage Tester for Standard 3-Wire 120V Electrical Recep",
+      "price": 16.0,
+      "category": "tools",
+      "url": "https://www.amazon.com/dp/B08QW7K1JJ?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B01M7PSUX3",
+      "title": "SE 30-Inch Telescopic Magnetic Pick-Up Tools with 15-lb Pull Capacity, 2-Pack - Extendable Stainless Steel Shaft, Cushio",
+      "price": 12.99,
+      "category": "tools",
+      "url": "https://www.amazon.com/dp/B01M7PSUX3?tag=worthitgoods-20"
+    },
+    {
+      "asin": "B08SGM6F79",
+      "title": "STREBITO Electronics Precision Screwdriver Sets 142-Piece with 120 Bits",
+      "price": 25.19,
+      "category": "tools",
+      "url": "https://www.amazon.com/dp/B08SGM6F79?tag=worthitgoods-20"
     }
   ]
 }

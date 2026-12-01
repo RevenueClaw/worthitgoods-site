@@ -1,20 +1,20 @@
 {
- "date": "2026-11-24 18:21 UTC",
- "results": [
-  {
-   "name": "IndexNow",
-   "status": 200,
-   "reason": "ok"
-  },
-  {
-   "name": "Yandex",
-   "status": 502,
-   "reason": "Bad Gateway"
-  },
-  {
-   "name": "Seznam (Czech)",
-   "status": 404,
-   "reason": "Not Found"
-  }
- ]
+  "date": "2026-12-01 05:19 UTC",
+  "results": [
+    {
+      "name": "IndexNow",
+      "status": 200,
+      "reason": "ok"
+    },
+    {
+      "name": "Yandex",
+      "status": 200,
+      "reason": "ok"
+    },
+    {
+      "name": "Seznam (Czech)",
+      "status": 502,
+      "reason": "Bad Gateway"
+    }
+  ]
 }
