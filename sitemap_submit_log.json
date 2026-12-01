@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01 05:19 UTC",
+  "date": "2026-12-01 15:03 UTC",
   "results": [
     {
       "name": "IndexNow",
@@ -13,8 +13,8 @@
     },
     {
       "name": "Seznam (Czech)",
-      "status": 502,
-      "reason": "Bad Gateway"
+      "status": 404,
+      "reason": "Not Found"
     }
   ]
 }

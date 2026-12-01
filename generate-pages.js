@@ -226,12 +226,9 @@ function asinFromUrl(url) {
     return m ? m[1] : '';
 }
 
-// v2026-11-23: direct tagged Amazon links (bypasses the legacy /go/* Worker
-// route, which only understood ?asin= query URLs and 400'd the path scheme).
+// v2026-12-01: direct tagged Amazon links (no /go/asin redirect; all URLs already carry affiliate tag).
 function amzHref(u, name) {
     if (!u) return "https://www.amazon.com/s?k=" + encodeURIComponent(name || "gifts") + "&tag=worthitgoods-20";
-    const a = asinFromUrl(u);
-    if (a) return `/go/asin/${a}`;
     return u;
 }
 
