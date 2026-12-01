@@ -22,18 +22,26 @@ export async function onRequest(context) {
     }
     const upstream = await fetch("https://chipradar.io/api/worthitgoods/subscribe", {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      // v4.87-era relay requires a site Origin; this function IS the site's
+      // own edge, so present worthitgoods.com explicitly (RUN-B 2026-12-01).
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Origin": "https://worthitgoods.com",
+        "Referer": "https://worthitgoods.com/",
+      },
       body: "email=" + encodeURIComponent(email),
     });
     const body = await upstream.text();
     let parsed; try { parsed = JSON.parse(body); } catch { parsed = { success: upstream.ok }; }
     if (upstream.ok) return json({ success: true, message: parsed.message || "You are subscribed! We will keep you posted." });
     if (upstream.status === 422 || upstream.status === 400) return json({ success: false, message: "Please enter a valid email address." }, 400);
+    if (upstream.status === 403)
+      return json({ success: false, message: parsed.message || "Please subscribe from our site pages." }, 400);
     if (upstream.status === 429) return json({ success: false, message: parsed.message || "Too many signups right now — please try again in an hour." }, 429);
     console.error("newsletter proxy upstream", upstream.status, body.slice(0, 200));
-    return json({ success: false, message: parsed.message || "Something went wrong. Please try again later." }, 502);
+    return json({ success: false, message: parsed.message || "Something went wrong. Please try again later." }, 500);
   } catch (err) {
     console.error("newsletter proxy error", err);
-    return json({ success: false, message: "Something went wrong. Please try again later." }, 502);
+    return json({ success: false, message: "Something went wrong. Please try again later." }, 500);
   }
 }

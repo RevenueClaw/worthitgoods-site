@@ -773,6 +773,7 @@ const indexHTML = `<!DOCTYPE html>
                 <input type="email" id="heroWigEmail" placeholder="your@email.com" required aria-label="Email address" style="flex:1;padding:13px 18px;border:2px solid rgba(255,255,255,0.65);border-radius:10px;font-size:0.95rem;outline:none;font-family:inherit;color:#1f2937;">
                 <button type="submit" style="padding:13px 22px;border:none;border-radius:10px;background:#fff;color:#ff6b6b;font-weight:700;font-size:0.95rem;cursor:pointer;font-family:inherit;white-space:nowrap;">Get the Worth-It List</button>
             </form>
+            <label style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:0.85rem;color:rgba(255,255,255,0.92);cursor:pointer;"><input type="checkbox" id="heroWigAmMade" style="width:15px;height:15px;accent-color:#fff;"> 🇺🇸 Email me the American-Made Roundup (2–5 verified USA-made finds/week)</label>
             <div id="heroWigMsg" role="status" style="font-size:0.95rem;margin-top:6px;font-weight:600;"></div>
             <p style="font-size:0.85rem;opacity:0.92;margin-top:6px;">Free · Hand-picked only · Unsubscribe in 1 click</p>
         </div>
@@ -788,7 +789,7 @@ const indexHTML = `<!DOCTYPE html>
         var msg=document.getElementById('heroWigMsg');
         msg.textContent='Subscribing...';
         try{
-          var res=await fetch('https://chipradar.io/api/worthitgoods/subscribe',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(el.value)});
+          var res=await fetch('https://chipradar.io/api/worthitgoods/subscribe',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(el.value)+(document.getElementById('heroWigAmMade') && document.getElementById('heroWigAmMade').checked ? '&tags=american_made' : '')});
           var data=await res.json();
           msg.textContent=data.message||"You're on the list!";
           msg.style.color=data.success?'#065f46':'#991b1b';

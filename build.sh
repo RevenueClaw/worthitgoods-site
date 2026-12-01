@@ -70,6 +70,7 @@ SEASONAL_THEME="$THEME" PRODUCTS_FILE="data/sample_products.valid.json" node gen
 # Copy style
 cp style.css _site/
 cp llms.txt _site/llms.txt
+mkdir -p _site/api && cp api/deals.json _site/api/deals.json
 
 # Generate blogs
 node generate-blogs.js
