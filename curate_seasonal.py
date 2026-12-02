@@ -371,7 +371,7 @@ def _noprice(s):
     t = _re.sub(r"\$\s?\d[\d,.]*\s?", "", t)
     t = _re.sub(r"\((?:was |now |only |just )?\d{1,4}(?:,\d{3})*\.\d{2}\)", "", t, flags=_re.I)
     t = _re.sub(r"\b(for|at|under|to|was|just|only|around|about|costs|charges?)\s+\d{1,4}\.\d{2}\b", r"\1 less", t, flags=_re.I)
-    t = _re.sub(r"\bthe current price on Amazon\b", "the current Amazon price", t, flags=_re.I)
+    t = _re.sub(r"\bthe current price on Amazon\b", "the going rate", t, flags=_re.I)
     return _re.sub(r" {2,}", " ", t).strip()
 
 

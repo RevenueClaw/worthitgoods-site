@@ -200,7 +200,7 @@ def main():
     # Build the blog card
     # 2026-12-01: scrub price-fragment artifacts out of card copy before it can bake in.
     short_desc = re.sub(r"\((?:was |now |only |just )?\$?\d{1,4}(?:,\d{3})*\.\d{2}\)", "", short_desc, flags=re.I)
-    short_desc = re.sub(r"\bthe current price on Amazon\b", "the current Amazon price", short_desc, flags=re.I)
+    short_desc = re.sub(r"\bthe current price on Amazon\b", "the going rate", short_desc, flags=re.I)
     short_desc = re.sub(r"\b(for|at|under|just|only|costs|charges?)\s+\$?\d{1,4}\.\d{2}\b", r"\1 less", short_desc, flags=re.I)
     short_desc = re.sub(r"\b(for|at|under|just|only|costs|charges?)\s+\$?\d[\d,]*\b", r"\1 a budget price", short_desc, flags=re.I)
     short_desc = re.sub(r" {2,}", " ", short_desc).strip()

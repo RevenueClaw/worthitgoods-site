@@ -90,14 +90,8 @@ def main():
     for _a in sys.argv[1:]:
         if _a.startswith("--limit"):
             limit = int(_a.split("=")[-1]) if "=" in _a else int(sys.argv[sys.argv.index(_a) + 1])
-    creds = env_from(CRED / "amazon_creators.env",
-                     {"AMAZON_CREATORS_KEY_ID", "AMAZON_CREATORS_SECRET", "AMAZON_CREATORS_PARTNER_TAG", "AMAZON_ASSOCIATE_TAG", "PARTNER_TAG"})
-    if not creds:
-        print("FATAL: no Creators API creds"); sys.exit(1)
-    for k, v in creds.items():
-        os.environ.setdefault(k, v)
     from amazon_creators_api_v3 import AmazonCreatorsAPI  # noqa
-    api = AmazonCreatorsAPI(partner_tag="worthitgoods-20")
+    api = AmazonCreatorsAPI(partner_tag="worthitgoods-20")  # module auto-loads its own creds
 
     asins = collect_asins()
     if limit:

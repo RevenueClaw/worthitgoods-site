@@ -29,7 +29,20 @@ from gate_blog_dates import today_est  # noqa: E402
 PH = r"the current price on Amazon"
 
 # ── pass 1: price-phrase + orphan-decimal repair (ordered) ───────────────────
-PASS1 = [
+# 2026-12-01 Pinterest RSS prep: legacy "the current Amazon price" insertions
+# (from earlier scrub passes) collapsed into grammatical copy before $ handling.
+LEGACY_PRICEPHRASE = [
+    (re.compile(r"\((?:&lt;|<)strong(?:&gt;|>)\s*the current Amazon price\s*(?:&lt;|/)strong(?:&gt;|>)\s*\)", re.I), ""),
+    (re.compile(r"\(\s*the current Amazon price\s*\)", re.I), ""),
+    (re.compile(r"(?:&lt;|<)strong(?:&gt;|>)\s*the current Amazon price\s*(?:&lt;|/)strong(?:&gt;|>)\s+(?:versus|vs\.?)\s+(?:&lt;|<)strong(?:&gt;|>)\s*the current Amazon price\s*(?:&lt;|/)strong(?:&gt;|>)", re.I), "comparable price points"),
+    (re.compile(r"\bsub-\s*the current Amazon price\b", re.I), "budget"),
+    (re.compile(r"\bBest the current Amazon price\b", re.I), "Best Value"),
+    (re.compile(r"\bUnder the current Amazon price\b"), "for Less"),
+    (re.compile(r"\bunder the current Amazon price\b"), "for less"),
+    (re.compile(r"~?\s*the current Amazon price set price", re.I), " a fair set price"),
+    (re.compile(r"\bthe current Amazon price\b", re.I), "the going rate"),
+]
+PASS1 = LEGACY_PRICEPHRASE + [
     (re.compile(r"\s*(?:as we (?:wrote|checked) this(?: is)?|as of [A-Za-z]+ \d{1,2},? \d{4}|prices? (?:shown |listed )?as of [A-Za-z]+ \d{1,2},? \d{4})", re.I), ""),
     (re.compile(r"\bsub-?\s*" + PH, re.I), "sub-budget"),
     (re.compile(r"\b([A-Za-z]{1,12})-" + PH, re.I), r"\1-budget"),
@@ -39,7 +52,7 @@ PASS1 = [
     (re.compile(r"\b(for|under|just|only|at)\s+" + PH, re.I), r"\1 a budget price"),
     (re.compile(r"\bthe current price on Amazon\b", re.I), "the going rate"),
     (re.compile(r"\((?:was |now |only |just )?\$[\d,.]+(?:\s*[^)\s<]{0,12})?\)", re.I), ""),
-    (re.compile(r"\$\s?\d[\d,]*(?:\.\d{1,2})?(?:\s*\/\s*(?:mo|month|yr|year))?"), "the current Amazon price"),
+    (re.compile(r"\$\s?\d[\d,]*(?:\.\d{1,2})?(?:\s*\/\s*(?:mo|month|yr|year))?"), "the going rate"),
     (re.compile(r"\((?:was |now |only |just )?\$?\d{1,4}(?:,\d{3})*\.\d{2}\)", re.I), ""),
     (re.compile(r"\b(for|at|under|to|was|now|just|only|around|about|or|and|costs|charges|charging)"
                 r"\s+\$?\d{1,4}(?:,\d{3})*\.\d{2}\b(?!\s*(?:%|stars?|out of|/|x\b|W\b))", re.I),

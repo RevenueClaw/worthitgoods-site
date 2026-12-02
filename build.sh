@@ -85,6 +85,10 @@ node generate-rss.js
 
 # Copy assets (css, images, etc.)
 cp -r assets _site/
+# 2026-12-02: /images/* was referenced by comparison og cards but never copied into the
+# deployed tree — every /images/ URL 404s live (Pinterest feed needs resolvable images).
+mkdir -p _site/images
+[ -d images ] && cp -r images/. _site/images/
 
 # ── Blog pipeline guards (2026-12-01 directive) ──
 # Future-date gate + ISO reverse-chron sort (cards dated > today EST move to

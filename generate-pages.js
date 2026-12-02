@@ -111,7 +111,7 @@ function sanitizePriceText(v) {
         .replace(/\bsub-? ?the current price on Amazon\b/gi, 'sub-budget')
         .replace(/\b([A-Za-z])-the current price on Amazon\b/g, '$1-budget')
         .replace(/\b([Ww]hich|[Ww]hat|[Hh]ow|[Oo]ne|[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|[Ss]ix|[Ss]even|[Ee]ight|[Nn]ine|[Tt]en|Both|Just|Only|Costs|charges)\s+the current price on Amazon\s+(?=[A-Z])/g, '$1 ')
-        .replace(/\bthe current price on Amazon\b/gi, 'the current Amazon price')
+        .replace(/\bthe current price on Amazon\b/gi, 'the going rate')
         .replace(/\((?:was |now |only |just )?\d{1,4}(?:,\d{3})*\.\d{2}\)/g, '')
         .replace(/\b([Ff]or|[Aa]t|[Uu]nder|[Jj]ust|[Oo]nly|[Cc]osts|[Cc]harges?)\s+\d{1,4}\.\d{2}\b/g, '$1 less')
         .replace(/ {2,}/g, ' ');
@@ -136,10 +136,10 @@ function sanitizePriceText(v) {
     s = s.replace(/\bsub-\s?\$\s?\d[\d,]*(?:\.\d{1,2})?\b/gi, 'sub-budget');
     s = s.replace(/\b([Ww]hich|[Ww]hat|[Oo]ne|[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|Both|Just|Only|Even)\s+\$\s?\d[\d,]*(?:\.\d{1,2})?(?=\s+[A-Za-z])/g, '$1');
     // Remaining bare prices (incl. "/mo" forms): neutral in-context phrase.
-    // 2026-12-01: phrase chosen so it can never read mid-noun-phrase and never
-    // reproduces the banned "the current price on Amazon" collision string.
+    // 2026-12-02: bare prices become the pipeline's canonical neutral placeholder
+    // (repair_copy LEGACY + button rules collapse it contextually downstream).
     s = s.replace(/\$\s?\d[\d,]*(?:\.\d{1,2})?(?:\s*\/\s*(?:mo|month|yr|year))?/g,
-        'the current Amazon price');
+        'the going rate');
     return repair(s);
 }
 products.forEach(function (p) {

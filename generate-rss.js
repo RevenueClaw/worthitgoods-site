@@ -32,12 +32,19 @@ function extractMeta(filePath) {
     const imgMatch = html.match(/<meta property="og:image"[^>]+content="([^"]+)"/) ||
                      html.match(/<img[^>]+src="([^"]+)"[^>]*>/);
     const image = imgMatch ? imgMatch[1] : SITE_URL + '/assets/og-image-v2.jpg';
+    // Candidate list for feed pickers: og:image first, then body imgs (a dead og
+    // should not drop the item's product photo when another live one exists).
+    let imageCands = [image];
+    for (const m of html.matchAll(/<img[^>]+src="([^"]+)"/g)) {
+        if (imageCands.length >= 8) break;
+        if (!imageCands.includes(m[1])) imageCands.push(m[1]);
+    }
 
     // Extract article:published_time meta tag
     const pubTimeMatch = html.match(/<meta\s+property="article:published_time"[^>]+content="([^"]+)"/);
     const publishedTime = pubTimeMatch ? pubTimeMatch[1] : null;
 
-    return { title, description, image, publishedTime };
+    return { title, description, image, imageCands, publishedTime };
 }
 
 /**
@@ -94,6 +101,11 @@ fs.readdirSync(BLOG_DIR).forEach(file => {
 
     if (!pubDate) {
         pubDate = new Date(); // last resort — should never happen
+    }
+
+    // Pinterest auto-publish rule: never ship a future-dated item
+    if (pubDate > new Date()) {
+        return;
     }
 
     const slug = file.replace(/\.html$/, '');
@@ -162,6 +174,32 @@ fs.readdirSync(COMP_DIR).forEach(file => {
 // Sort by date descending (newest first)
 entries.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 
+// Image reachability + type/length census (scripts/rss_image_probe.py output, refreshed
+// by the RSS watch job). Unknown/dead URLs fall back to the self-hosted OG card.
+let IMG_META = {};
+try { IMG_META = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'rss_image_meta.json'), 'utf8')); } catch (e) {}
+const FALLBACK_IMG = SITE_URL + '/assets/og-image-v2.jpg';
+const OK_TYPES = { 'image/jpeg': 1, 'image/jpg': 1, 'image/png': 1, 'image/webp': 1 };
+function normUrl(raw) {
+    let url = (raw || '').trim();
+    if (url.startsWith('/')) url = SITE_URL + url;
+    url = url.replace(/^https?:\/\/worthitgoods\.com/, SITE_URL); // apex -> www
+    return url;
+}
+// First live jpeg/png/webp candidate wins (per URL census data/rss_image_meta.json);
+// brand OG card only when the page has no usable product image at all.
+function imageAttrs(entry) {
+    const cands = (entry.imageCands && entry.imageCands.length ? entry.imageCands : [entry.image])
+        .map(normUrl);
+    for (const url of cands) {
+        const meta = IMG_META[url];
+        if (meta && meta.alive && OK_TYPES[meta.type]) {
+            return { url, type: meta.type === 'image/jpg' ? 'image/jpeg' : meta.type, length: meta.length || 0 };
+        }
+    }
+    return { url: FALLBACK_IMG, type: 'image/jpeg', length: 144211 };
+}
+
 // Build RSS XML
 const now = new Date().toUTCString();
 
@@ -174,15 +212,24 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>
     <language>en-us</language>
     <lastBuildDate>${now}</lastBuildDate>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
-    ${entries.map(entry => `    <item>
+    <ttl>720</ttl>
+    <image>
+      <url>${SITE_URL}/assets/og-image-v2.jpg</url>
+      <title>WorthIt Goods</title>
+      <link>${SITE_URL}/</link>
+      <width>1200</width>
+      <height>630</height>
+    </image>
+    ${entries.map(entry => { const img = imageAttrs(entry); return `    <item>
       <title>${escapeXml(entry.title)}</title>
       <link>${entry.url}</link>
       <guid isPermaLink="true">${entry.url}</guid>
       <pubDate>${entry.pubDate}</pubDate>
       <category>${escapeXml(entry.category)}</category>
       <description>${escapeXml(entry.description)}</description>
-      <media:content url="${escapeXml(entry.image)}" medium="image"/>
-    </item>`).join('\n')}
+      <media:content url="${escapeXml(img.url)}" medium="image" type="${img.type}"/>
+      <enclosure url="${escapeXml(img.url)}" type="${img.type}"${img.length ? ` length="${img.length}"` : ''}/>
+    </item>`; }).join('\n')}
   </channel>
 </rss>`;
 
