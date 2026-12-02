@@ -87,7 +87,7 @@ def editorial(p):
 
 def card(p):
     asin = _b(p, "asin")
-    href = f"/go/asin/{asin}" if asin else "#"
+    href = (f"/go/asin/{asin}?src=made-in-usa" if asin else "#")  # v4.97: src to click log only
     img = _b(p, "image")
     name = html.escape(_b(p, "name"))
     cat = CATS.get(_b(p, "category"), "")
