@@ -996,6 +996,37 @@ def main():
     all_products = []
     all_asins = set()
 
+    # CHECKPOINT/RESUME (2026-12-02, owner-approved): weekly runs were losing
+    # ALL pass work on exec timeout because the batch file only materialized in
+    # save() at the very end. Each pass now checkpoints atomically; a re-run
+    # of the exact same command resumes from today's file and keeps digging.
+    def _checkpoint(products):
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        tmp = Path(str(OUTPUT_FILE) + ".part")
+        with open(tmp, "w") as tf:
+            json.dump(products, tf, indent=2)
+        os.replace(str(tmp), str(OUTPUT_FILE))
+        print(f"  [checkpoint] {len(products)} products -> {OUTPUT_FILE.name}")
+
+    if OUTPUT_FILE.exists():
+        try:
+            _ck = json.load(open(OUTPUT_FILE))
+            if isinstance(_ck, list) and _ck:
+                for p in _ck:
+                    _a = asin_from_url(p.get("affiliate_url", ""))
+                    if _a and _a in all_asins:
+                        continue
+                    all_products.append(p)
+                    if _a:
+                        all_asins.add(_a)
+                print(f"[resume] loaded {len(all_products)} checkpointed products from {OUTPUT_FILE.name}")
+                if len(all_products) >= args.min_target:
+                    print(f"[resume] target already met ({len(all_products)} >= {args.min_target}); skipping to save()")
+                    max_passes = 0
+        except Exception as _e:
+            print(f"  [resume] checkpoint unreadable ({_e}); starting fresh")
+            all_products, all_asins = [], set()
+
     for attempt in range(max_passes):
         count = args.count + attempt
         print(f"\n{'='*60}")
@@ -1025,6 +1056,7 @@ def main():
                 all_asins.add(asin)
             new_count += 1
         print(f"\N{check mark} Pass {attempt+1}: {new_count} new products (running total {len(all_products)})")
+        _checkpoint(all_products)
 
         if len(all_products) >= args.min_target:
             print(f"\n\N{check mark} Reached target ({len(all_products)} >= {args.min_target}). Stopping early.")
