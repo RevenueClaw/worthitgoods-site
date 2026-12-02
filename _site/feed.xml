@@ -5,7 +5,7 @@
     <link>https://www.worthitgoods.com/blog.html</link>
     <description>Honest, hand-picked products that actually deliver. Weekly finds, seasonal guides, comparisons, and gear worth your money.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 07:03:47 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 07:05:23 GMT</lastBuildDate>
     <atom:link href="https://www.worthitgoods.com/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>720</ttl>
     <image>
@@ -16,6 +16,16 @@
       <height>630</height>
     </image>
         <item>
+      <title>All Product Comparisons · WorthIt Goods</title>
+      <link>https://www.worthitgoods.com/comparisons/index.html</link>
+      <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/index.html</guid>
+      <pubDate>Wed, 02 Dec 2026 07:05:12 GMT</pubDate>
+      <category>Comparison</category>
+      <description>Browse all 154 product comparisons on WorthIt Goods. Honest head-to-head reviews with affiliate links.</description>
+      <media:content url="https://www.worthitgoods.com/assets/og-image-v2.jpg" medium="image" type="image/jpeg"/>
+      <enclosure url="https://www.worthitgoods.com/assets/og-image-v2.jpg" type="image/jpeg" length="144211"/>
+    </item>
+    <item>
       <title>KitchenAid 7-Speed Hand Mixer vs Cuisinart Power Advantage — Best Hand Mixer (2026)</title>
       <link>https://www.worthitgoods.com/comparisons/kitchenaid-7-speed-vs-cuisinart-power-advantage.html</link>
       <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/kitchenaid-7-speed-vs-cuisinart-power-advantage.html</guid>
@@ -154,16 +164,6 @@
       <description>iCasso Desk Mat vs Logitech G840 XL comparison. We compare price, surface, edges, durability, and real-world use to help you pick the best XXL desk mat for work and gaming.</description>
       <media:content url="https://m.media-amazon.com/images/I/511aIunCXfL._SL500_.jpg" medium="image" type="image/jpeg"/>
       <enclosure url="https://m.media-amazon.com/images/I/511aIunCXfL._SL500_.jpg" type="image/jpeg" length="57750"/>
-    </item>
-    <item>
-      <title>All Product Comparisons · WorthIt Goods</title>
-      <link>https://www.worthitgoods.com/comparisons/index.html</link>
-      <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/index.html</guid>
-      <pubDate>Wed, 02 Dec 2026 00:27:00 GMT</pubDate>
-      <category>Comparison</category>
-      <description>Browse all 154 product comparisons on WorthIt Goods. Honest head-to-head reviews with affiliate links.</description>
-      <media:content url="https://www.worthitgoods.com/assets/og-image-v2.jpg" medium="image" type="image/jpeg"/>
-      <enclosure url="https://www.worthitgoods.com/assets/og-image-v2.jpg" type="image/jpeg" length="144211"/>
     </item>
     <item>
       <title>Inspection Borescope vs DEPSTECH Endoscope: Which DIY Camera Wins? (2026)</title>
