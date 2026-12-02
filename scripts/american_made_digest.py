@@ -24,6 +24,10 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import click_report  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 GATE_MARKER = Path.home() / ".openclaw/workspace/staging/next_wave/U5_wig_roundup/.gate1_live"
@@ -68,7 +72,12 @@ def render(sel, week):
             name=p["name"], brand=p.get("brand", "USA-made"),
             city=p.get("factory_city", ""), state=p.get("factory_state", "USA"))
         for p in sel)
+    try:
+        clicks = click_report.build_html(days=7, top=3)
+    except Exception:
+        clicks = ""
     return (f"<h3>🇺🇸 American-Made Roundup — week {week}</h3>{rows}"
+            + clicks +
             "<p style='color:#777;font-size:12px'>Every pick is factory-verified per our "
             "Made-in-USA filter. WorthItGoods · reply STOP to unsubscribe</p>")
 
