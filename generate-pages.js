@@ -117,7 +117,7 @@ function sanitizePriceText(v) {
         .replace(/ {2,}/g, ' ');
     if (!/\$\s?\d/.test(s)) return repair(s);
     // K/M magnitude tokens ($200K warranty) — consume the suffix so it can never strand.
-    s = s.replace(/\$\s?\d[\d,]*(?:\.\d{1,2})?\s*[KkMm]\+?/g, 'high-value');
+    s = s.replace(/\$\s?\d[\d,]*(?:\.\d{1,2})?\s*[KkMm]\+?(?![A-Za-z0-9])/g, 'high-value');
     // "under $X": reuse an existing at/for preposition instead of doubling it.
     s = s.replace(/\b((?:at|for)\s+)?under\s+\$\s?\d[\d,]*(?:\.\d{1,2})?\b/gi,
         (m, pre) => (pre ? pre : 'for ') + 'a budget-friendly price');

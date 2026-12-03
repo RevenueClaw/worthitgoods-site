@@ -91,7 +91,7 @@ blockquote { border-left: 4px solid #f59e0b; margin: 1.5rem 0; padding: 0.5rem 1
  <p>This is the grinder set for people who quietly hate buying AA batteries. A single USB-C charge lasts months of daily cooking, and the charging cable lives in the drawer with the rest of yours — no proprietary dock, no hunting for a brand-specific adapter.</p>
  <p>The headline feature is the <strong>external adjustable coarseness dial</strong>. Most automatic grinders give you one grind size and call it a day. This set lets you twist from a fine powder — genuinely fine enough for baking or finishing eggs — to coarse cracks that are right for a steak. One tool, two jobs.</p>
  <p>The <strong>clear chambers</strong> solve the most annoying problem with closed grinders: discovering you're empty halfway through seasoning dinner. You can see the salt level at a glance, and the larger hopper means fewer refills. Operation is one-button and truly one-handed — press, tilt, done — with steady, even output rather than the sputtering start-stop of cheaper auto-mills.</p>
- <p><strong>Key specs:</strong> 2 grinders (salt + pepper), USB-C rechargeable, external adjustable coarseness, clear large-capacity chambers, one-button one-handed operation,  a fair set price, 4.6 from 800+ ratings.</p>
+ <p><strong>Key specs:</strong> 2 grinders (salt + pepper), USB-C rechargeable, external adjustable coarseness, clear large-capacity chambers, one-button one-handed operation, a fair set price, 4.6 from 800+ ratings.</p>
  <a href="https://www.amazon.com/dp/B0FJQM8VTG?tag=worthitgoods-20" class="article-cta" target="_blank" rel="noopener">Buy the Rechargeable Grinder Set →</a><br><span class="amazon-disclaimer" style="font-size:12px;color:#6b7280;line-height:1.4;">As an Amazon Associate we earn from qualifying purchases.</span><br>
 </div>
 
@@ -104,7 +104,7 @@ blockquote { border-left: 4px solid #f59e0b; margin: 1.5rem 0; padding: 0.5rem 1
  <p>This set is the quiet veteran of the electric grinder world — a 4.7-star listing with years of reviews behind it, and the formula is simple: stainless steel bodies, ceramic grinding mechanism, push-button operation, and an LED that lights up the grinding zone.</p>
  <p>That light is not a gimmick. If you've ever tried to sprinkle salt evenly over a dark braise or a cast-iron skillet, you know the plate is the problem, not the grinder. The beam shows you exactly where seasoning is landing, which is genuinely useful for low-light dinners and grill-side seasoning.</p>
  <p>The <strong>ceramic grinding cores</strong> handle both salt crystals and peppercorns without corroding — important, because cheap steel burins pit and seize when they meet salt. The trade-off: it runs on AA batteries you'll replace periodically, the grind size is set internally per mill rather than dialed at the table, and you can't see how much is left without unscrewing the top.</p>
- <p><strong>Key specs:</strong> 2 mills, AA battery powered (no batteries typically included), ceramic grinder cores, one-handed push-button operation, built-in LED grinding light, brushed stainless bodies,  a fair set price, 4.7.</p>
+ <p><strong>Key specs:</strong> 2 mills, AA battery powered (no batteries typically included), ceramic grinder cores, one-handed push-button operation, built-in LED grinding light, brushed stainless bodies, a fair set price, 4.7.</p>
  <a href="https://www.amazon.com/dp/B07WK8HK56?tag=worthitgoods-20" class="article-cta teal" target="_blank" rel="noopener">Buy the Battery-Operated LED Set →</a>
 </div>
 
@@ -204,31 +204,31 @@ blockquote { border-left: 4px solid #f59e0b; margin: 1.5rem 0; padding: 0.5rem 1
 
 <!-- WIG-SIGNUP-BLOCK -->
 <div id="wigSignupBlock" style="max-width:560px;margin:3rem auto 1rem;padding:1.6rem;background:linear-gradient(135deg,#fff7ed,#fef2f2);border:1.5px solid #fdba74;border-radius:14px;text-align:center">
-  <h3 style="margin:0 0 .3rem;font-size:1.25rem;color:#111827">Get the good finds in your inbox 🎁</h3>
-  <p style="margin:0 0 1rem;font-size:.92rem;color:#6b7280">Weekly hand-picked picks &amp; new comparisons. No spam, one-click unsubscribe.</p>
-  <form id="wigSignupForm" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap" onsubmit="return false">
-    <input id="wigSignupEmail" type="email" placeholder="your@email.com" required style="padding:.7rem 1rem;border:1.5px solid #e5e7eb;border-radius:8px;font-size:1rem;min-width:230px">
-    <button type="submit" style="padding:.7rem 1.4rem;background:#c41e3a;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer">Subscribe</button>
-  </form>
-  <p id="wigSignupMsg" style="margin:.7rem 0 0;font-size:.9rem;color:#059669"></p>
+ <h3 style="margin:0 0 .3rem;font-size:1.25rem;color:#111827">Get the good finds in your inbox 🎁</h3>
+ <p style="margin:0 0 1rem;font-size:.92rem;color:#6b7280">Weekly hand-picked picks &amp; new comparisons. No spam, one-click unsubscribe.</p>
+ <form id="wigSignupForm" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap" onsubmit="return false">
+ <input id="wigSignupEmail" type="email" placeholder="your@email.com" required style="padding:.7rem 1rem;border:1.5px solid #e5e7eb;border-radius:8px;font-size:1rem;min-width:230px">
+ <button type="submit" style="padding:.7rem 1.4rem;background:#c41e3a;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer">Subscribe</button>
+ </form>
+ <p id="wigSignupMsg" style="margin:.7rem 0 0;font-size:.9rem;color:#059669"></p>
 </div>
 <script>
 (function(){
-  if(document.cookie.indexOf('wig_subscribed=')>-1||document.cookie.indexOf('wig_exit_dismissed=')>-1){
-    var b=document.getElementById('wigSignupBlock');if(b)b.style.display='none';return;
-  }
-  var f=document.getElementById('wigSignupForm'); if(!f) return;
-  f.addEventListener('submit', async function(){
-    var el=document.getElementById('wigSignupEmail'), m=document.getElementById('wigSignupMsg');
-    if(!el.value){return;}
-    m.textContent='Subscribing...'; m.style.color='#6b7280';
-    try{
-      var res=await fetch('https://chipradar.io/api/worthitgoods/subscribe',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(el.value)});
-      var d=await res.json();
-      m.textContent=d.message||"You're on the list!"; m.style.color=d.success?'#059669':'#dc2626';
-      if(d.success){el.value='';document.cookie='wig_subscribed=true; max-age=31536000; path=/; SameSite=Lax';}
-    }catch(e){m.textContent="Network hiccup \u2014 try again in a sec";m.style.color='#dc2626';}
-  });
+ if(document.cookie.indexOf('wig_subscribed=')>-1||document.cookie.indexOf('wig_exit_dismissed=')>-1){
+ var b=document.getElementById('wigSignupBlock');if(b)b.style.display='none';return;
+ }
+ var f=document.getElementById('wigSignupForm'); if(!f) return;
+ f.addEventListener('submit', async function(){
+ var el=document.getElementById('wigSignupEmail'), m=document.getElementById('wigSignupMsg');
+ if(!el.value){return;}
+ m.textContent='Subscribing...'; m.style.color='#6b7280';
+ try{
+ var res=await fetch('https://chipradar.io/api/worthitgoods/subscribe',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(el.value)});
+ var d=await res.json();
+ m.textContent=d.message||"You're on the list!"; m.style.color=d.success?'#059669':'#dc2626';
+ if(d.success){el.value='';document.cookie='wig_subscribed=true; max-age=31536000; path=/; SameSite=Lax';}
+ }catch(e){m.textContent="Network hiccup \u2014 try again in a sec";m.style.color='#dc2626';}
+ });
 })();
 </script>
 <footer class="footer">

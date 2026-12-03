@@ -1,0 +1,3447 @@
+
+============================================================
+  CURATION PASS 1/4 (count_per_category=2)
+============================================================
+
+============================================================
+WorthItGoods Product Curation Pipeline
+Target: 18 products (2 per category)
+Active categories: desk_gaming, outdoor, tools, kitchen, fitness_recovery, lifestyle, tech_gadgets, audio_video, lighting_decor
+============================================================
+
+────────────────────────────────────────────────────────────
+  PHASE 0: LLM Query Diversity Generation
+────────────────────────────────────────────────────────────
+  [LLM] : llm_coffee_brewing: manual coffee grinder
+  [LLM] : llm_coffee_brewing: coffee dosing funnel
+  [LLM] : llm_journaling_stationery: planner sticker set
+  [LLM] : llm_journaling_stationery: washi tape set
+  [LLM] : llm_plant_care: self watering planter
+  [LLM] : llm_plant_care: plant moisture meter
+  [LLM] : llm_cleaning_tools: electric spin scrubber
+  [LLM] : llm_cleaning_tools: drain hair catcher
+  [LLM] : llm_wfh_comfort: under desk footrest
+  [LLM] : llm_wfh_comfort: laptop stand aluminum
+  [LLM] : llm_toddler_gear: toddler busy board
+  [LLM] : llm_toddler_gear: silicone suction plate
+  LLM query gen: added 12 new queries across 6 categories
+
+
+────────────────────────────────────────────────────────────
+  PHASE 1: Fun Product Search (3 tiers, no early exit)
+────────────────────────────────────────────────────────────
+
+
+  › Tier 1 — Primary
+  [tech_gadgets_fun]
+    'cool desk toy'...   [giant-allowance 1/2] Magnetic Phone Stand & Fidget Spinner Combo for Ma
+
+      + [fun=0.90] Flying Orb Ball Toys Magic Gift MemoOrb Hover Boomerang Spin
+
+      + [fun=0.90] Flying Orb Ball Toys Magic Gift MemoOrb Hover Boomerang Spin
+
+      + [fun=0.94] TinyCircuits TinyTV 2 Portable Retro Mini TV – 1.14″ IPS Scr
+      +3
+    'fun tech gadget gift'... (no new)
+    'bluetooth gadget clever'... 
+      + [fun=0.72] Ready to Pair Funny Dating Bluetooth Single Breakup Love Har
+      +1
+    'USB gadget unique small'... (no new)
+    'desk accessory cool gadget'... (no new)
+    'solar powered gadget portable'... 
+      + [fun=0.88] Garosa Solar Powered Fan, 6V 4.5W Portable USB Rechargeable 
+      +1
+    total fun candidates: 5
+  [edc_interesting]
+    'titanium EDC pen'... 
+      + [fun=0.64] SICOPERT Titanium Alloy EDC Pen with Whistle, Stylus Pen for
+
+      + [fun=0.98] Titanium Alloy EDC Pen, Click Fidget Personalized Colorful S
+
+      + [fun=0.98] Titanium Alloy EDC Pen, Click Fidget Personalized Colorful S
+      +3
+    'pocket tool multitool'... 
+      + [fun=0.52] CAMVATE Folding Multi-Tool with Allen Wrenches & Screwdriver
+
+      + [fun=0.72] CAMVATE Folding 6-in-1 Multi-Tool Kit(Blue)-3801
+      +2
+    total fun candidates: 5
+  [retro_vintage_nostalgia]
+    'retro bluetooth speaker'... (no new)
+    'vintage style desk lamp'... (no new)
+    'mechanical keyboard retro'... (no new)
+    'classic design modern tech'... 
+      + [fun=1.00] 8BitDo GC Bluetooth Gamepad for Switch 1/2 & Windows PC, Pur
+
+      + [fun=0.48] VR Virtual Reality Headset Augmented Reality Gifts Unisex-Ad
+  [giant-allowance 2/2] Wokyis G3S Vertical Stand for Mac mini M6/M5 Pro/M
+
+      + [fun=0.48] OP/TECH USA Super Classic Camera Strap, Padded Neoprene Neck
+
+      + [fun=0.90] OP/TECH USA Super Classic Combo Camera Strap Kit – Adjustabl
+      +4
+    'retro game console mini'... (no new)
+    'cassette tape bluetooth'... 
+      + [fun=0.30] arsvita Car Audio Cassette to Aux Adapter, 3.5 MM Auxillary 
+      +1
+    total fun candidates: 5
+  [kitchen_curious]
+    'unique kitchen tool'... 
+      + [fun=0.48] 100 Unique Motivational Stickers for Adults Teens | Waterpro
+
+      + [fun=0.42] BAIYINGMOER 50 Pcs Bakery Stickers for Scrapbooking, Waterpr
+      +2
+    'clever kitchen gadget'... (no new)
+    'silicone kitchen helper'... (no new)
+    'baking gadget cool'... 
+      + [fun=0.60] Duck Jar Spatula Unique Kitchen Gadgets Jar Scraper Cookie B
+
+      + [fun=0.64] Mrs. Anderson's Baking Ceramic Pie Crust Weights, 135 Count,
+      +2
+    'chef recommended gadget'... (no new)
+    'magnetic kitchen tool'... (no new)
+    'space saving kitchen gadget'... 
+      + [fun=0.42] 2pcs Scallion Cutter Vegetable Shredder with Sharp Blades | 
+      +1
+    total fun candidates: 5
+  [home_quirky]
+    'unique home decor gadget'... (no new)
+    'conversation piece home'... 
+      + [fun=0.84] 17-19oz Vintage Phone Ornament, Hand-Painted Resin | Cafe Ba
+
+      + [fun=0.84] Antique Style Functional Candlestick Phone Retro Home Decor 
+
+      + [fun=0.54] 150 PC Funny Meme Stickers Sarcastic Decal for Adults Water 
+      +3
+    'interesting wall art'... 
+      + [fun=0.36] Iconic Arts Laminated 42x24 Poster: Tron Lamborghini Aventad
+
+      + [fun=0.30] Paradise Cay Publications, Inc. FAA VFR Sectional Chart Los 
+      +2
+    total fun candidates: 5
+  [outdoor_adventure]
+    'camping essential unique'... (no new)
+    'outdoor gear cool gadget'... 
+      + [fun=0.54] Portable Waist Under Shirt Fan, 23H Working Time, 6200 RPM S
+      +1
+    'travel gadget compact'... (no new)
+    'hiking accessory useful'... (no new)
+    'portable hammock travel'... (no new)
+    'backpack gadget organizer'... (no new)
+    'emergency gear multiuse'... 
+      + [fun=0.66] Orange Emergency Gear Bag, Portable Survival Backpack | Heav
+
+      + [fun=1.00] Emergency Preparedness Bag, Reflective Heavy Duty Nylon Gear
+      +2
+    'solar camping light'... (no new)
+    total fun candidates: 3
+  [car_tech_gear]
+    'car gadget useful cool'... 
+      + [fun=0.30] SDGSQHA Wireless Mouse - Cool Car Shape, 2.4Ghz Wireless, fo
+      +1
+    'vehicle organizer clever'... (no new)
+    'car accessory tech unique'... (no new)
+    'dashboard gadget magnetic'... (no new)
+    'car interior accessory premium'... (no new)
+    'garage tool organizer'... 
+      + [fun=0.30] Greenlee 4860 Flat Top Storage Box, 48-Inch By 60-Inch By 30
+
+      + [fun=0.30] Milwaukee Packout 4 Drawer Tool Box
+      +2
+    'road trip essential gadget'... (no new)
+    'automotive gadget small'... (no new)
+    total fun candidates: 3
+  [pet_lover_gadgets]
+    'cool pet gadget'... 
+      + [fun=0.54] Acrylic Pet Cooling Fan USB Portable Cage Fan for Hamsters S
+
+      + [fun=0.30] Xiaoqijia 120mm Fan for AV Cabinets Server Racks | 5V/12V US
+
+      + [fun=0.64] Bird Cage Cooling Fan - USB Rechargeable, Quiet Mount Ventil
+      +3
+    'dog toy interactive'... 
+      + [fun=0.42] Chuckit! Ultra Rubber Dog Ball, Floating Fetch Toy, Medium 2
+
+      + [fun=0.42] Nylabone Textured Knuckle Bone Power Chew Toys for Dogs, Dur
+      +2
+    total fun candidates: 5
+  [health_fitness_gadget]
+    'massage gun mini'... 
+      + [fun=0.42] 16.8V AC/DC Massage Gun Charger Adapter Compatible with Life
+
+      + [fun=0.15] Nicpower Massage Gun Charger Fit for Therabody Theragun Mini
+      +2
+    'posture corrector comfortable'... 
+      + [fun=0.52] Mind Reader Posture Corrector, Adjustable Clavicle Brace, Li
+
+      + [fun=0.72] Upright GO 2 Premium | Posture Trainer & Tracker for Women &
+
+      + [fun=0.42] Goldtouch GT7-0003 Gel Filled Wrist Rests, Ergonomic, 2-pc. 
+      +3
+    total fun candidates: 5
+  [viral_discovery_engagement]
+    'tiktok viral gadget'... 
+      + [fun=0.50] Color Land Slushie Maker Cup Frozen Magic Squeeze Slushy Cup
+
+      + [fun=0.50] Color Land Slushy Cup, TIK TOK Slushie Maker Cup Frozen Magi
+
+      + [fun=0.50] Color Land Slushy Cup, TIK TOK Slushie Maker Cup Frozen Magi
+
+      + [fun=0.54] Metal Fidget Spinner for Adults - Spin-Activated Transformat
+
+      + [fun=0.54] Metal Fidget Spinner for Adults - Spin-Activated Transformat
+      +5
+    total fun candidates: 5
+  [llm_coffee_brewing]
+    'manual coffee grinder'... 
+      + [fun=0.52] Peugeot Paris u'Select Pepper Grinder, Wooden Pepper Mill, 9
+
+      + [fun=0.30] Manual Coffee Grinder
+
+      + [fun=0.60] UES Camera Dust Air Blower for DSLR & Mirrorless Lens & Sens
+
+      + [fun=0.42] Home Kitchen Use V60 Barista Coffee Set Accessories manual G
+      +4
+    'coffee dosing funnel'... 
+      + [fun=0.61] Coffee Dosing Ring Aluminum Leakage Proof Replacement Funnel
+      +1
+    total fun candidates: 5
+  [llm_journaling_stationery]
+    'planner sticker set'... 
+      + [fun=0.42] 300PCS Motivational Inspirational Stickers for Scrapbook Pla
+
+      + [fun=0.42] 300PCS Inspirational Motivational Stickers for Scrapbook Pla
+      +2
+    'washi tape set'... 
+      + [fun=0.30] Yoksas 320 Pcs Watercolor Washi Stickers - Forest, Flower, P
+
+      + [fun=0.56] Gracilaria 120PCS Vintage Plant Washi Paper Stickers Flower 
+
+      + [fun=0.30] 6Rolls English Blessings PET Sticker 50mmX2m Photo Album
+      +3
+    total fun candidates: 5
+  [llm_plant_care]
+    'self watering planter'... 
+      + [fun=0.30] iPhone SE (2020) / 7 / 8 My Human Loves Self-Watering Plante
+
+      + [fun=0.30] iPhone XS Max My Human Loves Self-Watering Planters - Cat Pa
+
+      + [fun=0.30] My Human Loves Self-Watering Planters - Cat Parent Hobby Pop
+      +3
+    'plant moisture meter'... 
+      + [fun=0.50] 3 In1 Soil Tester Water PH Moisture Light Test Meter Kit for
+
+      + [fun=0.50] TopTes TS-630 Moisture Meter & TS-710 Light Meter – Reliable
+      +2
+    total fun candidates: 5
+  [llm_cleaning_tools]
+    'electric spin scrubber'... (no new)
+    'drain hair catcher'... 
+      + [fun=0.42] Wall Mount Shower Hair Catcher, Silicone Shower Hair Collect
+
+      + [fun=0.42] Mingzhe Silicone Hair Collector, Effective Hair Catching Sol
+      +2
+    total fun candidates: 2
+  [llm_wfh_comfort]
+    'under desk footrest'... 
+      + [fun=0.15] Fellowes 48121 Standard Foot Rest, Graphite
+
+      + [fun=0.52] Fellowes Office Suites Metal Adjustable Foot Rest, Black
+
+      + [fun=0.52] Fellowes Office Suites Adjustable Footrest with Microban Pro
+
+      + [fun=0.42] StarTech Anti Fatigue Mat, 20" x 30", Premium Polyurethane (
+
+      + [fun=0.30] Adapter for Snailax SL-535 SL-535N SL-535BLK Heated Footrest
+      +5
+    total fun candidates: 5
+  [llm_toddler_gear]
+    'toddler busy board'... 
+      + [fun=0.40] Melissa & Doug Pattern Blocks and Boards with 120 Multi-Colo
+
+      + [fun=0.73] Hape E1010 Magnetic All in 1 Kids Height Adjustable Drawing 
+
+      + [fun=0.42] TEKFUN LCD Writing Tablet for Kids, 10-inch Coloring Drawing
+      +3
+    'silicone suction plate'... (no new)
+    total fun candidates: 3
+  Scraping ratings for 71 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0HRFR93QG: 4.8★ / None reviews
+⚠️ B0HS7ZCCXT: None★ / None reviews
+   ERROR: Could not extract rating data from
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0HMX3LDV9: 4.5★ / None reviews
+⚠️ B0DZHHM2S6: 3.0★ / 2 reviews
+⚠️ B07SRW2D38: 3.8★ / 6613 reviews
+⚠️ B0HS57QCSZ
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B09P4MBN7S: 4.1★ / 1905 reviews
+⚠️ B0FMQX5MVN: 4.7★ / None reviews
+⚠️ B0F9Y533DR: 4.3★ / 78 reviews
+⚠️ B0FX95Z96
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0B8Y1RS9R: 4.3★ / None reviews
+⚠️ B0CSSNSZH8: 4.5★ / None reviews
+⚠️ B07K5NTRL1: 5.0★ / 3 reviews
+✅ B0043WKRCW:
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+✅ B09125WSSF: 4.7★ / 3466 reviews
+✅ B08XWWXL2N: 4.6★ / 2602 reviews
+⚠️ B0HN52KYRD: 4.4★ / None reviews
+⚠️ B0HK7VDP1
+    stderr: PHASE 1: Checking 11 ASINs via PAAPI...
+  PAAPI found 0/11 ratings (cache grew by 0)
+⚠️ B0CPB5GKSM: 5.0★ / 2 reviews
+⚠️ B0F38LZXCB: 4.8★ / 12 reviews
+⚠️ B07KK6CP9H: None★ / None reviews
+   ERROR: Coul
+    Got 46/71 ratings for Tier 1 — Primary fun
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | 8BitDo GC Bluetooth Gamepad for Switch 1/2 & Windo
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | Emergency Preparedness Bag, Reflective Heavy Duty 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.98] | Titanium Alloy EDC Pen, Click Fidget Personalized 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.98] | Titanium Alloy EDC Pen, Click Fidget Personalized 
+    ✔ FUN PASS: 4.5☆ / 404 reviews [fun=0.94] | TinyCircuits TinyTV 2 Portable Retro Mini TV – 1.14″ IPS Scr
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.90] | Flying Orb Ball Toys Magic Gift MemoOrb Hover Boom
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.90] | Flying Orb Ball Toys Magic Gift MemoOrb Hover Boom
+    ✔ FUN PASS: 4.4☆ / 118 reviews [fun=0.90] | OP/TECH USA Super Classic Combo Camera Strap Kit – Adjustabl
+    ✘ FUN FAIL: 2.5☆ / 66 reviews [fun=0.88] | Garosa Solar Powered Fan, 6V 4.5W Portable USB Rec
+    ✘ FUN FAIL: 2.9☆ / 5 reviews [fun=0.84] | 17-19oz Vintage Phone Ornament, Hand-Painted Resin
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.84] | Antique Style Functional Candlestick Phone Retro H
+    ✔ FUN PASS: 4.7☆ / 9198 reviews [fun=0.73] | Hape E1010 Magnetic All in 1 Kids Height Adjustable Drawing 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.72] | Ready to Pair Funny Dating Bluetooth Single Breaku
+    ✘ FUN FAIL: 3.0☆ / 2 reviews [fun=0.72] | CAMVATE Folding 6-in-1 Multi-Tool Kit(Blue)-3801
+    ✘ FUN FAIL: 3.8☆ / 6613 reviews [fun=0.72] | Upright GO 2 Premium | Posture Trainer & Tracker f
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.66] | Orange Emergency Gear Bag, Portable Survival Backp
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.64] | SICOPERT Titanium Alloy EDC Pen with Whistle, Styl
+    ✔ FUN PASS: 4.6☆ / 11828 reviews [fun=0.64] | Mrs. Anderson's Baking Ceramic Pie Crust Weights, 135 Count,
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.64] | Bird Cage Cooling Fan - USB Rechargeable, Quiet Mo
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.61] | Coffee Dosing Ring Aluminum Leakage Proof Replacem
+    ✘ FUN FAIL: 4.6☆ / 52 reviews [fun=0.60] | Duck Jar Spatula Unique Kitchen Gadgets Jar Scrape
+    ✔ FUN PASS: 4.6☆ / 1251 reviews [fun=0.60] | UES Camera Dust Air Blower for DSLR & Mirrorless Lens & Sens
+    ✘ FUN FAIL: 4.8☆ / 64 reviews [fun=0.56] | Gracilaria 120PCS Vintage Plant Washi Paper Sticke
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.54] | 150 PC Funny Meme Stickers Sarcastic Decal for Adu
+    ✘ FUN FAIL: 4.1☆ / 1905 reviews [fun=0.54] | Portable Waist Under Shirt Fan, 23H Working Time, 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.54] | Acrylic Pet Cooling Fan USB Portable Cage Fan for 
+    ✘ FUN FAIL: 4.3☆ / 78 reviews [fun=0.54] | Metal Fidget Spinner for Adults - Spin-Activated T
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.54] | Metal Fidget Spinner for Adults - Spin-Activated T
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | CAMVATE Folding Multi-Tool with Allen Wrenches & S
+    ✘ FUN FAIL: 3.3☆ / 78 reviews [fun=0.52] | Mind Reader Posture Corrector, Adjustable Clavicle
+    ✔ FUN PASS: 4.4☆ / 4692 reviews [fun=0.52] | Peugeot Paris u'Select Pepper Grinder, Wooden Pepper Mill, 9
+    ✘ FUN FAIL: 3.8☆ / 116 reviews [fun=0.52] | Fellowes Office Suites Metal Adjustable Foot Rest,
+    ✘ FUN FAIL: 4.1☆ / 536 reviews [fun=0.52] | Fellowes Office Suites Adjustable Footrest with Mi
+    ✘ FUN FAIL: 4.1☆ / 2723 reviews [fun=0.50] | Color Land Slushie Maker Cup Frozen Magic Squeeze 
+    ✘ FUN FAIL: 4.1☆ / 2726 reviews [fun=0.50] | Color Land Slushy Cup, TIK TOK Slushie Maker Cup F
+    ✘ FUN FAIL: 4.1☆ / 2726 reviews [fun=0.50] | Color Land Slushy Cup, TIK TOK Slushie Maker Cup F
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.50] | 3 In1 Soil Tester Water PH Moisture Light Test Met
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.50] | TopTes TS-630 Moisture Meter & TS-710 Light Meter 
+    ✘ FUN FAIL: 5.0☆ / 3 reviews [fun=0.48] | VR Virtual Reality Headset Augmented Reality Gifts
+    ✔ FUN PASS: 4.5☆ / 619 reviews [fun=0.48] | OP/TECH USA Super Classic Camera Strap, Padded Neoprene Neck
+    ✔ FUN PASS: 4.7☆ / 288 reviews [fun=0.48] | 100 Unique Motivational Stickers for Adults Teens | Waterpro
+    ✔ FUN PASS: 4.4☆ / 562 reviews [fun=0.42] | BAIYINGMOER 50 Pcs Bakery Stickers for Scrapbooking, Waterpr
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | 2pcs Scallion Cutter Vegetable Shredder with Sharp
+    ✔ FUN PASS: 4.8☆ / 108661 reviews [fun=0.42] | Chuckit! Ultra Rubber Dog Ball, Floating Fetch Toy, Medium 2
+    ✔ FUN PASS: 4.5☆ / 71381 reviews [fun=0.42] | Nylabone Textured Knuckle Bone Power Chew Toys for Dogs, Dur
+    ✔ FUN PASS: 4.3☆ / 236 reviews [fun=0.42] | 16.8V AC/DC Massage Gun Charger Adapter Compatible with Life
+    ✘ FUN FAIL: 4.2☆ / 4 reviews [fun=0.42] | Goldtouch GT7-0003 Gel Filled Wrist Rests, Ergonom
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Home Kitchen Use V60 Barista Coffee Set Accessorie
+    ✔ FUN PASS: 4.7☆ / 3466 reviews [fun=0.42] | 300PCS Motivational Inspirational Stickers for Scrapbook Pla
+    ✔ FUN PASS: 4.6☆ / 2602 reviews [fun=0.42] | 300PCS Inspirational Motivational Stickers for Scrapbook Pla
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Wall Mount Shower Hair Catcher, Silicone Shower Ha
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Mingzhe Silicone Hair Collector, Effective Hair Ca
+    ✘ FUN FAIL: 3.8☆ / 36 reviews [fun=0.42] | StarTech Anti Fatigue Mat, 20" x 30", Premium Poly
+    ✔ FUN PASS: 4.5☆ / 30364 reviews [fun=0.42] | TEKFUN LCD Writing Tablet for Kids, 10-inch Coloring Drawing
+    ✔ FUN PASS: 4.7☆ / 9358 reviews [fun=0.40] | Melissa & Doug Pattern Blocks and Boards with 120 Multi-Colo
+    ✘ FUN FAIL: 4.2☆ / 21 reviews [fun=0.36] | Iconic Arts Laminated 42x24 Poster: Tron Lamborghi
+    ✘ FUN FAIL: 4.1☆ / 22429 reviews [fun=0.30] | arsvita Car Audio Cassette to Aux Adapter, 3.5 MM 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Paradise Cay Publications, Inc. FAA VFR Sectional 
+    ✔ FUN PASS: 4.3☆ / 298 reviews [fun=0.30] | SDGSQHA Wireless Mouse - Cool Car Shape, 2.4Ghz Wireless, fo
+    ✘ FUN FAIL: 4.7☆ / 3 reviews [fun=0.30] | Greenlee 4860 Flat Top Storage Box, 48-Inch By 60-
+    ✘ FUN FAIL: 5.0☆ / 2 reviews [fun=0.30] | Milwaukee Packout 4 Drawer Tool Box
+    ✘ FUN FAIL: 4.8☆ / 12 reviews [fun=0.30] | Xiaoqijia 120mm Fan for AV Cabinets Server Racks |
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Manual Coffee Grinder
+    ✔ FUN PASS: 4.5☆ / 208 reviews [fun=0.30] | Yoksas 320 Pcs Watercolor Washi Stickers - Forest, Flower, P
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | 6Rolls English Blessings PET Sticker 50mmX2m Photo
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | iPhone SE (2020) / 7 / 8 My Human Loves Self-Water
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | iPhone XS Max My Human Loves Self-Watering Planter
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | My Human Loves Self-Watering Planters - Cat Parent
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Adapter for Snailax SL-535 SL-535N SL-535BLK Heate
+    ✘ FUN FAIL: 4.5☆ / 83 reviews [fun=0.15] | Nicpower Massage Gun Charger Fit for Therabody The
+    ✘ FUN FAIL: 4.2☆ / 6254 reviews [fun=0.15] | Fellowes 48121 Standard Foot Rest, Graphite
+  Tier done: 18 passing so far. Trying next tier in 5s...
+
+  › Tier 2 — Broader
+  [gifts_fun_under_50]
+    'gift for gadget lover'... (no new)
+    'unique gift under 50'... 
+      + [fun=0.30] 50 Pcs Underwater World in Bottles Stickers, Watercolor Ocea
+      +1
+    'impressive present gadget'... (no new)
+    'birthday gift unique cool'... (no new)
+    'white elephant gift useful'... (no new)
+    'gift for dad gadget'... (no new)
+    'secret santa gadget unique'... (no new)
+    total fun candidates: 1
+  [trending_viral_products]
+    'trending gadget viral'... (no new)
+    'shark tank product gadget'... (no new)
+    'instagram worthy gadget'... no results
+    'viral tiktok gadget amazon'... 
+      + [fun=0.66] Healthyish: The INSTANT SUNDAY TIMES BESTSELLER: The viral c
+
+      + [fun=0.42] Albert Can Cook: How To Cook Viral Recipes
+
+      + [fun=0.42] Shou Zi Chew:: A starting revelation regarding the CEO of Ti
+      +3
+    'product hunt gadget amazon'... (no new)
+    'popular unique find'... 
+      + [fun=0.30] Bob Ross by the Numbers (RP Minis)
+
+      + [fun=0.54] Bitzee Disney Interactive Toy & Digital Pet, Ages 5+ | Colle
+      +2
+    total fun candidates: 5
+  [problem_solver_clever]
+    'actually useful gadget'... 
+      + [fun=0.30] The Mr. Gadget® Consumer Tech Guide — Volume One: Electronic
+      +1
+    'life hack product'... (no new)
+    'problem solving tool clever'... 
+      + [fun=0.30] Problem Solving Tools: Solving work probelms at the root cau
+
+      + [fun=0.48] Solve It!: The Mindset and Tools of Smart Problem Solvers
+
+      + [fun=0.30] Tools for Thinking and Problem Solving
+
+      + [fun=0.30] Art of Problem Solving: Competition Math for Middle School
+      +4
+    total fun candidates: 5
+  [diy_maker_stem]
+    'DIY electronics kit'... 
+      + [fun=0.56] MIOYOOW DIY FM Radio Kit, Electronics Soldering Project for 
+      +1
+    'raspberry pi accessory'... 
+      + [fun=0.42] Hosyond 7 Inch Touchscreen IPS DSI Display Compatible with R
+
+      + [fun=0.50] CanaKit Raspberry Pi 5 Starter Kit PRO - Turbine Black (128G
+
+      + [fun=0.50] Freenove Ultimate Starter Kit for Raspberry Pi 5 4 Zero 2 W 
+
+      + [fun=0.30] Arducam 5MP Camera for Raspberry Pi, 1080P HD OV5647 Camera 
+      +4
+    total fun candidates: 5
+  Scraping ratings for 16 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ 0008730563: 4.4★ / 105 reviews
+⚠️ B0HFSBRP6M: 4.6★ / 3 reviews
+✅ B0CSJQHF6W: 4.6★ / 3983 reviews
+✅ B0CRSNCJ6Y: 4
+    stderr: PHASE 1: Checking 4 ASINs via PAAPI...
+  PAAPI found 0/4 ratings (cache grew by 0)
+⚠️ B0HNTQKZKM: 4.9★ / None reviews
+⚠️ 0139251405: 5.0★ / 1 reviews
+⚠️ 1934124206: 4.8★ / 6 reviews
+⚠️ B012V1HEP4: 4.4
+    Got 15/16 ratings for Tier 2 — Broader fun
+    ✔ FUN PASS: 4.4☆ / 105 reviews [fun=0.66] | Healthyish: The INSTANT SUNDAY TIMES BESTSELLER: The viral c
+    ✘ FUN FAIL: 4.6☆ / 3 reviews [fun=0.56] | MIOYOOW DIY FM Radio Kit, Electronics Soldering Pr
+    ✔ FUN PASS: 4.6☆ / 3983 reviews [fun=0.54] | Bitzee Disney Interactive Toy & Digital Pet, Ages 5+ | Colle
+    ✔ FUN PASS: 4.6☆ / 1461 reviews [fun=0.50] | CanaKit Raspberry Pi 5 Starter Kit PRO - Turbine Black (128G
+    ✔ FUN PASS: 4.6☆ / 4326 reviews [fun=0.50] | Freenove Ultimate Starter Kit for Raspberry Pi 5 4 Zero 2 W 
+    ✔ FUN PASS: 4.4☆ / 273 reviews [fun=0.48] | Solve It!: The Mindset and Tools of Smart Problem Solvers
+    ✘ FUN FAIL: 4.7☆ / 92 reviews [fun=0.42] | Albert Can Cook: How To Cook Viral Recipes
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.42] | Shou Zi Chew:: A starting revelation regarding the
+    ✔ FUN PASS: 4.3☆ / 472 reviews [fun=0.42] | Hosyond 7 Inch Touchscreen IPS DSI Display Compatible with R
+    ✔ FUN PASS: 4.5☆ / 150 reviews [fun=0.30] | 50 Pcs Underwater World in Bottles Stickers, Watercolor Ocea
+    ✔ FUN PASS: 4.3☆ / 7702 reviews [fun=0.30] | Bob Ross by the Numbers (RP Minis)
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.30] | The Mr. Gadget® Consumer Tech Guide — Volume One: 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Problem Solving Tools: Solving work probelms at th
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.30] | Tools for Thinking and Problem Solving
+    ✘ FUN FAIL: 4.8☆ / 6 reviews [fun=0.30] | Art of Problem Solving: Competition Math for Middl
+    ✔ FUN PASS: 4.4☆ / 1266 reviews [fun=0.30] | Arducam 5MP Camera for Raspberry Pi, 1080P HD OV5647 Camera 
+  Tier done: 27 passing so far. Trying next tier in 5s...
+
+  › Tier 3 — Safety Net
+  [niche_desk_office]
+    'cable management desk'... (no new)
+    'wrist rest ergonomic'... (no new)
+    'wireless charger stand'... (no new)
+    'desk lamp LED'... (no new)
+    'pen holder unique'... (no new)
+    'mouse pad premium large'... (no new)
+    'monitor riser stand'... (no new)
+    total fun candidates: 0
+  [bathroom_grooming]
+    'electric razor travel'... (no new)
+    'bathroom organizer space saving'... 
+      + [fun=0.54] Dorvos 18 x 12 Inch Stainless Steel Shower Niche, No Tile Ne
+      +1
+    'shower speaker waterproof'... (no new)
+    'electric toothbrush travel'... (no new)
+    'nail care kit'... 
+      + [fun=0.15] Replacement Files for The Stylus 23° White (Outer) ATIS (240
+
+      + [fun=0.62] RidaaFri 3000pcs Junk Case Charms Kit, DIY Phone Case & Nail
+
+      + [fun=0.96] Portable Lash Dryer Fan, ABS Gentle Airflow for Eyelash Exte
+
+      + [fun=0.30] Abaodam Geometric Cube Photo Props Set 4Pcs Foam Blocks for 
+      +4
+    total fun candidates: 5
+  [garden_outdoor_living]
+    'self watering planter'... (no new)
+    'indoor garden kit'... (no new)
+    'garden tool ergonomic'... 
+      + [fun=0.30] Plant Binder Machine Ergonomic Handheld Labor Saving Profess
+      +1
+    'smart plant sensor'... 
+      + [fun=0.48] DIYables Capacitive Soil Moisture Sensor, TLC555I Chip, for 
+
+      + [fun=0.60] MTDELE 10Pcs 3.3V Capacitive Soil Moisture Sensor Module | C
+
+      + [fun=1.00] UbiBot GS1-A1RS - Smart WiFi Temperature & Humidity Sensor -
+      +3
+    'LED grow light'... (no new)
+    'outdoor string light'... 
+      + [fun=0.30] Permanent Lights for House (Warm White, 54Ft 36LED) | Christ
+      +1
+    total fun candidates: 5
+  [audio_video_gadget]
+    'portable bluetooth speaker unique'... (no new)
+    'headphone stand premium'... 
+      + [fun=0.30] Sanus Headphone Stand (Black)
+      +1
+    'cable organizer travel'... (no new)
+    'webcam cover slider'... (no new)
+    'turntable vinyl accessory'... 
+      + [fun=0.30] Menesia Silver Record Weight Stabilizer, Vinyl Weight for Tu
+
+      + [fun=0.52] Hudson Hi-Fi BigBen Record Weight Stabilizer with Protective
+      +2
+    'USB DAC portable'... 
+      + [fun=0.30] MECHEN AP10 USB DAC Dongle 3.5mm/4.4mm HiFi Amp Balanced Bla
+
+      + [fun=0.64] BZINK USB C to 3.5mm Audio Adapter with CX31993+MAX97220 DAC
+      +2
+    total fun candidates: 5
+  [travel_adventure]
+    'packing cube organizer'... 
+      + [fun=0.15] Samsonite Fortis 2.0 Packing Cube Closet system, Graphite
+
+      + [fun=0.30] Ambitful D1 Cube Camera Insert Padded Organizer with Divider
+      +2
+    'travel adapter universal'... (no new)
+    'portable espresso maker'... 
+      + [fun=1.00] BoxWave Smart Gadget Compatible with Nomious Prime Brew Port
+      +1
+    'travel towel quick dry'... 
+      + [fun=0.30] Microfiber Car Cleaning Towel 30x30cm Absorbent Quick-Dry
+
+      + [fun=0.30] Alphacool Microfiber Instant Cooling Towel
+      +2
+    total fun candidates: 5
+  Scraping ratings for 20 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0C4KHR9S9: 4.8★ / 6 reviews
+⚠️ B0F44VZFH8: 4.4★ / None reviews
+⚠️ B0HKFR9KD1: 4.4★ / None reviews
+⚠️ B0F5GK4KWC
+    stderr: PHASE 1: Checking 8 ASINs via PAAPI...
+  PAAPI found 0/8 ratings (cache grew by 0)
+⚠️ B0D5MT9P61: 4.6★ / 49 reviews
+✅ B0CYCKMT4X: 4.7★ / 504 reviews
+⚠️ B0GH7VQWJ2: 5.0★ / 30 reviews
+⚠️ B0GQZH7216: 4.7
+    Got 15/20 ratings for Tier 3 — Safety Net fun
+    ✘ FUN FAIL: 4.8☆ / 6 reviews [fun=1.00] | UbiBot GS1-A1RS - Smart WiFi Temperature & Humidit
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | BoxWave Smart Gadget Compatible with Nomious Prime
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.96] | Portable Lash Dryer Fan, ABS Gentle Airflow for Ey
+    ✔ FUN PASS: 4.4☆ / 808 reviews [fun=0.64] | BZINK USB C to 3.5mm Audio Adapter with CX31993+MAX97220 DAC
+    ✘ FUN FAIL: 4.7☆ / 29 reviews [fun=0.62] | RidaaFri 3000pcs Junk Case Charms Kit, DIY Phone C
+    ✘ FUN FAIL: 4.6☆ / 10 reviews [fun=0.60] | MTDELE 10Pcs 3.3V Capacitive Soil Moisture Sensor 
+    ✘ FUN FAIL: 5.0☆ / 6 reviews [fun=0.54] | Dorvos 18 x 12 Inch Stainless Steel Shower Niche, 
+    ✔ FUN PASS: 4.8☆ / 2177 reviews [fun=0.52] | Hudson Hi-Fi BigBen Record Weight Stabilizer with Protective
+    ✘ FUN FAIL: 4.5☆ / 13 reviews [fun=0.48] | DIYables Capacitive Soil Moisture Sensor, TLC555I 
+    ✘ FUN FAIL: 2.6☆ / 3 reviews [fun=0.30] | Abaodam Geometric Cube Photo Props Set 4Pcs Foam B
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Plant Binder Machine Ergonomic Handheld Labor Savi
+    ✘ FUN FAIL: 4.3☆ / 42 reviews [fun=0.30] | Permanent Lights for House (Warm White, 54Ft 36LED
+    ✘ FUN FAIL: 4.6☆ / 49 reviews [fun=0.30] | Sanus Headphone Stand (Black)
+    ✔ FUN PASS: 4.7☆ / 504 reviews [fun=0.30] | Menesia Silver Record Weight Stabilizer, Vinyl Weight for Tu
+    ✘ FUN FAIL: 5.0☆ / 30 reviews [fun=0.30] | MECHEN AP10 USB DAC Dongle 3.5mm/4.4mm HiFi Amp Ba
+    ✘ FUN FAIL: 4.7☆ / 44 reviews [fun=0.30] | Ambitful D1 Cube Camera Insert Padded Organizer wi
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Microfiber Car Cleaning Towel 30x30cm Absorbent Qu
+    ✘ FUN FAIL: 4.2☆ / 3 reviews [fun=0.30] | Alphacool Microfiber Instant Cooling Towel
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.15] | Replacement Files for The Stylus 23° White (Outer)
+    ✘ FUN FAIL: 3.9☆ / 6 reviews [fun=0.15] | Samsonite Fortis 2.0 Packing Cube Closet system, G
+
+  Phase 1 complete: 107 total fun candidates, 30 passing filter
+
+────────────────────────────────────────────────────────────
+  PHASE 2: Standard Product Search (need ~24 candidates)
+────────────────────────────────────────────────────────────
+
+
+--- DESK_GAMING ---
+  'ergonomic desk accessory unique'... (no new)
+  'cable management clever'... (no new)
+  'monitor arm premium'... (no new)
+  'gaming desk organizer'... (no new)
+  'standing desk accessory'... (no new)
+  'wrist rest ergonomic'... (no new)
+  'desk lamp innovative'... (no new)
+  'mouse pad large premium'... (no new)
+  total: 0
+
+--- OUTDOOR ---
+  'camping essential'... (no new)
+  'outdoor gear'... 
+    + Vortex Triumph HD 10x42 Binoculars | HD Optics, Tripod Adapt
+    +1
+  'hiking accessory'... (no new)
+  'backyard game'... 
+    + Walkie Talkies for Kids, Birthday Gift for 2‑6 Year Old Boys [fun=0.60]
+    +1
+  total: 2
+
+--- TOOLS ---
+  'home improvement tool'... 
+    + Pasco 3254 4" ram bit
+    +1
+  'DIY gadget'... 
+    + Tienyuu 120PCS Cell Phone Split Ring Straps – Detachable Lan
+    +1
+  total: 2
+
+--- KITCHEN ---
+  'unique kitchen gadget'... (no new)
+  'clever kitchen tool'... 
+    + (3PCs) Milf Man I Love Frogs 3" Sticker, Adult Joke Humor Fr
+    +1
+  'silicone kitchen accessory'... (no new)
+  'baking tool'... 
+    + Escali Pana V136 Large Volume Measuring Kitchen/Baking/Cooki
+    +1
+  total: 2
+
+--- FITNESS_RECOVERY ---
+  'muscle recovery tool'... 
+    + EPLKAYNCBFRX Massage Gun 12 Heads High Frequency | Massage G
+
+    + CoolMouse NEBMLR-55
+    +2
+  total: 2
+
+--- LIFESTYLE ---
+  'everyday carry'... (no new)
+  'EDC gear'... (no new)
+  'travel essential'... (no new)
+  'phone accessory'... (no new)
+  'desk organizer'... (no new)
+  total: 0
+
+--- TECH_GADGETS ---
+  'USB hub premium design'... 
+    + HM LAB Z‑NEO 8K USB Gaming Hub with Custom Display, Independ [fun=0.72]
+    +1
+  'wireless charger unique stand'... (no new)
+  'bluetooth gadget clever useful'... (no new)
+  'desk toy functional adult'... 
+    + Big Enter Supersized Key USB Pillow Office Desktop Travel Na
+    +1
+  total: 2
+
+--- AUDIO_VIDEO ---
+  'bluetooth speaker unique design'... (no new)
+  'headphone stand premium material'... (no new)
+  'microphone accessory clever'... 
+    + Bonsicoky 4 Pack Microphone Anti-Roll Rubber Rings | Multi C
+
+    + CCeCCe 3 Set Wireless Microphone Protector Anti-rolling Ring
+    +2
+  total: 2
+
+--- LIGHTING_DECOR ---
+  'LED lamp unique sculptural'... 
+    + Hinkley 4.5W G9 LED Replacement Lamp, White Finish
+    +1
+  'smart light bulb non standard'... (no new)
+  'night light kids adults unique'... (no new)
+  'string light clever outdoor'... (no new)
+  'desk lamp architect design'... (no new)
+  'reading light clip on premium'... (no new)
+  'mood light color changing creative'... (no new)
+  'sensor light closet cabinet'... (no new)
+  total: 1
+
+  Phase 2 complete: 13 standard candidates
+
+────────────────────────────────────────────────────────────
+  PHASE 3: Standard Product Rating Filter
+  Standard >= 4.5☆ / 100 reviews
+────────────────────────────────────────────────────────────
+  Cooldown 5s before scraping standard products...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+✅ B0C6N72X5Y: 4.7★ / 2474 reviews
+⚠️ B0DNZ2TKWV: 4.4★ / 580 reviews
+⚠️ B005JZM6Z8: 3.8★ / 6 reviews
+⚠️ B0FJLVNMHP: 
+    stderr: PHASE 1: Checking 1 ASINs via PAAPI...
+  PAAPI found 0/1 ratings (cache grew by 0)
+⚠️ B079XLWKQV: 4.4★ / 2 reviews
+
+    Got 11/13 ratings for standard products
+    PASS: 4.7☆ / 2474 reviews | Vortex Triumph HD 10x42 Binoculars | HD Optics, Tripod Adapt
+    FAIL: 4.4☆ / 580 reviews | Walkie Talkies for Kids, Birthday Gift for 2‑6 Yea
+    FAIL: 3.8☆ / 6 reviews | Pasco 3254 4" ram bit
+    FAIL: 4.3☆ / 21 reviews | Tienyuu 120PCS Cell Phone Split Ring Straps – Deta
+    FAIL: 0☆ / 0 reviews | (3PCs) Milf Man I Love Frogs 3" Sticker, Adult Jok
+    FAIL: 4.3☆ / 293 reviews | Escali Pana V136 Large Volume Measuring Kitchen/Ba
+    FAIL: 0☆ / 0 reviews | EPLKAYNCBFRX Massage Gun 12 Heads High Frequency |
+    FAIL: 4.6☆ / 56 reviews | CoolMouse NEBMLR-55
+    FAIL: 5.0☆ / 3 reviews | HM LAB Z‑NEO 8K USB Gaming Hub with Custom Display
+    FAIL: 4.6☆ / 88 reviews | Big Enter Supersized Key USB Pillow Office Desktop
+    FAIL: 4.8☆ / 61 reviews | Bonsicoky 4 Pack Microphone Anti-Roll Rubber Rings
+    FAIL: 4.3☆ / 9 reviews | CCeCCe 3 Set Wireless Microphone Protector Anti-ro
+    FAIL: 4.4☆ / 2 reviews | Hinkley 4.5W G9 LED Replacement Lamp, White Finish
+
+  After rating filter: 3/18 products
+
+  ENRICHMENT: PAAPI prices for 3 products
+  Enrichment complete
+
+  Final batch: 3 products (target 18)
+✓ Pass 1: 3 new products (running total 3)
+  [checkpoint] 3 products -> curated_batch_2026-12-02.json
+  Only 3/14 — digging deeper in 30s (count -> 3)...
+
+============================================================
+  CURATION PASS 2/4 (count_per_category=3)
+============================================================
+
+============================================================
+WorthItGoods Product Curation Pipeline
+Target: 27 products (3 per category)
+Active categories: desk_gaming, outdoor, tools, kitchen, fitness_recovery, lifestyle, tech_gadgets, audio_video, lighting_decor
+============================================================
+
+────────────────────────────────────────────────────────────
+  PHASE 0: LLM Query Diversity Generation
+────────────────────────────────────────────────────────────
+  [LLM] : llm_desk_organization: desk cable tray
+  [LLM] : llm_desk_organization: monitor riser wood
+  [LLM] : llm_desk_organization: drawer organizer small
+  [LLM] : llm_bathroom_upgrades: shower steam gift
+  [LLM] : llm_bathroom_upgrades: corner shower shelf
+  [LLM] : llm_bathroom_upgrades: stone bath mat
+  [LLM] : llm_music_hobby: clip on tuner
+  [LLM] : llm_music_hobby: guitar pick holder
+  [LLM] : llm_music_hobby: mini metronome
+  [LLM] : llm_bike_commute: loud bike bell
+  [LLM] : llm_bike_commute: handle
+  LLM query gen: added 11 new queries across 4 categories
+
+
+────────────────────────────────────────────────────────────
+  PHASE 1: Fun Product Search (3 tiers, no early exit)
+────────────────────────────────────────────────────────────
+
+
+  › Tier 1 — Primary
+  [tech_gadgets_fun]
+    'cool desk toy'...   [giant-allowance 1/2] Magnetic Phone Stand & Fidget Spinner Combo for Ma
+
+      + [fun=0.90] Flying Orb Ball Toys Magic Gift MemoOrb Hover Boomerang Spin
+
+      + [fun=0.90] Flying Orb Ball Toys Magic Gift MemoOrb Hover Boomerang Spin
+
+      + [fun=0.94] TinyCircuits TinyTV 2 Portable Retro Mini TV – 1.14″ IPS Scr
+      +3
+    'fun tech gadget gift'... (no new)
+    'bluetooth gadget clever'... 
+      + [fun=0.72] Ready to Pair Funny Dating Bluetooth Single Breakup Love Har
+      +1
+    'USB gadget unique small'... (no new)
+    'desk accessory cool gadget'... (no new)
+    'solar powered gadget portable'... 
+      + [fun=0.88] Garosa Solar Powered Fan, 6V 4.5W Portable USB Rechargeable 
+      +1
+    total fun candidates: 5
+  [edc_interesting]
+    'titanium EDC pen'... 
+      + [fun=0.64] SICOPERT Titanium Alloy EDC Pen with Whistle, Stylus Pen for
+
+      + [fun=0.98] Titanium Alloy EDC Pen, Click Fidget Personalized Colorful S
+
+      + [fun=0.98] Titanium Alloy EDC Pen, Click Fidget Personalized Colorful S
+      +3
+    'pocket tool multitool'... 
+      + [fun=0.52] CAMVATE Folding Multi-Tool with Allen Wrenches & Screwdriver
+
+      + [fun=0.72] CAMVATE Folding 6-in-1 Multi-Tool Kit(Blue)-3801
+      +2
+    total fun candidates: 5
+  [retro_vintage_nostalgia]
+    'retro bluetooth speaker'... (no new)
+    'vintage style desk lamp'... (no new)
+    'mechanical keyboard retro'... (no new)
+    'classic design modern tech'... 
+      + [fun=1.00] 8BitDo GC Bluetooth Gamepad for Switch 1/2 & Windows PC, Pur
+
+      + [fun=0.48] VR Virtual Reality Headset Augmented Reality Gifts Unisex-Ad
+  [giant-allowance 2/2] Wokyis G3S Vertical Stand for Mac mini M6/M5 Pro/M
+
+      + [fun=0.48] OP/TECH USA Super Classic Camera Strap, Padded Neoprene Neck
+
+      + [fun=0.90] OP/TECH USA Super Classic Combo Camera Strap Kit – Adjustabl
+      +4
+    'retro game console mini'... (no new)
+    'cassette tape bluetooth'... 
+      + [fun=0.30] arsvita Car Audio Cassette to Aux Adapter, 3.5 MM Auxillary 
+      +1
+    total fun candidates: 5
+  [kitchen_curious]
+    'unique kitchen tool'... 
+      + [fun=0.48] 100 Unique Motivational Stickers for Adults Teens | Waterpro
+
+      + [fun=0.42] BAIYINGMOER 50 Pcs Bakery Stickers for Scrapbooking, Waterpr
+      +2
+    'clever kitchen gadget'... (no new)
+    'silicone kitchen helper'... (no new)
+    'baking gadget cool'... 
+      + [fun=0.60] Duck Jar Spatula Unique Kitchen Gadgets Jar Scraper Cookie B
+
+      + [fun=0.64] Mrs. Anderson's Baking Ceramic Pie Crust Weights, 135 Count,
+      +2
+    'chef recommended gadget'... (no new)
+    'magnetic kitchen tool'... (no new)
+    'space saving kitchen gadget'... 
+      + [fun=0.42] 2pcs Scallion Cutter Vegetable Shredder with Sharp Blades | 
+      +1
+    total fun candidates: 5
+  [home_quirky]
+    'unique home decor gadget'... (no new)
+    'conversation piece home'... 
+      + [fun=0.84] 17-19oz Vintage Phone Ornament, Hand-Painted Resin | Cafe Ba
+
+      + [fun=0.84] Antique Style Functional Candlestick Phone Retro Home Decor 
+
+      + [fun=0.54] 150 PC Funny Meme Stickers Sarcastic Decal for Adults Water 
+      +3
+    'interesting wall art'... 
+      + [fun=0.36] Iconic Arts Laminated 42x24 Poster: Tron Lamborghini Aventad
+
+      + [fun=0.30] Paradise Cay Publications, Inc. FAA VFR Sectional Chart Los 
+      +2
+    total fun candidates: 5
+  [outdoor_adventure]
+    'camping essential unique'... (no new)
+    'outdoor gear cool gadget'... 
+      + [fun=0.54] Portable Waist Under Shirt Fan, 23H Working Time, 6200 RPM S
+      +1
+    'travel gadget compact'... (no new)
+    'hiking accessory useful'... (no new)
+    'portable hammock travel'... (no new)
+    'backpack gadget organizer'... (no new)
+    'emergency gear multiuse'... 
+      + [fun=0.66] Orange Emergency Gear Bag, Portable Survival Backpack | Heav
+
+      + [fun=1.00] Emergency Preparedness Bag, Reflective Heavy Duty Nylon Gear
+      +2
+    'solar camping light'... (no new)
+    total fun candidates: 3
+  [car_tech_gear]
+    'car gadget useful cool'... 
+      + [fun=0.30] SDGSQHA Wireless Mouse - Cool Car Shape, 2.4Ghz Wireless, fo
+      +1
+    'vehicle organizer clever'... (no new)
+    'car accessory tech unique'... (no new)
+    'dashboard gadget magnetic'... (no new)
+    'car interior accessory premium'... (no new)
+    'garage tool organizer'... 
+      + [fun=0.30] Greenlee 4860 Flat Top Storage Box, 48-Inch By 60-Inch By 30
+
+      + [fun=0.30] Milwaukee Packout 4 Drawer Tool Box
+      +2
+    'road trip essential gadget'... (no new)
+    'automotive gadget small'... (no new)
+    total fun candidates: 3
+  [pet_lover_gadgets]
+    'cool pet gadget'... 
+      + [fun=0.54] Acrylic Pet Cooling Fan USB Portable Cage Fan for Hamsters S
+
+      + [fun=0.30] Xiaoqijia 120mm Fan for AV Cabinets Server Racks | 5V/12V US
+
+      + [fun=0.64] Bird Cage Cooling Fan - USB Rechargeable, Quiet Mount Ventil
+      +3
+    'dog toy interactive'... 
+      + [fun=0.30] Kruuse Buster Activity Mat for Dog Treat Puzzle, Enrichment 
+      +1
+    'cat accessory clever'... 
+      + [fun=0.42] I Found This Humerus Cat Lover Clever Cat Decal Sticker for 
+      +1
+    total fun candidates: 5
+  [health_fitness_gadget]
+    'massage gun mini'... 
+      + [fun=0.42] 16.8V AC/DC Massage Gun Charger Adapter Compatible with Life
+
+      + [fun=0.15] Nicpower Massage Gun Charger Fit for Therabody Theragun Mini
+      +2
+    'posture corrector comfortable'... 
+      + [fun=0.52] Mind Reader Posture Corrector, Adjustable Clavicle Brace, Li
+
+      + [fun=0.72] Upright GO 2 Premium | Posture Trainer & Tracker for Women &
+
+      + [fun=0.42] Goldtouch GT7-0003 Gel Filled Wrist Rests, Ergonomic, 2-pc. 
+      +3
+    total fun candidates: 5
+  [viral_discovery_engagement]
+    'tiktok viral gadget'... 
+      + [fun=0.50] Color Land Slushie Maker Cup Frozen Magic Squeeze Slushy Cup
+
+      + [fun=0.50] Color Land Slushy Cup, TIK TOK Slushie Maker Cup Frozen Magi
+
+      + [fun=0.50] Color Land Slushy Cup, TIK TOK Slushie Maker Cup Frozen Magi
+
+      + [fun=0.54] Metal Fidget Spinner for Adults - Spin-Activated Transformat
+
+      + [fun=0.54] Metal Fidget Spinner for Adults - Spin-Activated Transformat
+      +5
+    total fun candidates: 5
+  [llm_coffee_brewing]
+    'manual coffee grinder'... 
+      + [fun=0.52] Peugeot Paris u'Select Pepper Grinder, Wooden Pepper Mill, 9
+
+      + [fun=0.30] Manual Coffee Grinder
+
+      + [fun=0.60] UES Camera Dust Air Blower for DSLR & Mirrorless Lens & Sens
+
+      + [fun=0.42] Home Kitchen Use V60 Barista Coffee Set Accessories manual G
+      +4
+    'coffee dosing funnel'... 
+      + [fun=0.61] Coffee Dosing Ring Aluminum Leakage Proof Replacement Funnel
+      +1
+    total fun candidates: 5
+  [llm_journaling_stationery]
+    'planner sticker set'... 
+      + [fun=0.42] 300PCS Motivational Inspirational Stickers for Scrapbook Pla
+
+      + [fun=0.42] 300PCS Inspirational Motivational Stickers for Scrapbook Pla
+      +2
+    'washi tape set'... 
+      + [fun=0.30] Yoksas 320 Pcs Watercolor Washi Stickers - Forest, Flower, P
+
+      + [fun=0.56] Gracilaria 120PCS Vintage Plant Washi Paper Stickers Flower 
+
+      + [fun=0.30] 6Rolls English Blessings PET Sticker 50mmX2m Photo Album
+      +3
+    total fun candidates: 5
+  [llm_plant_care]
+    'self watering planter'... 
+      + [fun=0.30] iPhone SE (2020) / 7 / 8 My Human Loves Self-Watering Plante
+
+      + [fun=0.30] iPhone XS Max My Human Loves Self-Watering Planters - Cat Pa
+
+      + [fun=0.30] My Human Loves Self-Watering Planters - Cat Parent Hobby Pop
+      +3
+    'plant moisture meter'... 
+      + [fun=0.50] 3 In1 Soil Tester Water PH Moisture Light Test Meter Kit for
+
+      + [fun=0.50] TopTes TS-630 Moisture Meter & TS-710 Light Meter – Reliable
+      +2
+    total fun candidates: 5
+  [llm_cleaning_tools]
+    'electric spin scrubber'... (no new)
+    'drain hair catcher'... 
+      + [fun=0.42] Wall Mount Shower Hair Catcher, Silicone Shower Hair Collect
+
+      + [fun=0.42] Mingzhe Silicone Hair Collector, Effective Hair Catching Sol
+      +2
+    total fun candidates: 2
+  [llm_wfh_comfort]
+    'under desk footrest'... 
+      + [fun=0.15] Fellowes 48121 Standard Foot Rest, Graphite
+
+      + [fun=0.52] Fellowes Office Suites Metal Adjustable Foot Rest, Black
+
+      + [fun=0.52] Fellowes Office Suites Adjustable Footrest with Microban Pro
+
+      + [fun=0.42] StarTech Anti Fatigue Mat, 20" x 30", Premium Polyurethane (
+
+      + [fun=0.30] Adapter for Snailax SL-535 SL-535N SL-535BLK Heated Footrest
+      +5
+    total fun candidates: 5
+  [llm_toddler_gear]
+    'toddler busy board'... 
+      + [fun=0.40] Melissa & Doug Pattern Blocks and Boards with 120 Multi-Colo
+
+      + [fun=0.73] Hape E1010 Magnetic All in 1 Kids Height Adjustable Drawing 
+
+      + [fun=0.42] TEKFUN LCD Writing Tablet for Kids, 10-inch Coloring Drawing
+      +3
+    'silicone suction plate'... (no new)
+    total fun candidates: 3
+  [llm_desk_organization]
+    'desk cable tray'... (no new)
+    'monitor riser wood'... (no new)
+    'drawer organizer small'... 
+      + [fun=0.30] Qline Underdesk Pencil Drawer Organizer Tray 23" W slide out
+
+      + [fun=0.30] iDesign Plastic Divided Battery Organizer Insert, Coconut | 
+      +2
+    total fun candidates: 2
+  [llm_bathroom_upgrades]
+    'shower steam gift'... (no new)
+    'corner shower shelf'... 
+      + [fun=0.52] 3-Tier Rustproof Aluminum Corner Shower Shelf - Wall-Mounted
+      +1
+    'stone bath mat'... (no new)
+    total fun candidates: 1
+  [llm_music_hobby]
+    'clip on tuner'... 
+      + [fun=0.36] D'Addario NS Micro Soundhole Tuner, Discreet Chromatic Acous
+
+      + [fun=0.15] ChromaCast CC-440 Clip On Chromatic Tuner, Sunset Orange, Pa
+
+      + [fun=0.15] ChromaCast CC-440 Clip On Chromatic Tuner, Surf Green, Pack 
+
+      + [fun=0.52] Cherub WST-675 Clip-On Guitar Tuner Rechargeable with Color 
+
+      + [fun=0.50] VELATEMOR Tuner Clip on Pickup Metal and Electron | Professi
+      +5
+    total fun candidates: 5
+  [llm_bike_commute]
+    'loud bike bell'... 
+      + [fun=0.60] Smart Bike Tracker Bell - Hidden Anti-Theft Bicycle GPS Loca
+
+      + [fun=0.60] SEVEN SWAN Smart Bike Tracker Bell - Hidden Anti-Theft Bicyc
+
+      + [fun=0.30] 1pc Bell Electric Scooter for Segway for Ninebot MAX G3/F3/Z
+
+      + [fun=0.52] ZYBGRD Handlebar Loud Speaker Rechargeable Bicycle Motorcycl
+      +4
+    'handle'... 
+      + [fun=0.80] SmallRig Lightweight NATO Top Handle for DSLR Camera Cage - 
+      +1
+    total fun candidates: 5
+  Scraping ratings for 84 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0HRFR93QG: 4.8★ / None reviews
+⚠️ B0HS7ZCCXT: None★ / None reviews
+   ERROR: Could not extract rating data from
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+✅ B00II021GK: 4.7★ / 9198 reviews
+⚠️ B0HMX3LDV9: 4.5★ / None reviews
+⚠️ B0DZHHM2S6: 3.0★ / 2 reviews
+⚠️ B07SRW2D38:
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0GGHZK8MV: 3.0★ / 8 reviews
+⚠️ B08D7MP9BS: 4.8★ / 64 reviews
+⚠️ B0HGXCK3Z7: 5.0★ / 1 reviews
+⚠️ B09P4MBN7S: 4.1
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0HCZYPPS8: 4.2★ / None reviews
+⚠️ B0CYMLDKPR: 4.6★ / None reviews
+⚠️ B0H1LY5FH8: 4.6★ / None reviews
+⚠️ B0CJXWT
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0GLZ9GQTP: 4.4★ / 562 reviews
+⚠️ B0HMP384XF: 4.4★ / None reviews
+⚠️ B0DJG9KR3S: 4.6★ / None reviews
+⚠️ B0CH4S73
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+✅ B00006JZCG: 4.7★ / 9358 reviews
+⚠️ B08VHMZH31: 4.2★ / 21 reviews
+✅ B018K9K034: 4.5★ / 3597 reviews
+⚠️ B07N2KPTGW:
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0HG16D44L: 4.2★ / None reviews
+⚠️ B0DW4G7PKZ: 4.5★ / None reviews
+⚠️ B0DW4FXZY9: None★ / None reviews
+   ERROR:
+    Got 53/84 ratings for Tier 1 — Primary fun
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | 8BitDo GC Bluetooth Gamepad for Switch 1/2 & Windo
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | Emergency Preparedness Bag, Reflective Heavy Duty 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.98] | Titanium Alloy EDC Pen, Click Fidget Personalized 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.98] | Titanium Alloy EDC Pen, Click Fidget Personalized 
+    ✔ FUN PASS: 4.5☆ / 404 reviews [fun=0.94] | TinyCircuits TinyTV 2 Portable Retro Mini TV – 1.14″ IPS Scr
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.90] | Flying Orb Ball Toys Magic Gift MemoOrb Hover Boom
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.90] | Flying Orb Ball Toys Magic Gift MemoOrb Hover Boom
+    ✔ FUN PASS: 4.4☆ / 118 reviews [fun=0.90] | OP/TECH USA Super Classic Combo Camera Strap Kit – Adjustabl
+    ✘ FUN FAIL: 2.5☆ / 66 reviews [fun=0.88] | Garosa Solar Powered Fan, 6V 4.5W Portable USB Rec
+    ✘ FUN FAIL: 2.9☆ / 5 reviews [fun=0.84] | 17-19oz Vintage Phone Ornament, Hand-Painted Resin
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.84] | Antique Style Functional Candlestick Phone Retro H
+    ✔ FUN PASS: 4.7☆ / 745 reviews [fun=0.80] | SmallRig Lightweight NATO Top Handle for DSLR Camera Cage - 
+    ✔ FUN PASS: 4.7☆ / 9198 reviews [fun=0.73] | Hape E1010 Magnetic All in 1 Kids Height Adjustable Drawing 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.72] | Ready to Pair Funny Dating Bluetooth Single Breaku
+    ✘ FUN FAIL: 3.0☆ / 2 reviews [fun=0.72] | CAMVATE Folding 6-in-1 Multi-Tool Kit(Blue)-3801
+    ✘ FUN FAIL: 3.8☆ / 6613 reviews [fun=0.72] | Upright GO 2 Premium | Posture Trainer & Tracker f
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.66] | Orange Emergency Gear Bag, Portable Survival Backp
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.64] | SICOPERT Titanium Alloy EDC Pen with Whistle, Styl
+    ✔ FUN PASS: 4.6☆ / 11828 reviews [fun=0.64] | Mrs. Anderson's Baking Ceramic Pie Crust Weights, 135 Count,
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.64] | Bird Cage Cooling Fan - USB Rechargeable, Quiet Mo
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.61] | Coffee Dosing Ring Aluminum Leakage Proof Replacem
+    ✘ FUN FAIL: 4.6☆ / 52 reviews [fun=0.60] | Duck Jar Spatula Unique Kitchen Gadgets Jar Scrape
+    ✔ FUN PASS: 4.6☆ / 1251 reviews [fun=0.60] | UES Camera Dust Air Blower for DSLR & Mirrorless Lens & Sens
+    ✘ FUN FAIL: 4.8☆ / 8 reviews [fun=0.60] | Smart Bike Tracker Bell - Hidden Anti-Theft Bicycl
+    ✘ FUN FAIL: 3.0☆ / 8 reviews [fun=0.60] | SEVEN SWAN Smart Bike Tracker Bell - Hidden Anti-T
+    ✘ FUN FAIL: 4.8☆ / 64 reviews [fun=0.56] | Gracilaria 120PCS Vintage Plant Washi Paper Sticke
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.54] | 150 PC Funny Meme Stickers Sarcastic Decal for Adu
+    ✘ FUN FAIL: 4.1☆ / 1905 reviews [fun=0.54] | Portable Waist Under Shirt Fan, 23H Working Time, 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.54] | Acrylic Pet Cooling Fan USB Portable Cage Fan for 
+    ✘ FUN FAIL: 4.3☆ / 78 reviews [fun=0.54] | Metal Fidget Spinner for Adults - Spin-Activated T
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.54] | Metal Fidget Spinner for Adults - Spin-Activated T
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | CAMVATE Folding Multi-Tool with Allen Wrenches & S
+    ✘ FUN FAIL: 3.3☆ / 78 reviews [fun=0.52] | Mind Reader Posture Corrector, Adjustable Clavicle
+    ✔ FUN PASS: 4.4☆ / 4692 reviews [fun=0.52] | Peugeot Paris u'Select Pepper Grinder, Wooden Pepper Mill, 9
+    ✘ FUN FAIL: 3.8☆ / 116 reviews [fun=0.52] | Fellowes Office Suites Metal Adjustable Foot Rest,
+    ✘ FUN FAIL: 4.1☆ / 536 reviews [fun=0.52] | Fellowes Office Suites Adjustable Footrest with Mi
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | 3-Tier Rustproof Aluminum Corner Shower Shelf - Wa
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | Cherub WST-675 Clip-On Guitar Tuner Rechargeable w
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | ZYBGRD Handlebar Loud Speaker Rechargeable Bicycle
+    ✘ FUN FAIL: 4.1☆ / 2723 reviews [fun=0.50] | Color Land Slushie Maker Cup Frozen Magic Squeeze 
+    ✘ FUN FAIL: 4.1☆ / 2726 reviews [fun=0.50] | Color Land Slushy Cup, TIK TOK Slushie Maker Cup F
+    ✘ FUN FAIL: 4.1☆ / 2726 reviews [fun=0.50] | Color Land Slushy Cup, TIK TOK Slushie Maker Cup F
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.50] | 3 In1 Soil Tester Water PH Moisture Light Test Met
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.50] | TopTes TS-630 Moisture Meter & TS-710 Light Meter 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.50] | VELATEMOR Tuner Clip on Pickup Metal and Electron 
+    ✘ FUN FAIL: 5.0☆ / 3 reviews [fun=0.48] | VR Virtual Reality Headset Augmented Reality Gifts
+    ✔ FUN PASS: 4.5☆ / 619 reviews [fun=0.48] | OP/TECH USA Super Classic Camera Strap, Padded Neoprene Neck
+    ✔ FUN PASS: 4.7☆ / 288 reviews [fun=0.48] | 100 Unique Motivational Stickers for Adults Teens | Waterpro
+    ✔ FUN PASS: 4.4☆ / 562 reviews [fun=0.42] | BAIYINGMOER 50 Pcs Bakery Stickers for Scrapbooking, Waterpr
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | 2pcs Scallion Cutter Vegetable Shredder with Sharp
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | I Found This Humerus Cat Lover Clever Cat Decal St
+    ✔ FUN PASS: 4.3☆ / 236 reviews [fun=0.42] | 16.8V AC/DC Massage Gun Charger Adapter Compatible with Life
+    ✘ FUN FAIL: 4.2☆ / 4 reviews [fun=0.42] | Goldtouch GT7-0003 Gel Filled Wrist Rests, Ergonom
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Home Kitchen Use V60 Barista Coffee Set Accessorie
+    ✔ FUN PASS: 4.7☆ / 3466 reviews [fun=0.42] | 300PCS Motivational Inspirational Stickers for Scrapbook Pla
+    ✔ FUN PASS: 4.6☆ / 2602 reviews [fun=0.42] | 300PCS Inspirational Motivational Stickers for Scrapbook Pla
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Wall Mount Shower Hair Catcher, Silicone Shower Ha
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Mingzhe Silicone Hair Collector, Effective Hair Ca
+    ✘ FUN FAIL: 3.8☆ / 36 reviews [fun=0.42] | StarTech Anti Fatigue Mat, 20" x 30", Premium Poly
+    ✔ FUN PASS: 4.5☆ / 30364 reviews [fun=0.42] | TEKFUN LCD Writing Tablet for Kids, 10-inch Coloring Drawing
+    ✔ FUN PASS: 4.7☆ / 9358 reviews [fun=0.40] | Melissa & Doug Pattern Blocks and Boards with 120 Multi-Colo
+    ✘ FUN FAIL: 4.2☆ / 21 reviews [fun=0.36] | Iconic Arts Laminated 42x24 Poster: Tron Lamborghi
+    ✔ FUN PASS: 4.5☆ / 3597 reviews [fun=0.36] | D'Addario NS Micro Soundhole Tuner, Discreet Chromatic Acous
+    ✘ FUN FAIL: 4.1☆ / 22429 reviews [fun=0.30] | arsvita Car Audio Cassette to Aux Adapter, 3.5 MM 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Paradise Cay Publications, Inc. FAA VFR Sectional 
+    ✔ FUN PASS: 4.3☆ / 298 reviews [fun=0.30] | SDGSQHA Wireless Mouse - Cool Car Shape, 2.4Ghz Wireless, fo
+    ✘ FUN FAIL: 4.7☆ / 3 reviews [fun=0.30] | Greenlee 4860 Flat Top Storage Box, 48-Inch By 60-
+    ✘ FUN FAIL: 5.0☆ / 2 reviews [fun=0.30] | Milwaukee Packout 4 Drawer Tool Box
+    ✘ FUN FAIL: 4.8☆ / 12 reviews [fun=0.30] | Xiaoqijia 120mm Fan for AV Cabinets Server Racks |
+    ✔ FUN PASS: 4.3☆ / 414 reviews [fun=0.30] | Kruuse Buster Activity Mat for Dog Treat Puzzle, Enrichment 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Manual Coffee Grinder
+    ✔ FUN PASS: 4.5☆ / 208 reviews [fun=0.30] | Yoksas 320 Pcs Watercolor Washi Stickers - Forest, Flower, P
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | 6Rolls English Blessings PET Sticker 50mmX2m Photo
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | iPhone SE (2020) / 7 / 8 My Human Loves Self-Water
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | iPhone XS Max My Human Loves Self-Watering Planter
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | My Human Loves Self-Watering Planters - Cat Parent
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Adapter for Snailax SL-535 SL-535N SL-535BLK Heate
+    ✔ FUN PASS: 4.6☆ / 1045 reviews [fun=0.30] | Qline Underdesk Pencil Drawer Organizer Tray 23" W slide out
+    ✔ FUN PASS: 4.7☆ / 282 reviews [fun=0.30] | iDesign Plastic Divided Battery Organizer Insert, Coconut | 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | 1pc Bell Electric Scooter for Segway for Ninebot M
+    ✘ FUN FAIL: 4.5☆ / 83 reviews [fun=0.15] | Nicpower Massage Gun Charger Fit for Therabody The
+    ✘ FUN FAIL: 4.2☆ / 6254 reviews [fun=0.15] | Fellowes 48121 Standard Foot Rest, Graphite
+    ✘ FUN FAIL: 4.3☆ / 44 reviews [fun=0.15] | ChromaCast CC-440 Clip On Chromatic Tuner, Sunset 
+    ✘ FUN FAIL: 4.3☆ / 44 reviews [fun=0.15] | ChromaCast CC-440 Clip On Chromatic Tuner, Surf Gr
+  Tier done: 21 passing so far. Trying next tier in 5s...
+
+  › Tier 2 — Broader
+  [gifts_fun_under_50]
+    'gift for gadget lover'... (no new)
+    'unique gift under 50'... 
+      + [fun=0.30] 50 Pcs Underwater World in Bottles Stickers, Watercolor Ocea
+      +1
+    'impressive present gadget'... (no new)
+    'birthday gift unique cool'... (no new)
+    'white elephant gift useful'... (no new)
+    'gift for dad gadget'... (no new)
+    'secret santa gadget unique'... (no new)
+    total fun candidates: 1
+  [trending_viral_products]
+    'trending gadget viral'... (no new)
+    'shark tank product gadget'... (no new)
+    'instagram worthy gadget'... no results
+    'viral tiktok gadget amazon'... 
+      + [fun=0.66] Healthyish: The INSTANT SUNDAY TIMES BESTSELLER: The viral c
+
+      + [fun=0.42] Albert Can Cook: How To Cook Viral Recipes
+
+      + [fun=0.42] Shou Zi Chew:: A starting revelation regarding the CEO of Ti
+      +3
+    'product hunt gadget amazon'... (no new)
+    'popular unique find'... 
+      + [fun=0.30] Bob Ross by the Numbers (RP Minis)
+
+      + [fun=0.54] Bitzee Disney Interactive Toy & Digital Pet, Ages 5+ | Colle
+      +2
+    total fun candidates: 5
+  [problem_solver_clever]
+    'actually useful gadget'... 
+      + [fun=0.30] The Mr. Gadget® Consumer Tech Guide — Volume One: Electronic
+      +1
+    'life hack product'... (no new)
+    'problem solving tool clever'... 
+      + [fun=0.30] Problem Solving Tools: Solving work probelms at the root cau
+
+      + [fun=0.48] Solve It!: The Mindset and Tools of Smart Problem Solvers
+
+      + [fun=0.30] Tools for Thinking and Problem Solving
+
+      + [fun=0.30] Art of Problem Solving: Competition Math for Middle School
+      +4
+    total fun candidates: 5
+  [diy_maker_stem]
+    'DIY electronics kit'... 
+      + [fun=0.56] MIOYOOW DIY FM Radio Kit, Electronics Soldering Project for 
+      +1
+    'raspberry pi accessory'... 
+      + [fun=0.42] Hosyond 7 Inch Touchscreen IPS DSI Display Compatible with R
+
+      + [fun=0.50] CanaKit Raspberry Pi 5 Starter Kit PRO - Turbine Black (128G
+
+      + [fun=0.50] Freenove Ultimate Starter Kit for Raspberry Pi 5 4 Zero 2 W 
+
+      + [fun=0.30] Arducam 5MP Camera for Raspberry Pi, 1080P HD OV5647 Camera 
+      +4
+    total fun candidates: 5
+  Scraping ratings for 16 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ 0008730563: 4.4★ / 105 reviews
+⚠️ B0HFSBRP6M: 4.6★ / 3 reviews
+✅ B0CSJQHF6W: 4.6★ / 3983 reviews
+✅ B0CRSNCJ6Y: 4
+    stderr: PHASE 1: Checking 4 ASINs via PAAPI...
+  PAAPI found 0/4 ratings (cache grew by 0)
+⚠️ B0HNTQKZKM: 4.9★ / None reviews
+⚠️ 0139251405: 5.0★ / 1 reviews
+⚠️ 1934124206: 4.8★ / 6 reviews
+⚠️ B012V1HEP4: 4.4
+    Got 15/16 ratings for Tier 2 — Broader fun
+    ✔ FUN PASS: 4.4☆ / 105 reviews [fun=0.66] | Healthyish: The INSTANT SUNDAY TIMES BESTSELLER: The viral c
+    ✘ FUN FAIL: 4.6☆ / 3 reviews [fun=0.56] | MIOYOOW DIY FM Radio Kit, Electronics Soldering Pr
+    ✔ FUN PASS: 4.6☆ / 3983 reviews [fun=0.54] | Bitzee Disney Interactive Toy & Digital Pet, Ages 5+ | Colle
+    ✔ FUN PASS: 4.6☆ / 1461 reviews [fun=0.50] | CanaKit Raspberry Pi 5 Starter Kit PRO - Turbine Black (128G
+    ✔ FUN PASS: 4.6☆ / 4326 reviews [fun=0.50] | Freenove Ultimate Starter Kit for Raspberry Pi 5 4 Zero 2 W 
+    ✔ FUN PASS: 4.4☆ / 273 reviews [fun=0.48] | Solve It!: The Mindset and Tools of Smart Problem Solvers
+    ✘ FUN FAIL: 4.7☆ / 92 reviews [fun=0.42] | Albert Can Cook: How To Cook Viral Recipes
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.42] | Shou Zi Chew:: A starting revelation regarding the
+    ✔ FUN PASS: 4.3☆ / 472 reviews [fun=0.42] | Hosyond 7 Inch Touchscreen IPS DSI Display Compatible with R
+    ✔ FUN PASS: 4.5☆ / 150 reviews [fun=0.30] | 50 Pcs Underwater World in Bottles Stickers, Watercolor Ocea
+    ✔ FUN PASS: 4.3☆ / 7702 reviews [fun=0.30] | Bob Ross by the Numbers (RP Minis)
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.30] | The Mr. Gadget® Consumer Tech Guide — Volume One: 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Problem Solving Tools: Solving work probelms at th
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.30] | Tools for Thinking and Problem Solving
+    ✘ FUN FAIL: 4.8☆ / 6 reviews [fun=0.30] | Art of Problem Solving: Competition Math for Middl
+    ✔ FUN PASS: 4.4☆ / 1266 reviews [fun=0.30] | Arducam 5MP Camera for Raspberry Pi, 1080P HD OV5647 Camera 
+  Tier done: 30 passing so far. Trying next tier in 5s...
+
+  › Tier 3 — Safety Net
+  [niche_desk_office]
+    'cable management desk'... (no new)
+    'wrist rest ergonomic'... (no new)
+    'wireless charger stand'... (no new)
+    'desk lamp LED'... (no new)
+    'pen holder unique'... (no new)
+    'mouse pad premium large'... (no new)
+    'monitor riser stand'... (no new)
+    total fun candidates: 0
+  [bathroom_grooming]
+    'electric razor travel'... (no new)
+    'bathroom organizer space saving'... 
+      + [fun=0.54] Dorvos 18 x 12 Inch Stainless Steel Shower Niche, No Tile Ne
+      +1
+    'shower speaker waterproof'... (no new)
+    'electric toothbrush travel'... (no new)
+    'nail care kit'... 
+      + [fun=0.15] Replacement Files for The Stylus 23° White (Outer) ATIS (240
+
+      + [fun=0.62] RidaaFri 3000pcs Junk Case Charms Kit, DIY Phone Case & Nail
+
+      + [fun=0.96] Portable Lash Dryer Fan, ABS Gentle Airflow for Eyelash Exte
+
+      + [fun=0.30] Abaodam Geometric Cube Photo Props Set 4Pcs Foam Blocks for 
+      +4
+    total fun candidates: 5
+  [garden_outdoor_living]
+    'self watering planter'... (no new)
+    'indoor garden kit'... (no new)
+    'garden tool ergonomic'... 
+      + [fun=0.30] Plant Binder Machine Ergonomic Handheld Labor Saving Profess
+      +1
+    'smart plant sensor'... 
+      + [fun=0.48] DIYables Capacitive Soil Moisture Sensor, TLC555I Chip, for 
+
+      + [fun=0.60] MTDELE 10Pcs 3.3V Capacitive Soil Moisture Sensor Module | C
+
+      + [fun=1.00] UbiBot GS1-A1RS - Smart WiFi Temperature & Humidity Sensor -
+      +3
+    'LED grow light'... (no new)
+    'outdoor string light'... 
+      + [fun=0.30] Permanent Lights for House (Warm White, 54Ft 36LED) | Christ
+      +1
+    total fun candidates: 5
+  [audio_video_gadget]
+    'portable bluetooth speaker unique'... (no new)
+    'headphone stand premium'... 
+      + [fun=0.30] Sanus Headphone Stand (Black)
+      +1
+    'cable organizer travel'... (no new)
+    'webcam cover slider'... (no new)
+    'turntable vinyl accessory'... 
+      + [fun=0.30] Menesia Silver Record Weight Stabilizer, Vinyl Weight for Tu
+
+      + [fun=0.52] Hudson Hi-Fi BigBen Record Weight Stabilizer with Protective
+      +2
+    'USB DAC portable'... 
+      + [fun=0.30] MECHEN AP10 USB DAC Dongle 3.5mm/4.4mm HiFi Amp Balanced Bla
+
+      + [fun=0.64] BZINK USB C to 3.5mm Audio Adapter with CX31993+MAX97220 DAC
+      +2
+    total fun candidates: 5
+  [travel_adventure]
+    'packing cube organizer'... 
+      + [fun=0.15] Samsonite Fortis 2.0 Packing Cube Closet system, Graphite
+
+      + [fun=0.30] Ambitful D1 Cube Camera Insert Padded Organizer with Divider
+      +2
+    'travel adapter universal'... (no new)
+    'portable espresso maker'... 
+      + [fun=1.00] BoxWave Smart Gadget Compatible with Nomious Prime Brew Port
+      +1
+    'travel towel quick dry'... 
+      + [fun=0.30] Microfiber Car Cleaning Towel 30x30cm Absorbent Quick-Dry
+
+      + [fun=0.30] Alphacool Microfiber Instant Cooling Towel
+      +2
+    total fun candidates: 5
+  Scraping ratings for 20 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0C4KHR9S9: 4.8★ / 6 reviews
+⚠️ B0F44VZFH8: 4.4★ / None reviews
+⚠️ B0HKFR9KD1: 4.4★ / None reviews
+⚠️ B0F5GK4KWC
+    stderr: PHASE 1: Checking 8 ASINs via PAAPI...
+  PAAPI found 0/8 ratings (cache grew by 0)
+⚠️ B0D5MT9P61: 4.6★ / 49 reviews
+✅ B0CYCKMT4X: 4.7★ / 504 reviews
+⚠️ B0GH7VQWJ2: 5.0★ / 30 reviews
+⚠️ B0GQZH7216: 4.7
+    Got 15/20 ratings for Tier 3 — Safety Net fun
+    ✘ FUN FAIL: 4.8☆ / 6 reviews [fun=1.00] | UbiBot GS1-A1RS - Smart WiFi Temperature & Humidit
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | BoxWave Smart Gadget Compatible with Nomious Prime
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.96] | Portable Lash Dryer Fan, ABS Gentle Airflow for Ey
+    ✔ FUN PASS: 4.4☆ / 808 reviews [fun=0.64] | BZINK USB C to 3.5mm Audio Adapter with CX31993+MAX97220 DAC
+    ✘ FUN FAIL: 4.7☆ / 29 reviews [fun=0.62] | RidaaFri 3000pcs Junk Case Charms Kit, DIY Phone C
+    ✘ FUN FAIL: 4.6☆ / 10 reviews [fun=0.60] | MTDELE 10Pcs 3.3V Capacitive Soil Moisture Sensor 
+    ✘ FUN FAIL: 5.0☆ / 6 reviews [fun=0.54] | Dorvos 18 x 12 Inch Stainless Steel Shower Niche, 
+    ✔ FUN PASS: 4.8☆ / 2177 reviews [fun=0.52] | Hudson Hi-Fi BigBen Record Weight Stabilizer with Protective
+    ✘ FUN FAIL: 4.5☆ / 13 reviews [fun=0.48] | DIYables Capacitive Soil Moisture Sensor, TLC555I 
+    ✘ FUN FAIL: 2.6☆ / 3 reviews [fun=0.30] | Abaodam Geometric Cube Photo Props Set 4Pcs Foam B
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Plant Binder Machine Ergonomic Handheld Labor Savi
+    ✘ FUN FAIL: 4.3☆ / 42 reviews [fun=0.30] | Permanent Lights for House (Warm White, 54Ft 36LED
+    ✘ FUN FAIL: 4.6☆ / 49 reviews [fun=0.30] | Sanus Headphone Stand (Black)
+    ✔ FUN PASS: 4.7☆ / 504 reviews [fun=0.30] | Menesia Silver Record Weight Stabilizer, Vinyl Weight for Tu
+    ✘ FUN FAIL: 5.0☆ / 30 reviews [fun=0.30] | MECHEN AP10 USB DAC Dongle 3.5mm/4.4mm HiFi Amp Ba
+    ✘ FUN FAIL: 4.7☆ / 44 reviews [fun=0.30] | Ambitful D1 Cube Camera Insert Padded Organizer wi
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Microfiber Car Cleaning Towel 30x30cm Absorbent Qu
+    ✘ FUN FAIL: 4.2☆ / 3 reviews [fun=0.30] | Alphacool Microfiber Instant Cooling Towel
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.15] | Replacement Files for The Stylus 23° White (Outer)
+    ✘ FUN FAIL: 3.9☆ / 6 reviews [fun=0.15] | Samsonite Fortis 2.0 Packing Cube Closet system, G
+
+  Phase 1 complete: 120 total fun candidates, 33 passing filter
+
+────────────────────────────────────────────────────────────
+  PHASE 2: Standard Product Search (need ~33 candidates)
+────────────────────────────────────────────────────────────
+
+
+--- DESK_GAMING ---
+  'ergonomic desk accessory unique'... (no new)
+  'cable management clever'... (no new)
+  'monitor arm premium'... (no new)
+  'gaming desk organizer'... (no new)
+  'standing desk accessory'... (no new)
+  'wrist rest ergonomic'... (no new)
+  'desk lamp innovative'... (no new)
+  'mouse pad large premium'... (no new)
+  total: 0
+
+--- OUTDOOR ---
+  'camping essential'... (no new)
+  'outdoor gear'... (no new)
+  'hiking accessory'... (no new)
+  'backyard game'... 
+    + Walkie Talkies for Kids, Birthday Gift for 2‑6 Year Old Boys [fun=0.60]
+
+    + Poolmaster 72786 Above-Ground Pool Water Volleyball and Badm
+
+    + Gemscream 2 Pcs Inflatable Sailing Boat Raceway, 10ft Portab [fun=0.54]
+    +3
+  total: 3
+
+--- TOOLS ---
+  'home improvement tool'... 
+    + Pasco 3254 4" ram bit
+    +1
+  'DIY gadget'... 
+    + Tienyuu 120PCS Cell Phone Split Ring Straps – Detachable Lan
+
+    + Kimmybow 5.1 Inch 1520x720 Flexible OLED Touch Display with  [fun=0.80]
+    +2
+  total: 3
+
+--- KITCHEN ---
+  'unique kitchen gadget'... (no new)
+  'clever kitchen tool'... 
+    + (3PCs) Milf Man I Love Frogs 3" Sticker, Adult Joke Humor Fr
+    +1
+  'silicone kitchen accessory'... (no new)
+  'baking tool'... 
+    + Escali Pana V136 Large Volume Measuring Kitchen/Baking/Cooki
+
+    + MARCATO Ravioli Tablet. Ravioli Powder Pink Ravioli Mould. A [fun=0.60]
+    +2
+  total: 3
+
+--- FITNESS_RECOVERY ---
+  'muscle recovery tool'... 
+    + EPLKAYNCBFRX Massage Gun 12 Heads High Frequency | Massage G
+
+    + CoolMouse NEBMLR-55
+
+    + Mamstcd 26V Adapter Charger for Ekrin Athletics B37 Massage 
+    +3
+  total: 3
+
+--- LIFESTYLE ---
+  'everyday carry'... (no new)
+  'EDC gear'... (no new)
+  'travel essential'... (no new)
+  'phone accessory'... (no new)
+  'desk organizer'... (no new)
+  total: 0
+
+--- TECH_GADGETS ---
+  'USB hub premium design'... 
+    + HM LAB Z‑NEO 8K USB Gaming Hub with Custom Display, Independ [fun=0.72]
+    +1
+  'wireless charger unique stand'... (no new)
+  'bluetooth gadget clever useful'... (no new)
+  'desk toy functional adult'... 
+    + Big Enter Supersized Key USB Pillow Office Desktop Travel Na
+    +1
+  'tech organizer compact travel'... (no new)
+  'eInk display gadget unique'... (no new)
+  'mini projector portable personal'... (no new)
+  'digital gadget minimal design'... 
+    + DLO TransPod All-in-One Car Solution for iPod (Black)
+    +1
+  total: 3
+
+--- AUDIO_VIDEO ---
+  'bluetooth speaker unique design'... (no new)
+  'headphone stand premium material'... (no new)
+  'microphone accessory clever'... 
+    + Bonsicoky 4 Pack Microphone Anti-Roll Rubber Rings | Multi C
+
+    + CCeCCe 3 Set Wireless Microphone Protector Anti-rolling Ring
+    +2
+  'webcam cover premium slider'... (no new)
+  'earbuds case unique leather'... 
+    + CHULEAG Charging Case Cover for Apple Airpods Pro 3 (2025).  [fun=1.00]
+    +1
+  total: 3
+
+--- LIGHTING_DECOR ---
+  'LED lamp unique sculptural'... 
+    + Hinkley 4.5W G9 LED Replacement Lamp, White Finish
+    +1
+  'smart light bulb non standard'... (no new)
+  'night light kids adults unique'... (no new)
+  'string light clever outdoor'... (no new)
+  'desk lamp architect design'... (no new)
+  'reading light clip on premium'... (no new)
+  'mood light color changing creative'... (no new)
+  'sensor light closet cabinet'... (no new)
+  total: 1
+
+  Phase 2 complete: 19 standard candidates
+
+────────────────────────────────────────────────────────────
+  PHASE 3: Standard Product Rating Filter
+  Standard >= 4.5☆ / 100 reviews
+────────────────────────────────────────────────────────────
+  Cooldown 5s before scraping standard products...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0DNZ2TKWV: 4.4★ / 580 reviews
+⚠️ B004T9UK94: 3.9★ / 205 reviews
+⚠️ B0FH15ZQ3F: 5.0★ / 1 reviews
+⚠️ B005JZM6Z8: 
+    stderr: PHASE 1: Checking 7 ASINs via PAAPI...
+  PAAPI found 0/7 ratings (cache grew by 0)
+⚠️ B0GZLQBC95: 5.0★ / 3 reviews
+⚠️ B0BPQWCX72: 4.6★ / 88 reviews
+⚠️ B000EF3D4Q: 3.6★ / 142 reviews
+⚠️ B0DYF28NL5: 4.8
+    Got 15/19 ratings for standard products
+    FAIL: 4.4☆ / 580 reviews | Walkie Talkies for Kids, Birthday Gift for 2‑6 Yea
+    FAIL: 3.9☆ / 205 reviews | Poolmaster 72786 Above-Ground Pool Water Volleybal
+    FAIL: 5.0☆ / 1 reviews | Gemscream 2 Pcs Inflatable Sailing Boat Raceway, 1
+    FAIL: 3.8☆ / 6 reviews | Pasco 3254 4" ram bit
+    FAIL: 4.3☆ / 21 reviews | Tienyuu 120PCS Cell Phone Split Ring Straps – Deta
+    FAIL: 0☆ / 0 reviews | Kimmybow 5.1 Inch 1520x720 Flexible OLED Touch Dis
+    FAIL: 0☆ / 0 reviews | (3PCs) Milf Man I Love Frogs 3" Sticker, Adult Jok
+    FAIL: 4.3☆ / 293 reviews | Escali Pana V136 Large Volume Measuring Kitchen/Ba
+    FAIL: 4.4☆ / 7 reviews | MARCATO Ravioli Tablet. Ravioli Powder Pink Raviol
+    FAIL: 0☆ / 0 reviews | EPLKAYNCBFRX Massage Gun 12 Heads High Frequency |
+    FAIL: 4.6☆ / 56 reviews | CoolMouse NEBMLR-55
+    FAIL: 0☆ / 0 reviews | Mamstcd 26V Adapter Charger for Ekrin Athletics B3
+    FAIL: 5.0☆ / 3 reviews | HM LAB Z‑NEO 8K USB Gaming Hub with Custom Display
+    FAIL: 4.6☆ / 88 reviews | Big Enter Supersized Key USB Pillow Office Desktop
+    FAIL: 3.6☆ / 142 reviews | DLO TransPod All-in-One Car Solution for iPod (Bla
+    FAIL: 4.8☆ / 61 reviews | Bonsicoky 4 Pack Microphone Anti-Roll Rubber Rings
+    FAIL: 4.3☆ / 9 reviews | CCeCCe 3 Set Wireless Microphone Protector Anti-ro
+    PASS: 4.7☆ / 280 reviews | CHULEAG Charging Case Cover for Apple Airpods Pro 3 (2025). 
+    FAIL: 4.4☆ / 2 reviews | Hinkley 4.5W G9 LED Replacement Lamp, White Finish
+
+  After rating filter: 3/27 products
+
+  ENRICHMENT: PAAPI prices for 3 products
+  Enrichment complete
+
+  Final batch: 3 products (target 27)
+✓ Pass 2: 3 new products (running total 6)
+  [checkpoint] 6 products -> curated_batch_2026-12-02.json
+  Only 6/14 — digging deeper in 60s (count -> 4)...
+
+============================================================
+  CURATION PASS 3/4 (count_per_category=4)
+============================================================
+
+============================================================
+WorthItGoods Product Curation Pipeline
+Target: 36 products (4 per category)
+Active categories: desk_gaming, outdoor, tools, kitchen, fitness_recovery, lifestyle, tech_gadgets, audio_video, lighting_decor
+============================================================
+
+────────────────────────────────────────────────────────────
+  PHASE 0: LLM Query Diversity Generation
+────────────────────────────────────────────────────────────
+  [LLM] : llm_home_bar: cocktail smoker kit
+  [LLM] : llm_home_bar: whiskey stones gift
+  [LLM] : llm_craft_hobbies: resin mold starter kit
+  [LLM] : llm_craft_hobbies: beginner crochet kit
+  [LLM] : llm_baking_gadgets: silicone baking mat
+  [LLM] : llm_baking_gadgets: dough scraper set
+  [LLM] : llm_bird_watching: window bird feeder
+  [LLM] : llm_bird_watching: compact birding binoculars
+  [LLM] : llm_travel_comfort: travel foot hammock
+  [LLM] : llm_travel_comfort: luggage cup holder
+  [LLM] : llm_party_game_night: mini tabletop game
+  [LLM] : llm_party_game_night: party card game adults
+  LLM query gen: added 12 new queries across 6 categories
+
+
+────────────────────────────────────────────────────────────
+  PHASE 1: Fun Product Search (3 tiers, no early exit)
+────────────────────────────────────────────────────────────
+
+
+  › Tier 1 — Primary
+  [tech_gadgets_fun]
+    'cool desk toy'...   [giant-allowance 1/2] Magnetic Phone Stand & Fidget Spinner Combo for Ma
+
+      + [fun=0.90] Flying Orb Ball Toys Magic Gift MemoOrb Hover Boomerang Spin
+
+      + [fun=0.90] Flying Orb Ball Toys Magic Gift MemoOrb Hover Boomerang Spin
+
+      + [fun=0.94] TinyCircuits TinyTV 2 Portable Retro Mini TV – 1.14″ IPS Scr
+      +3
+    'fun tech gadget gift'... (no new)
+    'bluetooth gadget clever'... 
+      + [fun=0.72] Ready to Pair Funny Dating Bluetooth Single Breakup Love Har
+      +1
+    'USB gadget unique small'... (no new)
+    'desk accessory cool gadget'... (no new)
+    'solar powered gadget portable'... 
+      + [fun=0.88] Garosa Solar Powered Fan, 6V 4.5W Portable USB Rechargeable 
+      +1
+    total fun candidates: 5
+  [edc_interesting]
+    'titanium EDC pen'... 
+      + [fun=0.64] SICOPERT Titanium Alloy EDC Pen with Whistle, Stylus Pen for
+
+      + [fun=0.98] Titanium Alloy EDC Pen, Click Fidget Personalized Colorful S
+
+      + [fun=0.98] Titanium Alloy EDC Pen, Click Fidget Personalized Colorful S
+      +3
+    'pocket tool multitool'... 
+      + [fun=0.52] CAMVATE Folding Multi-Tool with Allen Wrenches & Screwdriver
+
+      + [fun=0.72] CAMVATE Folding 6-in-1 Multi-Tool Kit(Blue)-3801
+      +2
+    total fun candidates: 5
+  [retro_vintage_nostalgia]
+    'retro bluetooth speaker'... (no new)
+    'vintage style desk lamp'... (no new)
+    'mechanical keyboard retro'... (no new)
+    'classic design modern tech'... 
+      + [fun=1.00] 8BitDo GC Bluetooth Gamepad for Switch 1/2 & Windows PC, Pur
+
+      + [fun=0.48] VR Virtual Reality Headset Augmented Reality Gifts Unisex-Ad
+  [giant-allowance 2/2] Wokyis G3S Vertical Stand for Mac mini M6/M5 Pro/M
+
+      + [fun=0.48] OP/TECH USA Super Classic Camera Strap, Padded Neoprene Neck
+
+      + [fun=0.90] OP/TECH USA Super Classic Combo Camera Strap Kit – Adjustabl
+      +4
+    'retro game console mini'... (no new)
+    'cassette tape bluetooth'... 
+      + [fun=0.30] arsvita Car Audio Cassette to Aux Adapter, 3.5 MM Auxillary 
+      +1
+    total fun candidates: 5
+  [kitchen_curious]
+    'unique kitchen tool'... 
+      + [fun=0.48] 100 Unique Motivational Stickers for Adults Teens | Waterpro
+
+      + [fun=0.42] BAIYINGMOER 50 Pcs Bakery Stickers for Scrapbooking, Waterpr
+      +2
+    'clever kitchen gadget'... (no new)
+    'silicone kitchen helper'... (no new)
+    'baking gadget cool'... 
+      + [fun=0.60] Duck Jar Spatula Unique Kitchen Gadgets Jar Scraper Cookie B
+      +1
+    'chef recommended gadget'... (no new)
+    'magnetic kitchen tool'... (no new)
+    'space saving kitchen gadget'... 
+      + [fun=0.42] 2pcs Scallion Cutter Vegetable Shredder with Sharp Blades | 
+      +1
+    'not your typical kitchen tool'... 
+      + [fun=0.42] DMT (Diamond Machining Technology) 6-inch Diamond Whetstone 
+      +1
+    total fun candidates: 5
+  [home_quirky]
+    'unique home decor gadget'... (no new)
+    'conversation piece home'... 
+      + [fun=0.84] 17-19oz Vintage Phone Ornament, Hand-Painted Resin | Cafe Ba
+
+      + [fun=0.84] Antique Style Functional Candlestick Phone Retro Home Decor 
+
+      + [fun=0.54] 150 PC Funny Meme Stickers Sarcastic Decal for Adults Water 
+      +3
+    'interesting wall art'... 
+      + [fun=0.36] Iconic Arts Laminated 42x24 Poster: Tron Lamborghini Aventad
+
+      + [fun=0.30] Paradise Cay Publications, Inc. FAA VFR Sectional Chart Los 
+      +2
+    total fun candidates: 5
+  [outdoor_adventure]
+    'camping essential unique'... (no new)
+    'outdoor gear cool gadget'... 
+      + [fun=0.54] Portable Waist Under Shirt Fan, 23H Working Time, 6200 RPM S
+      +1
+    'travel gadget compact'... (no new)
+    'hiking accessory useful'... (no new)
+    'portable hammock travel'... (no new)
+    'backpack gadget organizer'... (no new)
+    'emergency gear multiuse'... 
+      + [fun=0.66] Orange Emergency Gear Bag, Portable Survival Backpack | Heav
+
+      + [fun=1.00] Emergency Preparedness Bag, Reflective Heavy Duty Nylon Gear
+      +2
+    'solar camping light'... (no new)
+    total fun candidates: 3
+  [car_tech_gear]
+    'car gadget useful cool'... 
+      + [fun=0.30] SDGSQHA Wireless Mouse - Cool Car Shape, 2.4Ghz Wireless, fo
+      +1
+    'vehicle organizer clever'... (no new)
+    'car accessory tech unique'... (no new)
+    'dashboard gadget magnetic'... (no new)
+    'car interior accessory premium'... (no new)
+    'garage tool organizer'... 
+      + [fun=0.30] Greenlee 4860 Flat Top Storage Box, 48-Inch By 60-Inch By 30
+
+      + [fun=0.30] Milwaukee Packout 4 Drawer Tool Box
+      +2
+    'road trip essential gadget'... (no new)
+    'automotive gadget small'... (no new)
+    total fun candidates: 3
+  [pet_lover_gadgets]
+    'cool pet gadget'... 
+      + [fun=0.54] Acrylic Pet Cooling Fan USB Portable Cage Fan for Hamsters S
+
+      + [fun=0.30] Xiaoqijia 120mm Fan for AV Cabinets Server Racks | 5V/12V US
+
+      + [fun=0.64] Bird Cage Cooling Fan - USB Rechargeable, Quiet Mount Ventil
+      +3
+    'dog toy interactive'... 
+      + [fun=0.30] Kruuse Buster Activity Mat for Dog Treat Puzzle, Enrichment 
+      +1
+    'cat accessory clever'... 
+      + [fun=0.42] I Found This Humerus Cat Lover Clever Cat Decal Sticker for 
+      +1
+    total fun candidates: 5
+  [health_fitness_gadget]
+    'massage gun mini'... 
+      + [fun=0.42] 16.8V AC/DC Massage Gun Charger Adapter Compatible with Life
+
+      + [fun=0.15] Nicpower Massage Gun Charger Fit for Therabody Theragun Mini
+      +2
+    'posture corrector comfortable'... 
+      + [fun=0.52] Mind Reader Posture Corrector, Adjustable Clavicle Brace, Li
+
+      + [fun=0.72] Upright GO 2 Premium | Posture Trainer & Tracker for Women &
+
+      + [fun=0.42] Goldtouch GT7-0003 Gel Filled Wrist Rests, Ergonomic, 2-pc. 
+      +3
+    total fun candidates: 5
+  [viral_discovery_engagement]
+    'tiktok viral gadget'... 
+      + [fun=0.50] Color Land Slushie Maker Cup Frozen Magic Squeeze Slushy Cup
+
+      + [fun=0.50] Color Land Slushy Cup, TIK TOK Slushie Maker Cup Frozen Magi
+
+      + [fun=0.50] Color Land Slushy Cup, TIK TOK Slushie Maker Cup Frozen Magi
+
+      + [fun=0.54] Metal Fidget Spinner for Adults - Spin-Activated Transformat
+
+      + [fun=0.54] Metal Fidget Spinner for Adults - Spin-Activated Transformat
+      +5
+    total fun candidates: 5
+  [llm_coffee_brewing]
+    'manual coffee grinder'... 
+      + [fun=0.52] Peugeot Paris u'Select Pepper Grinder, Wooden Pepper Mill, 9
+
+      + [fun=0.30] Manual Coffee Grinder
+
+      + [fun=0.60] UES Camera Dust Air Blower for DSLR & Mirrorless Lens & Sens
+
+      + [fun=0.42] Home Kitchen Use V60 Barista Coffee Set Accessories manual G
+      +4
+    'coffee dosing funnel'... 
+      + [fun=0.61] Coffee Dosing Ring Aluminum Leakage Proof Replacement Funnel
+      +1
+    total fun candidates: 5
+  [llm_journaling_stationery]
+    'planner sticker set'... 
+      + [fun=0.42] 300PCS Motivational Inspirational Stickers for Scrapbook Pla
+
+      + [fun=0.42] 300PCS Inspirational Motivational Stickers for Scrapbook Pla
+      +2
+    'washi tape set'... 
+      + [fun=0.30] Yoksas 320 Pcs Watercolor Washi Stickers - Forest, Flower, P
+
+      + [fun=0.56] Gracilaria 120PCS Vintage Plant Washi Paper Stickers Flower 
+
+      + [fun=0.30] 6Rolls English Blessings PET Sticker 50mmX2m Photo Album
+      +3
+    total fun candidates: 5
+  [llm_plant_care]
+    'self watering planter'... 
+      + [fun=0.30] iPhone SE (2020) / 7 / 8 My Human Loves Self-Watering Plante
+
+      + [fun=0.30] iPhone XS Max My Human Loves Self-Watering Planters - Cat Pa
+
+      + [fun=0.30] My Human Loves Self-Watering Planters - Cat Parent Hobby Pop
+      +3
+    'plant moisture meter'... 
+      + [fun=0.50] 3 In1 Soil Tester Water PH Moisture Light Test Meter Kit for
+
+      + [fun=0.50] TopTes TS-630 Moisture Meter & TS-710 Light Meter – Reliable
+      +2
+    total fun candidates: 5
+  [llm_cleaning_tools]
+    'electric spin scrubber'... (no new)
+    'drain hair catcher'... 
+      + [fun=0.42] Wall Mount Shower Hair Catcher, Silicone Shower Hair Collect
+
+      + [fun=0.42] Mingzhe Silicone Hair Collector, Effective Hair Catching Sol
+      +2
+    total fun candidates: 2
+  [llm_wfh_comfort]
+    'under desk footrest'... 
+      + [fun=0.15] Fellowes 48121 Standard Foot Rest, Graphite
+
+      + [fun=0.52] Fellowes Office Suites Metal Adjustable Foot Rest, Black
+
+      + [fun=0.52] Fellowes Office Suites Adjustable Footrest with Microban Pro
+
+      + [fun=0.42] StarTech Anti Fatigue Mat, 20" x 30", Premium Polyurethane (
+
+      + [fun=0.30] Adapter for Snailax SL-535 SL-535N SL-535BLK Heated Footrest
+      +5
+    total fun candidates: 5
+  [llm_toddler_gear]
+    'toddler busy board'... 
+      + [fun=0.40] Melissa & Doug Pattern Blocks and Boards with 120 Multi-Colo
+
+      + [fun=0.73] Hape E1010 Magnetic All in 1 Kids Height Adjustable Drawing 
+      +2
+    'silicone suction plate'... (no new)
+    total fun candidates: 2
+  [llm_desk_organization]
+    'desk cable tray'... (no new)
+    'monitor riser wood'... (no new)
+    'drawer organizer small'... 
+      + [fun=0.30] Qline Underdesk Pencil Drawer Organizer Tray 23" W slide out
+
+      + [fun=0.30] iDesign Plastic Divided Battery Organizer Insert, Coconut | 
+      +2
+    total fun candidates: 2
+  [llm_bathroom_upgrades]
+    'shower steam gift'... (no new)
+    'corner shower shelf'... 
+      + [fun=0.52] 3-Tier Rustproof Aluminum Corner Shower Shelf - Wall-Mounted
+      +1
+    'stone bath mat'... (no new)
+    total fun candidates: 1
+  [llm_music_hobby]
+    'clip on tuner'... 
+      + [fun=0.36] D'Addario NS Micro Soundhole Tuner, Discreet Chromatic Acous
+
+      + [fun=0.15] ChromaCast CC-440 Clip On Chromatic Tuner, Sunset Orange, Pa
+
+      + [fun=0.15] ChromaCast CC-440 Clip On Chromatic Tuner, Surf Green, Pack 
+
+      + [fun=0.52] Cherub WST-675 Clip-On Guitar Tuner Rechargeable with Color 
+
+      + [fun=0.50] VELATEMOR Tuner Clip on Pickup Metal and Electron | Professi
+      +5
+    total fun candidates: 5
+  [llm_bike_commute]
+    'loud bike bell'... 
+      + [fun=0.60] Smart Bike Tracker Bell - Hidden Anti-Theft Bicycle GPS Loca
+
+      + [fun=0.60] SEVEN SWAN Smart Bike Tracker Bell - Hidden Anti-Theft Bicyc
+
+      + [fun=0.30] 1pc Bell Electric Scooter for Segway for Ninebot MAX G3/F3/Z
+
+      + [fun=0.52] ZYBGRD Handlebar Loud Speaker Rechargeable Bicycle Motorcycl
+      +4
+    'handle'... 
+      + [fun=0.80] SmallRig Lightweight NATO Top Handle for DSLR Camera Cage - 
+      +1
+    total fun candidates: 5
+  [llm_home_bar]
+    'cocktail smoker kit'... 
+      + [fun=0.50] Electric Whiskey Smoker Kit, Cocktail Smoker with Heating Sy
+
+      + [fun=0.86] Electric Whiskey Smoker Kit Cocktail Smoker with 6 Wood Chip
+
+      + [fun=0.50] Whiskey Smoker Kit with Torch, Christmas Birthday Gifts for 
+
+      + [fun=0.50] JIDI Whiskey Smoker Kit with Torch & Wood Chips, Old Fashion
+      +4
+    'whiskey stones gift'... (no new)
+    total fun candidates: 4
+  [llm_craft_hobbies]
+    'resin mold starter kit'... 
+      + [fun=0.74] Epoxy Resin Kit with Light for Beginners, DIY Crafts for Adu
+
+      + [fun=0.74] LET'S RESIN 16oz Epoxy Resin Kits and Molds Complete Set for
+
+      + [fun=0.62] KISREL Epoxy Resin Kit 32OZ with Molds, Dried Flowers & Tool
+
+      + [fun=0.74] HeyClear 18oz Epoxy Resin Kit Molds Complete Set for Beginne
+
+      + [fun=0.62] KISREL Epoxy Resin Kit for Beginners, 32oz Resin Kit with Co
+      +5
+    total fun candidates: 5
+  [llm_baking_gadgets]
+    'silicone baking mat'... 
+      + [fun=0.42] Fox Run Non-Stick Baking Mat, Silicone, 11.75-Inch x 16.5-In
+
+      + [fun=0.42] Bright Silicone Baking Mats 9x8 Inch Rubber Base Mouse Pad
+
+      + [fun=0.42] Bright Silicone Baking Mats Mouse Pad 9x8 Inch with Rubber B
+
+      + [fun=0.42] Hengtianmei Heat Insulation Silicone Repair Mat with Scale R
+
+      + [fun=0.42] Hengtianmei Heat Insulation Silicone Repair Mat with Scale R
+      +5
+    total fun candidates: 5
+  [llm_bird_watching]
+    'window bird feeder'... 
+      + [fun=0.30] Plustek PS186 Desktop Document Scanner | with 50-pages Auto 
+
+      + [fun=0.30] 2 (Pieces) 3" and 5" No Feeding Bird, Waterproof Vinyl Decal
+
+      + [fun=0.30] StickerTalk Thank You Do Not Feed The Birds Vinyl Sticker, 5
+      +3
+    'compact birding binoculars'... 
+      + [fun=0.72] Bushnell PowerView 10x42 Compact Roof Prism Binoculars, Blac
+
+      + [fun=0.42] Nikon PROSTAFF P3 10x30 Binocular | Waterproof, fogproof, ru
+      +2
+    total fun candidates: 5
+  [llm_travel_comfort]
+    'travel foot hammock'... 
+      + [fun=0.15] BASIC CONCEPTS Airplane Foot Hammock for Plane Travel Essent
+
+      + [fun=0.52] Foot Hammock for Plane Travel, No Collapse Thickened Bamboo 
+      +2
+    'luggage cup holder'... 
+      + [fun=0.54] BEVLEDGE The US Patented- Airplane Window Organization Stati
+      +1
+    total fun candidates: 3
+  [llm_party_game_night]
+    'mini tabletop game'... 
+      + [fun=0.60] Doc and Pies Arcade Factory Classic Home Arcade Machine - Ta
+
+      + [fun=0.60] Doc and Pies Arcade Factory Classic Home Arcade Machine - Ta
+
+      + [fun=0.30] Games Workshop 64-71 Warhammer Middle Earth - Fellowship Of 
+
+      + [fun=0.42] Games Workshop - Middle-Earth : The Hobbit/Lord of The Rings
+
+      + [fun=0.50] Custom Mini Cephalobot Card_No.439
+      +5
+    total fun candidates: 5
+  Scraping ratings for 110 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0HRFR93QG: 4.8★ / None reviews
+⚠️ B0HS7ZCCXT: None★ / None reviews
+   ERROR: Could not extract rating data from
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+✅ B0CBMTQ92Z: 4.7★ / 745 reviews
+⚠️ B0FL781SQJ: 4.4★ / 203 reviews
+✅ B09B36YF1R: 4.6★ / 3618 reviews
+✅ B0DSVNNWX6: 
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+✅ B0F48BJWM3: 4.7★ / 283 reviews
+✅ B0DXF5CBHJ: 4.6★ / 328 reviews
+⚠️ B0HSRYK5J1: 4.6★ / None reviews
+⚠️ B0G1BCN3Y7:
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0FMQX5MVN: 4.7★ / None reviews
+⚠️ B0F9Y533DR: 4.3★ / 78 reviews
+⚠️ B0FX95Z96B: 5.0★ / 1 reviews
+⚠️ B07KXL1YVM: 
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0FBRDM2YF: 4.1★ / 390 reviews
+⚠️ B0CJXWTW8L: 4.1★ / 2723 reviews
+⚠️ B09NQ7P4CV: 4.1★ / 2726 reviews
+⚠️ B088885K
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+✅ B0043WKRCW: 4.5★ / 619 reviews
+✅ B0G4P6J3K7: 4.7★ / 288 reviews
+⚠️ B0GLZ9GQTP: 4.4★ / 562 reviews
+⚠️ B0HMP384XF: 
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0HK7VDP1Y: 3.9★ / None reviews
+⚠️ B06X9L9QJH: 3.8★ / 36 reviews
+✅ B001LUYK1I: 4.7★ / 699 reviews
+⚠️ B0F7MQVMFF:
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B07N2KPTGW: 4.1★ / 22429 reviews
+⚠️ B07SK9LPGF: 4.8★ / None reviews
+⚠️ B0CKQLHJ3N: 4.3★ / 298 reviews
+⚠️ B002NQT
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0DW4HXN5Z: None★ / None reviews
+   ERROR: Could not extract rating data from page
+⚠️ B0GY3WPFQC: None★ / None r
+    stderr: PHASE 1: Checking 2 ASINs via PAAPI...
+  PAAPI found 0/2 ratings (cache grew by 0)
+⚠️ B00E1OBQF4: 4.3★ / 44 reviews
+⚠️ B07SK6ZFLM: 4.1★ / 10725 reviews
+
+    Got 76/110 ratings for Tier 1 — Primary fun
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | 8BitDo GC Bluetooth Gamepad for Switch 1/2 & Windo
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | Emergency Preparedness Bag, Reflective Heavy Duty 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.98] | Titanium Alloy EDC Pen, Click Fidget Personalized 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.98] | Titanium Alloy EDC Pen, Click Fidget Personalized 
+    ✔ FUN PASS: 4.5☆ / 404 reviews [fun=0.94] | TinyCircuits TinyTV 2 Portable Retro Mini TV – 1.14″ IPS Scr
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.90] | Flying Orb Ball Toys Magic Gift MemoOrb Hover Boom
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.90] | Flying Orb Ball Toys Magic Gift MemoOrb Hover Boom
+    ✔ FUN PASS: 4.4☆ / 118 reviews [fun=0.90] | OP/TECH USA Super Classic Combo Camera Strap Kit – Adjustabl
+    ✘ FUN FAIL: 2.5☆ / 66 reviews [fun=0.88] | Garosa Solar Powered Fan, 6V 4.5W Portable USB Rec
+    ✔ FUN PASS: 4.6☆ / 322 reviews [fun=0.86] | Electric Whiskey Smoker Kit Cocktail Smoker with 6 Wood Chip
+    ✘ FUN FAIL: 2.9☆ / 5 reviews [fun=0.84] | 17-19oz Vintage Phone Ornament, Hand-Painted Resin
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.84] | Antique Style Functional Candlestick Phone Retro H
+    ✔ FUN PASS: 4.7☆ / 745 reviews [fun=0.80] | SmallRig Lightweight NATO Top Handle for DSLR Camera Cage - 
+    ✔ FUN PASS: 4.4☆ / 203 reviews [fun=0.74] | Epoxy Resin Kit with Light for Beginners, DIY Crafts for Adu
+    ✔ FUN PASS: 4.6☆ / 3618 reviews [fun=0.74] | LET'S RESIN 16oz Epoxy Resin Kits and Molds Complete Set for
+    ✔ FUN PASS: 4.6☆ / 846 reviews [fun=0.74] | HeyClear 18oz Epoxy Resin Kit Molds Complete Set for Beginne
+    ✔ FUN PASS: 4.7☆ / 9198 reviews [fun=0.73] | Hape E1010 Magnetic All in 1 Kids Height Adjustable Drawing 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.72] | Ready to Pair Funny Dating Bluetooth Single Breaku
+    ✘ FUN FAIL: 3.0☆ / 2 reviews [fun=0.72] | CAMVATE Folding 6-in-1 Multi-Tool Kit(Blue)-3801
+    ✘ FUN FAIL: 3.8☆ / 6613 reviews [fun=0.72] | Upright GO 2 Premium | Posture Trainer & Tracker f
+    ✔ FUN PASS: 4.6☆ / 898 reviews [fun=0.72] | Bushnell PowerView 10x42 Compact Roof Prism Binoculars, Blac
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.66] | Orange Emergency Gear Bag, Portable Survival Backp
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.64] | SICOPERT Titanium Alloy EDC Pen with Whistle, Styl
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.64] | Bird Cage Cooling Fan - USB Rechargeable, Quiet Mo
+    ✔ FUN PASS: 4.7☆ / 283 reviews [fun=0.62] | KISREL Epoxy Resin Kit 32OZ with Molds, Dried Flowers & Tool
+    ✔ FUN PASS: 4.6☆ / 328 reviews [fun=0.62] | KISREL Epoxy Resin Kit for Beginners, 32oz Resin Kit with Co
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.61] | Coffee Dosing Ring Aluminum Leakage Proof Replacem
+    ✘ FUN FAIL: 4.6☆ / 52 reviews [fun=0.60] | Duck Jar Spatula Unique Kitchen Gadgets Jar Scrape
+    ✔ FUN PASS: 4.6☆ / 1251 reviews [fun=0.60] | UES Camera Dust Air Blower for DSLR & Mirrorless Lens & Sens
+    ✘ FUN FAIL: 4.8☆ / 8 reviews [fun=0.60] | Smart Bike Tracker Bell - Hidden Anti-Theft Bicycl
+    ✘ FUN FAIL: 3.0☆ / 8 reviews [fun=0.60] | SEVEN SWAN Smart Bike Tracker Bell - Hidden Anti-T
+    ✘ FUN FAIL: 4.1☆ / 108 reviews [fun=0.60] | Doc and Pies Arcade Factory Classic Home Arcade Ma
+    ✘ FUN FAIL: 4.9☆ / 25 reviews [fun=0.60] | Doc and Pies Arcade Factory Classic Home Arcade Ma
+    ✘ FUN FAIL: 4.8☆ / 64 reviews [fun=0.56] | Gracilaria 120PCS Vintage Plant Washi Paper Sticke
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.54] | 150 PC Funny Meme Stickers Sarcastic Decal for Adu
+    ✘ FUN FAIL: 4.1☆ / 1905 reviews [fun=0.54] | Portable Waist Under Shirt Fan, 23H Working Time, 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.54] | Acrylic Pet Cooling Fan USB Portable Cage Fan for 
+    ✘ FUN FAIL: 4.3☆ / 78 reviews [fun=0.54] | Metal Fidget Spinner for Adults - Spin-Activated T
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.54] | Metal Fidget Spinner for Adults - Spin-Activated T
+    ✘ FUN FAIL: 4.1☆ / 1470 reviews [fun=0.54] | BEVLEDGE The US Patented- Airplane Window Organiza
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | CAMVATE Folding Multi-Tool with Allen Wrenches & S
+    ✘ FUN FAIL: 3.3☆ / 78 reviews [fun=0.52] | Mind Reader Posture Corrector, Adjustable Clavicle
+    ✔ FUN PASS: 4.4☆ / 4692 reviews [fun=0.52] | Peugeot Paris u'Select Pepper Grinder, Wooden Pepper Mill, 9
+    ✘ FUN FAIL: 3.8☆ / 116 reviews [fun=0.52] | Fellowes Office Suites Metal Adjustable Foot Rest,
+    ✘ FUN FAIL: 4.1☆ / 536 reviews [fun=0.52] | Fellowes Office Suites Adjustable Footrest with Mi
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | 3-Tier Rustproof Aluminum Corner Shower Shelf - Wa
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | Cherub WST-675 Clip-On Guitar Tuner Rechargeable w
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | ZYBGRD Handlebar Loud Speaker Rechargeable Bicycle
+    ✘ FUN FAIL: 4.1☆ / 390 reviews [fun=0.52] | Foot Hammock for Plane Travel, No Collapse Thicken
+    ✘ FUN FAIL: 4.1☆ / 2723 reviews [fun=0.50] | Color Land Slushie Maker Cup Frozen Magic Squeeze 
+    ✘ FUN FAIL: 4.1☆ / 2726 reviews [fun=0.50] | Color Land Slushy Cup, TIK TOK Slushie Maker Cup F
+    ✘ FUN FAIL: 4.1☆ / 2726 reviews [fun=0.50] | Color Land Slushy Cup, TIK TOK Slushie Maker Cup F
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.50] | 3 In1 Soil Tester Water PH Moisture Light Test Met
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.50] | TopTes TS-630 Moisture Meter & TS-710 Light Meter 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.50] | VELATEMOR Tuner Clip on Pickup Metal and Electron 
+    ✔ FUN PASS: 4.5☆ / 1440 reviews [fun=0.50] | Electric Whiskey Smoker Kit, Cocktail Smoker with Heating Sy
+    ✔ FUN PASS: 4.6☆ / 497 reviews [fun=0.50] | Whiskey Smoker Kit with Torch, Christmas Birthday Gifts for 
+    ✔ FUN PASS: 4.6☆ / 1067 reviews [fun=0.50] | JIDI Whiskey Smoker Kit with Torch & Wood Chips, Old Fashion
+    ✘ FUN FAIL: 4.6☆ / 13 reviews [fun=0.50] | Custom Mini Cephalobot Card_No.439
+    ✘ FUN FAIL: 5.0☆ / 3 reviews [fun=0.48] | VR Virtual Reality Headset Augmented Reality Gifts
+    ✔ FUN PASS: 4.5☆ / 619 reviews [fun=0.48] | OP/TECH USA Super Classic Camera Strap, Padded Neoprene Neck
+    ✔ FUN PASS: 4.7☆ / 288 reviews [fun=0.48] | 100 Unique Motivational Stickers for Adults Teens | Waterpro
+    ✔ FUN PASS: 4.4☆ / 562 reviews [fun=0.42] | BAIYINGMOER 50 Pcs Bakery Stickers for Scrapbooking, Waterpr
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | 2pcs Scallion Cutter Vegetable Shredder with Sharp
+    ✔ FUN PASS: 4.7☆ / 456 reviews [fun=0.42] | DMT (Diamond Machining Technology) 6-inch Diamond Whetstone 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | I Found This Humerus Cat Lover Clever Cat Decal St
+    ✔ FUN PASS: 4.3☆ / 236 reviews [fun=0.42] | 16.8V AC/DC Massage Gun Charger Adapter Compatible with Life
+    ✘ FUN FAIL: 4.2☆ / 4 reviews [fun=0.42] | Goldtouch GT7-0003 Gel Filled Wrist Rests, Ergonom
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Home Kitchen Use V60 Barista Coffee Set Accessorie
+    ✔ FUN PASS: 4.7☆ / 3466 reviews [fun=0.42] | 300PCS Motivational Inspirational Stickers for Scrapbook Pla
+    ✔ FUN PASS: 4.6☆ / 2602 reviews [fun=0.42] | 300PCS Inspirational Motivational Stickers for Scrapbook Pla
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Wall Mount Shower Hair Catcher, Silicone Shower Ha
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Mingzhe Silicone Hair Collector, Effective Hair Ca
+    ✘ FUN FAIL: 3.8☆ / 36 reviews [fun=0.42] | StarTech Anti Fatigue Mat, 20" x 30", Premium Poly
+    ✔ FUN PASS: 4.7☆ / 699 reviews [fun=0.42] | Fox Run Non-Stick Baking Mat, Silicone, 11.75-Inch x 16.5-In
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Bright Silicone Baking Mats 9x8 Inch Rubber Base M
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Bright Silicone Baking Mats Mouse Pad 9x8 Inch wit
+    ✔ FUN PASS: 4.7☆ / 900 reviews [fun=0.42] | Hengtianmei Heat Insulation Silicone Repair Mat with Scale R
+    ✔ FUN PASS: 4.7☆ / 900 reviews [fun=0.42] | Hengtianmei Heat Insulation Silicone Repair Mat with Scale R
+    ✔ FUN PASS: 4.6☆ / 139 reviews [fun=0.42] | Nikon PROSTAFF P3 10x30 Binocular | Waterproof, fogproof, ru
+    ✔ FUN PASS: 4.4☆ / 185 reviews [fun=0.42] | Games Workshop - Middle-Earth : The Hobbit/Lord of The Rings
+    ✔ FUN PASS: 4.7☆ / 9358 reviews [fun=0.40] | Melissa & Doug Pattern Blocks and Boards with 120 Multi-Colo
+    ✘ FUN FAIL: 4.2☆ / 21 reviews [fun=0.36] | Iconic Arts Laminated 42x24 Poster: Tron Lamborghi
+    ✔ FUN PASS: 4.5☆ / 3597 reviews [fun=0.36] | D'Addario NS Micro Soundhole Tuner, Discreet Chromatic Acous
+    ✘ FUN FAIL: 4.1☆ / 22429 reviews [fun=0.30] | arsvita Car Audio Cassette to Aux Adapter, 3.5 MM 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Paradise Cay Publications, Inc. FAA VFR Sectional 
+    ✔ FUN PASS: 4.3☆ / 298 reviews [fun=0.30] | SDGSQHA Wireless Mouse - Cool Car Shape, 2.4Ghz Wireless, fo
+    ✘ FUN FAIL: 4.7☆ / 3 reviews [fun=0.30] | Greenlee 4860 Flat Top Storage Box, 48-Inch By 60-
+    ✘ FUN FAIL: 5.0☆ / 2 reviews [fun=0.30] | Milwaukee Packout 4 Drawer Tool Box
+    ✘ FUN FAIL: 4.8☆ / 12 reviews [fun=0.30] | Xiaoqijia 120mm Fan for AV Cabinets Server Racks |
+    ✔ FUN PASS: 4.3☆ / 414 reviews [fun=0.30] | Kruuse Buster Activity Mat for Dog Treat Puzzle, Enrichment 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Manual Coffee Grinder
+    ✔ FUN PASS: 4.5☆ / 208 reviews [fun=0.30] | Yoksas 320 Pcs Watercolor Washi Stickers - Forest, Flower, P
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | 6Rolls English Blessings PET Sticker 50mmX2m Photo
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | iPhone SE (2020) / 7 / 8 My Human Loves Self-Water
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | iPhone XS Max My Human Loves Self-Watering Planter
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | My Human Loves Self-Watering Planters - Cat Parent
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Adapter for Snailax SL-535 SL-535N SL-535BLK Heate
+    ✔ FUN PASS: 4.6☆ / 1045 reviews [fun=0.30] | Qline Underdesk Pencil Drawer Organizer Tray 23" W slide out
+    ✔ FUN PASS: 4.7☆ / 282 reviews [fun=0.30] | iDesign Plastic Divided Battery Organizer Insert, Coconut | 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | 1pc Bell Electric Scooter for Segway for Ninebot M
+    ✘ FUN FAIL: 3.9☆ / 718 reviews [fun=0.30] | Plustek PS186 Desktop Document Scanner | with 50-p
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | 2 (Pieces) 3" and 5" No Feeding Bird, Waterproof V
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.30] | StickerTalk Thank You Do Not Feed The Birds Vinyl 
+    ✔ FUN PASS: 4.5☆ / 426 reviews [fun=0.30] | Games Workshop 64-71 Warhammer Middle Earth - Fellowship Of 
+    ✘ FUN FAIL: 4.5☆ / 83 reviews [fun=0.15] | Nicpower Massage Gun Charger Fit for Therabody The
+    ✘ FUN FAIL: 4.2☆ / 6254 reviews [fun=0.15] | Fellowes 48121 Standard Foot Rest, Graphite
+    ✘ FUN FAIL: 4.3☆ / 44 reviews [fun=0.15] | ChromaCast CC-440 Clip On Chromatic Tuner, Sunset 
+    ✘ FUN FAIL: 4.3☆ / 44 reviews [fun=0.15] | ChromaCast CC-440 Clip On Chromatic Tuner, Surf Gr
+    ✘ FUN FAIL: 4.1☆ / 10725 reviews [fun=0.15] | BASIC CONCEPTS Airplane Foot Hammock for Plane Tra
+  Tier done: 36 passing so far. Trying next tier in 5s...
+
+  › Tier 2 — Broader
+  [gifts_fun_under_50]
+    'gift for gadget lover'... (no new)
+    'unique gift under 50'... 
+      + [fun=0.30] 50 Pcs Underwater World in Bottles Stickers, Watercolor Ocea
+      +1
+    'impressive present gadget'... (no new)
+    'birthday gift unique cool'... (no new)
+    'white elephant gift useful'... (no new)
+    'gift for dad gadget'... (no new)
+    'secret santa gadget unique'... (no new)
+    total fun candidates: 1
+  [trending_viral_products]
+    'trending gadget viral'... (no new)
+    'shark tank product gadget'... (no new)
+    'instagram worthy gadget'... no results
+    'viral tiktok gadget amazon'... 
+      + [fun=0.66] Healthyish: The INSTANT SUNDAY TIMES BESTSELLER: The viral c
+
+      + [fun=0.42] Albert Can Cook: How To Cook Viral Recipes
+
+      + [fun=0.42] Shou Zi Chew:: A starting revelation regarding the CEO of Ti
+      +3
+    'product hunt gadget amazon'... (no new)
+    'popular unique find'... 
+      + [fun=0.30] Bob Ross by the Numbers (RP Minis)
+
+      + [fun=0.54] Bitzee Disney Interactive Toy & Digital Pet, Ages 5+ | Colle
+      +2
+    total fun candidates: 5
+  [problem_solver_clever]
+    'actually useful gadget'... 
+      + [fun=0.30] The Mr. Gadget® Consumer Tech Guide — Volume One: Electronic
+      +1
+    'life hack product'... (no new)
+    'problem solving tool clever'... 
+      + [fun=0.30] Problem Solving Tools: Solving work probelms at the root cau
+
+      + [fun=0.48] Solve It!: The Mindset and Tools of Smart Problem Solvers
+
+      + [fun=0.30] Tools for Thinking and Problem Solving
+
+      + [fun=0.30] Art of Problem Solving: Competition Math for Middle School
+      +4
+    total fun candidates: 5
+  [diy_maker_stem]
+    'DIY electronics kit'... 
+      + [fun=0.56] MIOYOOW DIY FM Radio Kit, Electronics Soldering Project for 
+      +1
+    'raspberry pi accessory'... 
+      + [fun=0.42] Hosyond 7 Inch Touchscreen IPS DSI Display Compatible with R
+
+      + [fun=0.50] CanaKit Raspberry Pi 5 Starter Kit PRO - Turbine Black (128G
+
+      + [fun=0.50] Freenove Ultimate Starter Kit for Raspberry Pi 5 4 Zero 2 W 
+
+      + [fun=0.30] Arducam 5MP Camera for Raspberry Pi, 1080P HD OV5647 Camera 
+      +4
+    total fun candidates: 5
+  Scraping ratings for 16 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ 0008730563: 4.4★ / 105 reviews
+⚠️ B0HFSBRP6M: 4.6★ / 3 reviews
+✅ B0CSJQHF6W: 4.6★ / 3983 reviews
+✅ B0CRSNCJ6Y: 4
+    stderr: PHASE 1: Checking 4 ASINs via PAAPI...
+  PAAPI found 0/4 ratings (cache grew by 0)
+⚠️ B0HNTQKZKM: 4.9★ / None reviews
+⚠️ 0139251405: 5.0★ / 1 reviews
+⚠️ 1934124206: 4.8★ / 6 reviews
+⚠️ B012V1HEP4: 4.4
+    Got 15/16 ratings for Tier 2 — Broader fun
+    ✔ FUN PASS: 4.4☆ / 105 reviews [fun=0.66] | Healthyish: The INSTANT SUNDAY TIMES BESTSELLER: The viral c
+    ✘ FUN FAIL: 4.6☆ / 3 reviews [fun=0.56] | MIOYOOW DIY FM Radio Kit, Electronics Soldering Pr
+    ✔ FUN PASS: 4.6☆ / 3983 reviews [fun=0.54] | Bitzee Disney Interactive Toy & Digital Pet, Ages 5+ | Colle
+    ✔ FUN PASS: 4.6☆ / 1461 reviews [fun=0.50] | CanaKit Raspberry Pi 5 Starter Kit PRO - Turbine Black (128G
+    ✔ FUN PASS: 4.6☆ / 4326 reviews [fun=0.50] | Freenove Ultimate Starter Kit for Raspberry Pi 5 4 Zero 2 W 
+    ✔ FUN PASS: 4.4☆ / 273 reviews [fun=0.48] | Solve It!: The Mindset and Tools of Smart Problem Solvers
+    ✘ FUN FAIL: 4.7☆ / 92 reviews [fun=0.42] | Albert Can Cook: How To Cook Viral Recipes
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.42] | Shou Zi Chew:: A starting revelation regarding the
+    ✔ FUN PASS: 4.3☆ / 472 reviews [fun=0.42] | Hosyond 7 Inch Touchscreen IPS DSI Display Compatible with R
+    ✔ FUN PASS: 4.5☆ / 150 reviews [fun=0.30] | 50 Pcs Underwater World in Bottles Stickers, Watercolor Ocea
+    ✔ FUN PASS: 4.3☆ / 7702 reviews [fun=0.30] | Bob Ross by the Numbers (RP Minis)
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.30] | The Mr. Gadget® Consumer Tech Guide — Volume One: 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Problem Solving Tools: Solving work probelms at th
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.30] | Tools for Thinking and Problem Solving
+    ✘ FUN FAIL: 4.8☆ / 6 reviews [fun=0.30] | Art of Problem Solving: Competition Math for Middl
+    ✔ FUN PASS: 4.4☆ / 1266 reviews [fun=0.30] | Arducam 5MP Camera for Raspberry Pi, 1080P HD OV5647 Camera 
+  Tier done: 45 passing so far. Trying next tier in 5s...
+
+  › Tier 3 — Safety Net
+  [niche_desk_office]
+    'cable management desk'... (no new)
+    'wrist rest ergonomic'... (no new)
+    'wireless charger stand'... (no new)
+    'desk lamp LED'... (no new)
+    'pen holder unique'... (no new)
+    'mouse pad premium large'... (no new)
+    'monitor riser stand'... (no new)
+    total fun candidates: 0
+  [bathroom_grooming]
+    'electric razor travel'... (no new)
+    'bathroom organizer space saving'... 
+      + [fun=0.54] Dorvos 18 x 12 Inch Stainless Steel Shower Niche, No Tile Ne
+      +1
+    'shower speaker waterproof'... (no new)
+    'electric toothbrush travel'... (no new)
+    'nail care kit'... 
+      + [fun=0.15] Replacement Files for The Stylus 23° White (Outer) ATIS (240
+
+      + [fun=0.62] RidaaFri 3000pcs Junk Case Charms Kit, DIY Phone Case & Nail
+
+      + [fun=0.96] Portable Lash Dryer Fan, ABS Gentle Airflow for Eyelash Exte
+
+      + [fun=0.30] Abaodam Geometric Cube Photo Props Set 4Pcs Foam Blocks for 
+      +4
+    total fun candidates: 5
+  [garden_outdoor_living]
+    'self watering planter'... (no new)
+    'indoor garden kit'... (no new)
+    'garden tool ergonomic'... 
+      + [fun=0.30] Plant Binder Machine Ergonomic Handheld Labor Saving Profess
+      +1
+    'smart plant sensor'... 
+      + [fun=0.48] DIYables Capacitive Soil Moisture Sensor, TLC555I Chip, for 
+
+      + [fun=0.60] MTDELE 10Pcs 3.3V Capacitive Soil Moisture Sensor Module | C
+
+      + [fun=1.00] UbiBot GS1-A1RS - Smart WiFi Temperature & Humidity Sensor -
+      +3
+    'LED grow light'... (no new)
+    'outdoor string light'... 
+      + [fun=0.30] Permanent Lights for House (Warm White, 54Ft 36LED) | Christ
+      +1
+    total fun candidates: 5
+  [audio_video_gadget]
+    'portable bluetooth speaker unique'... (no new)
+    'headphone stand premium'... 
+      + [fun=0.30] Sanus Headphone Stand (Black)
+      +1
+    'cable organizer travel'... (no new)
+    'webcam cover slider'... (no new)
+    'turntable vinyl accessory'... 
+      + [fun=0.30] Menesia Silver Record Weight Stabilizer, Vinyl Weight for Tu
+
+      + [fun=0.52] Hudson Hi-Fi BigBen Record Weight Stabilizer with Protective
+      +2
+    'USB DAC portable'... 
+      + [fun=0.30] MECHEN AP10 USB DAC Dongle 3.5mm/4.4mm HiFi Amp Balanced Bla
+
+      + [fun=0.64] BZINK USB C to 3.5mm Audio Adapter with CX31993+MAX97220 DAC
+      +2
+    total fun candidates: 5
+  [travel_adventure]
+    'packing cube organizer'... 
+      + [fun=0.15] Samsonite Fortis 2.0 Packing Cube Closet system, Graphite
+
+      + [fun=0.30] Ambitful D1 Cube Camera Insert Padded Organizer with Divider
+      +2
+    'travel adapter universal'... (no new)
+    'portable espresso maker'... 
+      + [fun=1.00] BoxWave Smart Gadget Compatible with Nomious Prime Brew Port
+      +1
+    'travel towel quick dry'... 
+      + [fun=0.30] Microfiber Car Cleaning Towel 30x30cm Absorbent Quick-Dry
+
+      + [fun=0.30] Reallnaive 3 Pcs Sand Remover for Beach, Beach Vacation Esse
+      +2
+    total fun candidates: 5
+  Scraping ratings for 20 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0C4KHR9S9: 4.8★ / 6 reviews
+⚠️ B0F44VZFH8: 4.4★ / None reviews
+⚠️ B0HKFR9KD1: 4.4★ / None reviews
+⚠️ B0F5GK4KWC
+    stderr: PHASE 1: Checking 8 ASINs via PAAPI...
+  PAAPI found 0/8 ratings (cache grew by 0)
+⚠️ B0D5MT9P61: 4.6★ / 49 reviews
+✅ B0CYCKMT4X: 4.7★ / 504 reviews
+⚠️ B0GH7VQWJ2: 5.0★ / 30 reviews
+⚠️ B0GQZH7216: 4.7
+    Got 15/20 ratings for Tier 3 — Safety Net fun
+    ✘ FUN FAIL: 4.8☆ / 6 reviews [fun=1.00] | UbiBot GS1-A1RS - Smart WiFi Temperature & Humidit
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | BoxWave Smart Gadget Compatible with Nomious Prime
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.96] | Portable Lash Dryer Fan, ABS Gentle Airflow for Ey
+    ✔ FUN PASS: 4.4☆ / 808 reviews [fun=0.64] | BZINK USB C to 3.5mm Audio Adapter with CX31993+MAX97220 DAC
+    ✘ FUN FAIL: 4.7☆ / 29 reviews [fun=0.62] | RidaaFri 3000pcs Junk Case Charms Kit, DIY Phone C
+    ✘ FUN FAIL: 4.6☆ / 10 reviews [fun=0.60] | MTDELE 10Pcs 3.3V Capacitive Soil Moisture Sensor 
+    ✘ FUN FAIL: 5.0☆ / 6 reviews [fun=0.54] | Dorvos 18 x 12 Inch Stainless Steel Shower Niche, 
+    ✔ FUN PASS: 4.8☆ / 2177 reviews [fun=0.52] | Hudson Hi-Fi BigBen Record Weight Stabilizer with Protective
+    ✘ FUN FAIL: 4.5☆ / 13 reviews [fun=0.48] | DIYables Capacitive Soil Moisture Sensor, TLC555I 
+    ✘ FUN FAIL: 2.6☆ / 3 reviews [fun=0.30] | Abaodam Geometric Cube Photo Props Set 4Pcs Foam B
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Plant Binder Machine Ergonomic Handheld Labor Savi
+    ✘ FUN FAIL: 4.3☆ / 42 reviews [fun=0.30] | Permanent Lights for House (Warm White, 54Ft 36LED
+    ✘ FUN FAIL: 4.6☆ / 49 reviews [fun=0.30] | Sanus Headphone Stand (Black)
+    ✔ FUN PASS: 4.7☆ / 504 reviews [fun=0.30] | Menesia Silver Record Weight Stabilizer, Vinyl Weight for Tu
+    ✘ FUN FAIL: 5.0☆ / 30 reviews [fun=0.30] | MECHEN AP10 USB DAC Dongle 3.5mm/4.4mm HiFi Amp Ba
+    ✘ FUN FAIL: 4.7☆ / 44 reviews [fun=0.30] | Ambitful D1 Cube Camera Insert Padded Organizer wi
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Microfiber Car Cleaning Towel 30x30cm Absorbent Qu
+    ✘ FUN FAIL: 4.6☆ / 12 reviews [fun=0.30] | Reallnaive 3 Pcs Sand Remover for Beach, Beach Vac
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.15] | Replacement Files for The Stylus 23° White (Outer)
+    ✘ FUN FAIL: 3.9☆ / 6 reviews [fun=0.15] | Samsonite Fortis 2.0 Packing Cube Closet system, G
+
+  Phase 1 complete: 146 total fun candidates, 48 passing filter
+
+────────────────────────────────────────────────────────────
+  PHASE 2: Standard Product Search (need ~42 candidates)
+────────────────────────────────────────────────────────────
+
+
+--- DESK_GAMING ---
+  'ergonomic desk accessory unique'... (no new)
+  'cable management clever'... (no new)
+  'monitor arm premium'... (no new)
+  'gaming desk organizer'... (no new)
+  'standing desk accessory'... (no new)
+  'wrist rest ergonomic'... (no new)
+  'desk lamp innovative'... (no new)
+  'mouse pad large premium'... (no new)
+  total: 0
+
+--- OUTDOOR ---
+  'camping essential'... (no new)
+  'outdoor gear'... (no new)
+  'hiking accessory'... (no new)
+  'backyard game'... 
+    + Walkie Talkies for Kids, Birthday Gift for 2‑6 Year Old Boys [fun=0.60]
+
+    + Poolmaster 72786 Above-Ground Pool Water Volleyball and Badm
+
+    + Gemscream 2 Pcs Inflatable Sailing Boat Raceway, 10ft Portab [fun=0.54]
+    +3
+  'travel gadget'... (no new)
+  'compact outdoor gear unique'... 
+    + Nikon Trailblazer II 10x25 | Ultra-Compact Waterproof and Fo
+    +1
+  total: 4
+
+--- TOOLS ---
+  'home improvement tool'... 
+    + Pasco 3254 4" ram bit
+    +1
+  'DIY gadget'... 
+    + Tienyuu 120PCS Cell Phone Split Ring Straps – Detachable Lan
+
+    + Kimmybow 5.1 Inch 1520x720 Flexible OLED Touch Display with  [fun=0.80]
+
+    + EVEBOT Printpen mini Handheld protable Coffee Print Portable [fun=0.54]
+    +3
+  total: 4
+
+--- KITCHEN ---
+  'unique kitchen gadget'... (no new)
+  'clever kitchen tool'... 
+    + (3PCs) Milf Man I Love Frogs 3" Sticker, Adult Joke Humor Fr
+    +1
+  'silicone kitchen accessory'... (no new)
+  'baking tool'... 
+    + Escali Pana V136 Large Volume Measuring Kitchen/Baking/Cooki
+
+    + MARCATO Ravioli Tablet. Ravioli Powder Pink Ravioli Mould. A [fun=0.60]
+
+    + OCB 19815 MikrOmatic Cigarette Making Machine Chrome High Po
+    +3
+  total: 4
+
+--- FITNESS_RECOVERY ---
+  'muscle recovery tool'... 
+    + EPLKAYNCBFRX Massage Gun 12 Heads High Frequency | Massage G
+
+    + CoolMouse NEBMLR-55
+
+    + Mamstcd 26V Adapter Charger for Ekrin Athletics B37 Massage 
+    +3
+  'posture corrector innovative'... (no new)
+  'massage gun compact'... (no new)
+  'balance trainer home'... (no new)
+  'resistance band system'... 
+    + Tower 200 Door Gym Accessories Parts, 2X 25 Pound Gray Power
+    +1
+  total: 4
+
+--- LIFESTYLE ---
+  'everyday carry'... (no new)
+  'EDC gear'... (no new)
+  'travel essential'... (no new)
+  'phone accessory'... (no new)
+  'desk organizer'... (no new)
+  total: 0
+
+--- TECH_GADGETS ---
+  'USB hub premium design'... 
+    + HM LAB Z‑NEO 8K USB Gaming Hub with Custom Display, Independ [fun=0.72]
+    +1
+  'wireless charger unique stand'... (no new)
+  'bluetooth gadget clever useful'... (no new)
+  'desk toy functional adult'... 
+    + Big Enter Supersized Key USB Pillow Office Desktop Travel Na
+    +1
+  'tech organizer compact travel'... (no new)
+  'eInk display gadget unique'... (no new)
+  'mini projector portable personal'... (no new)
+  'digital gadget minimal design'... 
+    + DLO TransPod All-in-One Car Solution for iPod (Black)
+    +1
+  total: 3
+
+--- AUDIO_VIDEO ---
+  'bluetooth speaker unique design'... (no new)
+  'headphone stand premium material'... (no new)
+  'microphone accessory clever'... 
+    + Bonsicoky 4 Pack Microphone Anti-Roll Rubber Rings | Multi C
+
+    + CCeCCe 3 Set Wireless Microphone Protector Anti-rolling Ring
+    +2
+  'webcam cover premium slider'... (no new)
+  'earbuds case unique leather'... 
+    + SKPY Leather Case Compatible with Google Pixel Buds Pro/Buds [fun=0.88]
+    +1
+  'cable organizer audio premium'... (no new)
+  'dac portable high resolution'... 
+    + FiiO BTR7 Headphone Amp Bluetooth Receiver High Resolution P [fun=0.72]
+    +1
+  total: 4
+
+--- LIGHTING_DECOR ---
+  'LED lamp unique sculptural'... 
+    + Hinkley 4.5W G9 LED Replacement Lamp, White Finish
+    +1
+  'smart light bulb non standard'... (no new)
+  'night light kids adults unique'... (no new)
+  'string light clever outdoor'... (no new)
+  'desk lamp architect design'... (no new)
+  'reading light clip on premium'... (no new)
+  'mood light color changing creative'... (no new)
+  'sensor light closet cabinet'... (no new)
+  total: 1
+
+  Phase 2 complete: 24 standard candidates
+
+────────────────────────────────────────────────────────────
+  PHASE 3: Standard Product Rating Filter
+  Standard >= 4.5☆ / 100 reviews
+────────────────────────────────────────────────────────────
+  Cooldown 5s before scraping standard products...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0DNZ2TKWV: 4.4★ / 580 reviews
+⚠️ B004T9UK94: 3.9★ / 205 reviews
+⚠️ B0FH15ZQ3F: 5.0★ / 1 reviews
+⚠️ B0GP76PRS8: 
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0HGBRSYFH: 4.0★ / None reviews
+⚠️ B09X534137: 4.6★ / 56 reviews
+⚠️ B0H94KM7JC: None★ / None reviews
+   ERROR: C
+    Got 19/24 ratings for standard products
+    FAIL: 4.4☆ / 580 reviews | Walkie Talkies for Kids, Birthday Gift for 2‑6 Yea
+    FAIL: 3.9☆ / 205 reviews | Poolmaster 72786 Above-Ground Pool Water Volleybal
+    FAIL: 5.0☆ / 1 reviews | Gemscream 2 Pcs Inflatable Sailing Boat Raceway, 1
+    FAIL: 4.3☆ / 47 reviews | Nikon Trailblazer II 10x25 | Ultra-Compact Waterpr
+    FAIL: 3.8☆ / 6 reviews | Pasco 3254 4" ram bit
+    FAIL: 4.3☆ / 21 reviews | Tienyuu 120PCS Cell Phone Split Ring Straps – Deta
+    FAIL: 0☆ / 0 reviews | Kimmybow 5.1 Inch 1520x720 Flexible OLED Touch Dis
+    FAIL: 0☆ / 0 reviews | EVEBOT Printpen mini Handheld protable Coffee Prin
+    FAIL: 0☆ / 0 reviews | (3PCs) Milf Man I Love Frogs 3" Sticker, Adult Jok
+    FAIL: 4.3☆ / 293 reviews | Escali Pana V136 Large Volume Measuring Kitchen/Ba
+    FAIL: 4.4☆ / 7 reviews | MARCATO Ravioli Tablet. Ravioli Powder Pink Raviol
+    PASS: 4.6☆ / 864 reviews | OCB 19815 MikrOmatic Cigarette Making Machine Chrome High Po
+    FAIL: 0☆ / 0 reviews | EPLKAYNCBFRX Massage Gun 12 Heads High Frequency |
+    FAIL: 4.6☆ / 56 reviews | CoolMouse NEBMLR-55
+    FAIL: 0☆ / 0 reviews | Mamstcd 26V Adapter Charger for Ekrin Athletics B3
+    FAIL: 4.4☆ / 31 reviews | Tower 200 Door Gym Accessories Parts, 2X 25 Pound 
+    FAIL: 5.0☆ / 3 reviews | HM LAB Z‑NEO 8K USB Gaming Hub with Custom Display
+    FAIL: 4.6☆ / 88 reviews | Big Enter Supersized Key USB Pillow Office Desktop
+    FAIL: 3.6☆ / 142 reviews | DLO TransPod All-in-One Car Solution for iPod (Bla
+    FAIL: 4.8☆ / 61 reviews | Bonsicoky 4 Pack Microphone Anti-Roll Rubber Rings
+    FAIL: 4.3☆ / 9 reviews | CCeCCe 3 Set Wireless Microphone Protector Anti-ro
+    FAIL: 4.4☆ / 57 reviews | SKPY Leather Case Compatible with Google Pixel Bud
+    FAIL: 4.3☆ / 497 reviews | FiiO BTR7 Headphone Amp Bluetooth Receiver High Re
+    FAIL: 4.4☆ / 2 reviews | Hinkley 4.5W G9 LED Replacement Lamp, White Finish
+
+  After rating filter: 3/36 products
+
+  ENRICHMENT: PAAPI prices for 3 products
+  Enrichment complete
+
+  Final batch: 3 products (target 36)
+✓ Pass 3: 3 new products (running total 9)
+  [checkpoint] 9 products -> curated_batch_2026-12-02.json
+  Only 9/14 — digging deeper in 90s (count -> 5)...
+
+============================================================
+  CURATION PASS 4/4 (count_per_category=5)
+============================================================
+
+============================================================
+WorthItGoods Product Curation Pipeline
+Target: 45 products (5 per category)
+Active categories: desk_gaming, outdoor, tools, kitchen, fitness_recovery, lifestyle, tech_gadgets, audio_video, lighting_decor
+============================================================
+
+────────────────────────────────────────────────────────────
+  PHASE 0: LLM Query Diversity Generation
+────────────────────────────────────────────────────────────
+  LLM query gen: AttributeError: 'NoneType' object has no attribute 'strip' (will use static queries)
+
+
+────────────────────────────────────────────────────────────
+  PHASE 1: Fun Product Search (3 tiers, no early exit)
+────────────────────────────────────────────────────────────
+
+
+  › Tier 1 — Primary
+  [tech_gadgets_fun]
+    'cool desk toy'...   [giant-allowance 1/2] Magnetic Phone Stand & Fidget Spinner Combo for Ma
+
+      + [fun=0.90] Flying Orb Ball Toys Magic Gift MemoOrb Hover Boomerang Spin
+
+      + [fun=0.90] Flying Orb Ball Toys Magic Gift MemoOrb Hover Boomerang Spin
+
+      + [fun=0.94] TinyCircuits TinyTV 2 Portable Retro Mini TV – 1.14″ IPS Scr
+      +3
+    'fun tech gadget gift'... (no new)
+    'bluetooth gadget clever'... 
+      + [fun=0.72] Ready to Pair Funny Dating Bluetooth Single Breakup Love Har
+      +1
+    'USB gadget unique small'... (no new)
+    'desk accessory cool gadget'... (no new)
+    'solar powered gadget portable'... 
+      + [fun=0.88] Garosa Solar Powered Fan, 6V 4.5W Portable USB Rechargeable 
+      +1
+    total fun candidates: 5
+  [edc_interesting]
+    'titanium EDC pen'... 
+      + [fun=0.64] SICOPERT Titanium Alloy EDC Pen with Whistle, Stylus Pen for
+
+      + [fun=0.98] Titanium Alloy EDC Pen, Click Fidget Personalized Colorful S
+
+      + [fun=0.98] Titanium Alloy EDC Pen, Click Fidget Personalized Colorful S
+      +3
+    'pocket tool multitool'... 
+      + [fun=0.52] CAMVATE Folding Multi-Tool with Allen Wrenches & Screwdriver
+
+      + [fun=0.72] CAMVATE Folding 6-in-1 Multi-Tool Kit(Blue)-3801
+      +2
+    total fun candidates: 5
+  [retro_vintage_nostalgia]
+    'retro bluetooth speaker'... (no new)
+    'vintage style desk lamp'... (no new)
+    'mechanical keyboard retro'... (no new)
+    'classic design modern tech'... 
+      + [fun=1.00] 8BitDo GC Bluetooth Gamepad for Switch 1/2 & Windows PC, Pur
+
+      + [fun=0.48] VR Virtual Reality Headset Augmented Reality Gifts Unisex-Ad
+  [giant-allowance 2/2] Wokyis G3S Vertical Stand for Mac mini M6/M5 Pro/M
+
+      + [fun=0.48] OP/TECH USA Super Classic Camera Strap, Padded Neoprene Neck
+
+      + [fun=0.90] OP/TECH USA Super Classic Combo Camera Strap Kit – Adjustabl
+      +4
+    'retro game console mini'... (no new)
+    'cassette tape bluetooth'... 
+      + [fun=0.30] arsvita Car Audio Cassette to Aux Adapter, 3.5 MM Auxillary 
+      +1
+    total fun candidates: 5
+  [kitchen_curious]
+    'unique kitchen tool'... 
+      + [fun=0.48] 100 Unique Motivational Stickers for Adults Teens | Waterpro
+
+      + [fun=0.42] BAIYINGMOER 50 Pcs Bakery Stickers for Scrapbooking, Waterpr
+      +2
+    'clever kitchen gadget'... (no new)
+    'silicone kitchen helper'... (no new)
+    'baking gadget cool'... 
+      + [fun=0.60] Duck Jar Spatula Unique Kitchen Gadgets Jar Scraper Cookie B
+      +1
+    'chef recommended gadget'... (no new)
+    'magnetic kitchen tool'... (no new)
+    'space saving kitchen gadget'... 
+      + [fun=0.42] 2pcs Scallion Cutter Vegetable Shredder with Sharp Blades | 
+      +1
+    'not your typical kitchen tool'... 
+      + [fun=0.42] DMT (Diamond Machining Technology) 6-inch Diamond Whetstone 
+      +1
+    total fun candidates: 5
+  [home_quirky]
+    'unique home decor gadget'... (no new)
+    'conversation piece home'... 
+      + [fun=0.84] 17-19oz Vintage Phone Ornament, Hand-Painted Resin | Cafe Ba
+
+      + [fun=0.84] Antique Style Functional Candlestick Phone Retro Home Decor 
+
+      + [fun=0.54] 150 PC Funny Meme Stickers Sarcastic Decal for Adults Water 
+      +3
+    'interesting wall art'... 
+      + [fun=0.36] Iconic Arts Laminated 42x24 Poster: Tron Lamborghini Aventad
+
+      + [fun=0.30] Paradise Cay Publications, Inc. FAA VFR Sectional Chart Los 
+      +2
+    total fun candidates: 5
+  [outdoor_adventure]
+    'camping essential unique'... (no new)
+    'outdoor gear cool gadget'... 
+      + [fun=0.54] Portable Waist Under Shirt Fan, 23H Working Time, 6200 RPM S
+      +1
+    'travel gadget compact'... (no new)
+    'hiking accessory useful'... (no new)
+    'portable hammock travel'... (no new)
+    'backpack gadget organizer'... (no new)
+    'emergency gear multiuse'... 
+      + [fun=0.66] Orange Emergency Gear Bag, Portable Survival Backpack | Heav
+
+      + [fun=1.00] Emergency Preparedness Bag, Reflective Heavy Duty Nylon Gear
+      +2
+    'solar camping light'... (no new)
+    total fun candidates: 3
+  [car_tech_gear]
+    'car gadget useful cool'... 
+      + [fun=0.30] SDGSQHA Wireless Mouse - Cool Car Shape, 2.4Ghz Wireless, fo
+      +1
+    'vehicle organizer clever'... (no new)
+    'car accessory tech unique'... (no new)
+    'dashboard gadget magnetic'... (no new)
+    'car interior accessory premium'... (no new)
+    'garage tool organizer'... 
+      + [fun=0.30] Greenlee 4860 Flat Top Storage Box, 48-Inch By 60-Inch By 30
+
+      + [fun=0.30] Milwaukee Packout 4 Drawer Tool Box
+      +2
+    'road trip essential gadget'... (no new)
+    'automotive gadget small'... (no new)
+    total fun candidates: 3
+  [pet_lover_gadgets]
+    'cool pet gadget'... 
+      + [fun=0.54] Acrylic Pet Cooling Fan USB Portable Cage Fan for Hamsters S
+
+      + [fun=0.30] Xiaoqijia 120mm Fan for AV Cabinets Server Racks | 5V/12V US
+
+      + [fun=0.64] Bird Cage Cooling Fan - USB Rechargeable, Quiet Mount Ventil
+      +3
+    'dog toy interactive'... 
+      + [fun=0.30] Kruuse Buster Activity Mat for Dog Treat Puzzle, Enrichment 
+      +1
+    'cat accessory clever'... 
+      + [fun=0.42] I Found This Humerus Cat Lover Clever Cat Decal Sticker for 
+      +1
+    total fun candidates: 5
+  [health_fitness_gadget]
+    'massage gun mini'... 
+      + [fun=0.42] 16.8V AC/DC Massage Gun Charger Adapter Compatible with Life
+
+      + [fun=0.15] Nicpower Massage Gun Charger Fit for Therabody Theragun Mini
+      +2
+    'posture corrector comfortable'... 
+      + [fun=0.52] Mind Reader Posture Corrector, Adjustable Clavicle Brace, Li
+
+      + [fun=0.72] Upright GO 2 Premium | Posture Trainer & Tracker for Women &
+
+      + [fun=0.42] Goldtouch GT7-0003 Gel Filled Wrist Rests, Ergonomic, 2-pc. 
+      +3
+    total fun candidates: 5
+  [viral_discovery_engagement]
+    'tiktok viral gadget'... 
+      + [fun=0.50] Color Land Slushie Maker Cup Frozen Magic Squeeze Slushy Cup
+
+      + [fun=0.50] Color Land Slushy Cup, TIK TOK Slushie Maker Cup Frozen Magi
+
+      + [fun=0.50] Color Land Slushy Cup, TIK TOK Slushie Maker Cup Frozen Magi
+
+      + [fun=0.54] Metal Fidget Spinner for Adults - Spin-Activated Transformat
+
+      + [fun=0.54] Metal Fidget Spinner for Adults - Spin-Activated Transformat
+      +5
+    total fun candidates: 5
+  [llm_coffee_brewing]
+    'manual coffee grinder'... 
+      + [fun=0.52] Peugeot Paris u'Select Pepper Grinder, Wooden Pepper Mill, 9
+
+      + [fun=0.30] Manual Coffee Grinder
+
+      + [fun=0.60] UES Camera Dust Air Blower for DSLR & Mirrorless Lens & Sens
+
+      + [fun=0.42] Home Kitchen Use V60 Barista Coffee Set Accessories manual G
+      +4
+    'coffee dosing funnel'... 
+      + [fun=0.61] Coffee Dosing Ring Aluminum Leakage Proof Replacement Funnel
+      +1
+    total fun candidates: 5
+  [llm_journaling_stationery]
+    'planner sticker set'... 
+      + [fun=0.42] 300PCS Motivational Inspirational Stickers for Scrapbook Pla
+
+      + [fun=0.42] 300PCS Inspirational Motivational Stickers for Scrapbook Pla
+      +2
+    'washi tape set'... 
+      + [fun=0.30] Yoksas 320 Pcs Watercolor Washi Stickers - Forest, Flower, P
+
+      + [fun=0.56] Gracilaria 120PCS Vintage Plant Washi Paper Stickers Flower 
+
+      + [fun=0.30] 6Rolls English Blessings PET Sticker 50mmX2m Photo Album
+      +3
+    total fun candidates: 5
+  [llm_plant_care]
+    'self watering planter'... 
+      + [fun=0.30] iPhone SE (2020) / 7 / 8 My Human Loves Self-Watering Plante
+
+      + [fun=0.30] iPhone XS Max My Human Loves Self-Watering Planters - Cat Pa
+
+      + [fun=0.30] My Human Loves Self-Watering Planters - Cat Parent Hobby Pop
+      +3
+    'plant moisture meter'... 
+      + [fun=0.50] 3 In1 Soil Tester Water PH Moisture Light Test Meter Kit for
+
+      + [fun=0.50] TopTes TS-630 Moisture Meter & TS-710 Light Meter – Reliable
+      +2
+    total fun candidates: 5
+  [llm_cleaning_tools]
+    'electric spin scrubber'... (no new)
+    'drain hair catcher'... 
+      + [fun=0.42] Wall Mount Shower Hair Catcher, Silicone Shower Hair Collect
+
+      + [fun=0.42] Mingzhe Silicone Hair Collector, Effective Hair Catching Sol
+      +2
+    total fun candidates: 2
+  [llm_wfh_comfort]
+    'under desk footrest'... 
+      + [fun=0.15] Fellowes 48121 Standard Foot Rest, Graphite
+
+      + [fun=0.52] Fellowes Office Suites Metal Adjustable Foot Rest, Black
+
+      + [fun=0.52] Fellowes Office Suites Adjustable Footrest with Microban Pro
+
+      + [fun=0.42] StarTech Anti Fatigue Mat, 20" x 30", Premium Polyurethane (
+
+      + [fun=0.30] Adapter for Snailax SL-535 SL-535N SL-535BLK Heated Footrest
+      +5
+    total fun candidates: 5
+  [llm_toddler_gear]
+    'toddler busy board'... (no new)
+    'silicone suction plate'... (no new)
+    total fun candidates: 0
+  [llm_desk_organization]
+    'desk cable tray'... (no new)
+    'monitor riser wood'... (no new)
+    'drawer organizer small'... 
+      + [fun=0.30] Qline Underdesk Pencil Drawer Organizer Tray 23" W slide out
+
+      + [fun=0.30] iDesign Plastic Divided Battery Organizer Insert, Coconut | 
+      +2
+    total fun candidates: 2
+  [llm_bathroom_upgrades]
+    'shower steam gift'... (no new)
+    'corner shower shelf'... 
+      + [fun=0.52] 3-Tier Rustproof Aluminum Corner Shower Shelf - Wall-Mounted
+      +1
+    'stone bath mat'... (no new)
+    total fun candidates: 1
+  [llm_music_hobby]
+    'clip on tuner'... 
+      + [fun=0.36] D'Addario NS Micro Soundhole Tuner, Discreet Chromatic Acous
+
+      + [fun=0.15] ChromaCast CC-440 Clip On Chromatic Tuner, Sunset Orange, Pa
+
+      + [fun=0.15] ChromaCast CC-440 Clip On Chromatic Tuner, Surf Green, Pack 
+
+      + [fun=0.52] Cherub WST-675 Clip-On Guitar Tuner Rechargeable with Color 
+
+      + [fun=0.50] VELATEMOR Tuner Clip on Pickup Metal and Electron | Professi
+      +5
+    total fun candidates: 5
+  [llm_bike_commute]
+    'loud bike bell'... 
+      + [fun=0.60] Smart Bike Tracker Bell - Hidden Anti-Theft Bicycle GPS Loca
+
+      + [fun=0.60] SEVEN SWAN Smart Bike Tracker Bell - Hidden Anti-Theft Bicyc
+
+      + [fun=0.30] 1pc Bell Electric Scooter for Segway for Ninebot MAX G3/F3/Z
+
+      + [fun=0.52] ZYBGRD Handlebar Loud Speaker Rechargeable Bicycle Motorcycl
+      +4
+    'handle'... 
+      + [fun=0.80] SmallRig Lightweight NATO Top Handle for DSLR Camera Cage - 
+      +1
+    total fun candidates: 5
+  [llm_home_bar]
+    'cocktail smoker kit'... 
+      + [fun=0.50] Electric Whiskey Smoker Kit, Cocktail Smoker with Heating Sy
+
+      + [fun=0.86] Electric Whiskey Smoker Kit Cocktail Smoker with 6 Wood Chip
+
+      + [fun=0.50] Whiskey Smoker Kit with Torch, Christmas Birthday Gifts for 
+
+      + [fun=0.50] JIDI Whiskey Smoker Kit with Torch & Wood Chips, Old Fashion
+      +4
+    'whiskey stones gift'... (no new)
+    total fun candidates: 4
+  [llm_craft_hobbies]
+    'resin mold starter kit'... 
+      + [fun=0.74] Epoxy Resin Kit with Light for Beginners, DIY Crafts for Adu
+
+      + [fun=0.74] LET'S RESIN 16oz Epoxy Resin Kits and Molds Complete Set for
+
+      + [fun=0.62] KISREL Epoxy Resin Kit 32OZ with Molds, Dried Flowers & Tool
+
+      + [fun=0.74] HeyClear 18oz Epoxy Resin Kit Molds Complete Set for Beginne
+
+      + [fun=0.62] KISREL Epoxy Resin Kit for Beginners, 32oz Resin Kit with Co
+      +5
+    total fun candidates: 5
+  [llm_baking_gadgets]
+    'silicone baking mat'... 
+      + [fun=0.42] Fox Run Non-Stick Baking Mat, Silicone, 11.75-Inch x 16.5-In
+
+      + [fun=0.42] Bright Silicone Baking Mats 9x8 Inch Rubber Base Mouse Pad
+
+      + [fun=0.42] Bright Silicone Baking Mats Mouse Pad 9x8 Inch with Rubber B
+
+      + [fun=0.42] Hengtianmei Heat Insulation Silicone Repair Mat with Scale R
+
+      + [fun=0.42] Hengtianmei Heat Insulation Silicone Repair Mat with Scale R
+      +5
+    total fun candidates: 5
+  [llm_bird_watching]
+    'window bird feeder'... 
+      + [fun=0.30] Plustek PS186 Desktop Document Scanner | with 50-pages Auto 
+
+      + [fun=0.30] 2 (Pieces) 3" and 5" No Feeding Bird, Waterproof Vinyl Decal
+
+      + [fun=0.30] StickerTalk Thank You Do Not Feed The Birds Vinyl Sticker, 5
+      +3
+    'compact birding binoculars'... 
+      + [fun=0.72] Bushnell PowerView 10x42 Compact Roof Prism Binoculars, Blac
+
+      + [fun=0.42] Nikon PROSTAFF P3 10x30 Binocular | Waterproof, fogproof, ru
+      +2
+    total fun candidates: 5
+  [llm_travel_comfort]
+    'travel foot hammock'... 
+      + [fun=0.15] BASIC CONCEPTS Airplane Foot Hammock for Plane Travel Essent
+
+      + [fun=0.52] Foot Hammock for Plane Travel, No Collapse Thickened Bamboo 
+      +2
+    'luggage cup holder'... 
+      + [fun=0.54] BEVLEDGE The US Patented- Airplane Window Organization Stati
+      +1
+    total fun candidates: 3
+  [llm_party_game_night]
+    'mini tabletop game'... 
+      + [fun=0.60] Doc and Pies Arcade Factory Classic Home Arcade Machine - Ta
+
+      + [fun=0.60] Doc and Pies Arcade Factory Classic Home Arcade Machine - Ta
+
+      + [fun=0.30] Games Workshop 64-71 Warhammer Middle Earth - Fellowship Of 
+
+      + [fun=0.42] Games Workshop - Middle-Earth : The Hobbit/Lord of The Rings
+
+      + [fun=0.50] Custom Mini Cephalobot Card_No.439
+      +5
+    total fun candidates: 5
+  Scraping ratings for 108 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0HRFR93QG: 4.8★ / None reviews
+⚠️ B0HS7ZCCXT: None★ / None reviews
+   ERROR: Could not extract rating data from
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+✅ B0CBMTQ92Z: 4.7★ / 745 reviews
+⚠️ B0FL781SQJ: 4.4★ / 203 reviews
+✅ B09B36YF1R: 4.6★ / 3618 reviews
+✅ B0DSVNNWX6: 
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+✅ B0DXF5CBHJ: 4.6★ / 328 reviews
+⚠️ B0HSRYK5J1: 4.6★ / None reviews
+⚠️ B0G1BCN3Y7: 4.6★ / 52 reviews
+✅ B08SMR5WP5: 
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0F9Y533DR: 4.3★ / 78 reviews
+⚠️ B0FX95Z96B: 5.0★ / 1 reviews
+⚠️ B07KXL1YVM: 4.1★ / 1470 reviews
+⚠️ B0D86SKB8C: 
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0CJXWTW8L: 4.1★ / 2723 reviews
+⚠️ B09NQ7P4CV: 4.1★ / 2726 reviews
+⚠️ B088885KQS: 4.1★ / 2726 reviews
+⚠️ B0B8Y1R
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+✅ B0G4P6J3K7: 4.7★ / 288 reviews
+⚠️ B0GLZ9GQTP: 4.4★ / 562 reviews
+⚠️ B0HMP384XF: 4.4★ / None reviews
+✅ B00004WFU7:
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B06X9L9QJH: 3.8★ / 36 reviews
+✅ B001LUYK1I: 4.7★ / 699 reviews
+⚠️ B0F7MQVMFF: 4.4★ / None reviews
+⚠️ B0FP2BCSN4:
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0CKQLHJ3N: 4.3★ / 298 reviews
+⚠️ B002NQTBDG: 4.7★ / 3 reviews
+⚠️ B0CPB5GKSM: 5.0★ / 2 reviews
+⚠️ B0F38LZXCB: 4.
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+✅ B0019MJLNK: 4.6★ / 1045 reviews
+✅ B09RRRF2XG: 4.7★ / 282 reviews
+⚠️ B0HNMK18F3: 4.2★ / None reviews
+⚠️ B074TCWHYR
+    Got 74/108 ratings for Tier 1 — Primary fun
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | 8BitDo GC Bluetooth Gamepad for Switch 1/2 & Windo
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | Emergency Preparedness Bag, Reflective Heavy Duty 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.98] | Titanium Alloy EDC Pen, Click Fidget Personalized 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.98] | Titanium Alloy EDC Pen, Click Fidget Personalized 
+    ✔ FUN PASS: 4.5☆ / 404 reviews [fun=0.94] | TinyCircuits TinyTV 2 Portable Retro Mini TV – 1.14″ IPS Scr
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.90] | Flying Orb Ball Toys Magic Gift MemoOrb Hover Boom
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.90] | Flying Orb Ball Toys Magic Gift MemoOrb Hover Boom
+    ✔ FUN PASS: 4.4☆ / 118 reviews [fun=0.90] | OP/TECH USA Super Classic Combo Camera Strap Kit – Adjustabl
+    ✘ FUN FAIL: 2.5☆ / 66 reviews [fun=0.88] | Garosa Solar Powered Fan, 6V 4.5W Portable USB Rec
+    ✔ FUN PASS: 4.6☆ / 322 reviews [fun=0.86] | Electric Whiskey Smoker Kit Cocktail Smoker with 6 Wood Chip
+    ✘ FUN FAIL: 2.9☆ / 5 reviews [fun=0.84] | 17-19oz Vintage Phone Ornament, Hand-Painted Resin
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.84] | Antique Style Functional Candlestick Phone Retro H
+    ✔ FUN PASS: 4.7☆ / 745 reviews [fun=0.80] | SmallRig Lightweight NATO Top Handle for DSLR Camera Cage - 
+    ✔ FUN PASS: 4.4☆ / 203 reviews [fun=0.74] | Epoxy Resin Kit with Light for Beginners, DIY Crafts for Adu
+    ✔ FUN PASS: 4.6☆ / 3618 reviews [fun=0.74] | LET'S RESIN 16oz Epoxy Resin Kits and Molds Complete Set for
+    ✔ FUN PASS: 4.6☆ / 846 reviews [fun=0.74] | HeyClear 18oz Epoxy Resin Kit Molds Complete Set for Beginne
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.72] | Ready to Pair Funny Dating Bluetooth Single Breaku
+    ✘ FUN FAIL: 3.0☆ / 2 reviews [fun=0.72] | CAMVATE Folding 6-in-1 Multi-Tool Kit(Blue)-3801
+    ✘ FUN FAIL: 3.8☆ / 6613 reviews [fun=0.72] | Upright GO 2 Premium | Posture Trainer & Tracker f
+    ✔ FUN PASS: 4.6☆ / 898 reviews [fun=0.72] | Bushnell PowerView 10x42 Compact Roof Prism Binoculars, Blac
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.66] | Orange Emergency Gear Bag, Portable Survival Backp
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.64] | SICOPERT Titanium Alloy EDC Pen with Whistle, Styl
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.64] | Bird Cage Cooling Fan - USB Rechargeable, Quiet Mo
+    ✔ FUN PASS: 4.7☆ / 283 reviews [fun=0.62] | KISREL Epoxy Resin Kit 32OZ with Molds, Dried Flowers & Tool
+    ✔ FUN PASS: 4.6☆ / 328 reviews [fun=0.62] | KISREL Epoxy Resin Kit for Beginners, 32oz Resin Kit with Co
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.61] | Coffee Dosing Ring Aluminum Leakage Proof Replacem
+    ✘ FUN FAIL: 4.6☆ / 52 reviews [fun=0.60] | Duck Jar Spatula Unique Kitchen Gadgets Jar Scrape
+    ✔ FUN PASS: 4.6☆ / 1251 reviews [fun=0.60] | UES Camera Dust Air Blower for DSLR & Mirrorless Lens & Sens
+    ✘ FUN FAIL: 4.8☆ / 8 reviews [fun=0.60] | Smart Bike Tracker Bell - Hidden Anti-Theft Bicycl
+    ✘ FUN FAIL: 3.0☆ / 8 reviews [fun=0.60] | SEVEN SWAN Smart Bike Tracker Bell - Hidden Anti-T
+    ✘ FUN FAIL: 4.1☆ / 108 reviews [fun=0.60] | Doc and Pies Arcade Factory Classic Home Arcade Ma
+    ✘ FUN FAIL: 4.9☆ / 25 reviews [fun=0.60] | Doc and Pies Arcade Factory Classic Home Arcade Ma
+    ✘ FUN FAIL: 4.8☆ / 64 reviews [fun=0.56] | Gracilaria 120PCS Vintage Plant Washi Paper Sticke
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.54] | 150 PC Funny Meme Stickers Sarcastic Decal for Adu
+    ✘ FUN FAIL: 4.1☆ / 1905 reviews [fun=0.54] | Portable Waist Under Shirt Fan, 23H Working Time, 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.54] | Acrylic Pet Cooling Fan USB Portable Cage Fan for 
+    ✘ FUN FAIL: 4.3☆ / 78 reviews [fun=0.54] | Metal Fidget Spinner for Adults - Spin-Activated T
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.54] | Metal Fidget Spinner for Adults - Spin-Activated T
+    ✘ FUN FAIL: 4.1☆ / 1470 reviews [fun=0.54] | BEVLEDGE The US Patented- Airplane Window Organiza
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | CAMVATE Folding Multi-Tool with Allen Wrenches & S
+    ✘ FUN FAIL: 3.3☆ / 78 reviews [fun=0.52] | Mind Reader Posture Corrector, Adjustable Clavicle
+    ✔ FUN PASS: 4.4☆ / 4692 reviews [fun=0.52] | Peugeot Paris u'Select Pepper Grinder, Wooden Pepper Mill, 9
+    ✘ FUN FAIL: 3.8☆ / 116 reviews [fun=0.52] | Fellowes Office Suites Metal Adjustable Foot Rest,
+    ✘ FUN FAIL: 4.1☆ / 536 reviews [fun=0.52] | Fellowes Office Suites Adjustable Footrest with Mi
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | 3-Tier Rustproof Aluminum Corner Shower Shelf - Wa
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | Cherub WST-675 Clip-On Guitar Tuner Rechargeable w
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.52] | ZYBGRD Handlebar Loud Speaker Rechargeable Bicycle
+    ✘ FUN FAIL: 4.1☆ / 390 reviews [fun=0.52] | Foot Hammock for Plane Travel, No Collapse Thicken
+    ✘ FUN FAIL: 4.1☆ / 2723 reviews [fun=0.50] | Color Land Slushie Maker Cup Frozen Magic Squeeze 
+    ✘ FUN FAIL: 4.1☆ / 2726 reviews [fun=0.50] | Color Land Slushy Cup, TIK TOK Slushie Maker Cup F
+    ✘ FUN FAIL: 4.1☆ / 2726 reviews [fun=0.50] | Color Land Slushy Cup, TIK TOK Slushie Maker Cup F
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.50] | 3 In1 Soil Tester Water PH Moisture Light Test Met
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.50] | TopTes TS-630 Moisture Meter & TS-710 Light Meter 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.50] | VELATEMOR Tuner Clip on Pickup Metal and Electron 
+    ✔ FUN PASS: 4.5☆ / 1440 reviews [fun=0.50] | Electric Whiskey Smoker Kit, Cocktail Smoker with Heating Sy
+    ✔ FUN PASS: 4.6☆ / 497 reviews [fun=0.50] | Whiskey Smoker Kit with Torch, Christmas Birthday Gifts for 
+    ✔ FUN PASS: 4.6☆ / 1067 reviews [fun=0.50] | JIDI Whiskey Smoker Kit with Torch & Wood Chips, Old Fashion
+    ✘ FUN FAIL: 4.6☆ / 13 reviews [fun=0.50] | Custom Mini Cephalobot Card_No.439
+    ✘ FUN FAIL: 5.0☆ / 3 reviews [fun=0.48] | VR Virtual Reality Headset Augmented Reality Gifts
+    ✔ FUN PASS: 4.5☆ / 619 reviews [fun=0.48] | OP/TECH USA Super Classic Camera Strap, Padded Neoprene Neck
+    ✔ FUN PASS: 4.7☆ / 288 reviews [fun=0.48] | 100 Unique Motivational Stickers for Adults Teens | Waterpro
+    ✔ FUN PASS: 4.4☆ / 562 reviews [fun=0.42] | BAIYINGMOER 50 Pcs Bakery Stickers for Scrapbooking, Waterpr
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | 2pcs Scallion Cutter Vegetable Shredder with Sharp
+    ✔ FUN PASS: 4.7☆ / 456 reviews [fun=0.42] | DMT (Diamond Machining Technology) 6-inch Diamond Whetstone 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | I Found This Humerus Cat Lover Clever Cat Decal St
+    ✔ FUN PASS: 4.3☆ / 236 reviews [fun=0.42] | 16.8V AC/DC Massage Gun Charger Adapter Compatible with Life
+    ✘ FUN FAIL: 4.2☆ / 4 reviews [fun=0.42] | Goldtouch GT7-0003 Gel Filled Wrist Rests, Ergonom
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Home Kitchen Use V60 Barista Coffee Set Accessorie
+    ✔ FUN PASS: 4.7☆ / 3466 reviews [fun=0.42] | 300PCS Motivational Inspirational Stickers for Scrapbook Pla
+    ✔ FUN PASS: 4.6☆ / 2602 reviews [fun=0.42] | 300PCS Inspirational Motivational Stickers for Scrapbook Pla
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Wall Mount Shower Hair Catcher, Silicone Shower Ha
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Mingzhe Silicone Hair Collector, Effective Hair Ca
+    ✘ FUN FAIL: 3.8☆ / 36 reviews [fun=0.42] | StarTech Anti Fatigue Mat, 20" x 30", Premium Poly
+    ✔ FUN PASS: 4.7☆ / 699 reviews [fun=0.42] | Fox Run Non-Stick Baking Mat, Silicone, 11.75-Inch x 16.5-In
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Bright Silicone Baking Mats 9x8 Inch Rubber Base M
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.42] | Bright Silicone Baking Mats Mouse Pad 9x8 Inch wit
+    ✔ FUN PASS: 4.7☆ / 900 reviews [fun=0.42] | Hengtianmei Heat Insulation Silicone Repair Mat with Scale R
+    ✔ FUN PASS: 4.7☆ / 900 reviews [fun=0.42] | Hengtianmei Heat Insulation Silicone Repair Mat with Scale R
+    ✔ FUN PASS: 4.6☆ / 139 reviews [fun=0.42] | Nikon PROSTAFF P3 10x30 Binocular | Waterproof, fogproof, ru
+    ✔ FUN PASS: 4.4☆ / 185 reviews [fun=0.42] | Games Workshop - Middle-Earth : The Hobbit/Lord of The Rings
+    ✘ FUN FAIL: 4.2☆ / 21 reviews [fun=0.36] | Iconic Arts Laminated 42x24 Poster: Tron Lamborghi
+    ✔ FUN PASS: 4.5☆ / 3597 reviews [fun=0.36] | D'Addario NS Micro Soundhole Tuner, Discreet Chromatic Acous
+    ✘ FUN FAIL: 4.1☆ / 22429 reviews [fun=0.30] | arsvita Car Audio Cassette to Aux Adapter, 3.5 MM 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Paradise Cay Publications, Inc. FAA VFR Sectional 
+    ✔ FUN PASS: 4.3☆ / 298 reviews [fun=0.30] | SDGSQHA Wireless Mouse - Cool Car Shape, 2.4Ghz Wireless, fo
+    ✘ FUN FAIL: 4.7☆ / 3 reviews [fun=0.30] | Greenlee 4860 Flat Top Storage Box, 48-Inch By 60-
+    ✘ FUN FAIL: 5.0☆ / 2 reviews [fun=0.30] | Milwaukee Packout 4 Drawer Tool Box
+    ✘ FUN FAIL: 4.8☆ / 12 reviews [fun=0.30] | Xiaoqijia 120mm Fan for AV Cabinets Server Racks |
+    ✔ FUN PASS: 4.3☆ / 414 reviews [fun=0.30] | Kruuse Buster Activity Mat for Dog Treat Puzzle, Enrichment 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Manual Coffee Grinder
+    ✔ FUN PASS: 4.5☆ / 208 reviews [fun=0.30] | Yoksas 320 Pcs Watercolor Washi Stickers - Forest, Flower, P
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | 6Rolls English Blessings PET Sticker 50mmX2m Photo
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | iPhone SE (2020) / 7 / 8 My Human Loves Self-Water
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | iPhone XS Max My Human Loves Self-Watering Planter
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | My Human Loves Self-Watering Planters - Cat Parent
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Adapter for Snailax SL-535 SL-535N SL-535BLK Heate
+    ✔ FUN PASS: 4.6☆ / 1045 reviews [fun=0.30] | Qline Underdesk Pencil Drawer Organizer Tray 23" W slide out
+    ✔ FUN PASS: 4.7☆ / 282 reviews [fun=0.30] | iDesign Plastic Divided Battery Organizer Insert, Coconut | 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | 1pc Bell Electric Scooter for Segway for Ninebot M
+    ✘ FUN FAIL: 3.9☆ / 718 reviews [fun=0.30] | Plustek PS186 Desktop Document Scanner | with 50-p
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | 2 (Pieces) 3" and 5" No Feeding Bird, Waterproof V
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.30] | StickerTalk Thank You Do Not Feed The Birds Vinyl 
+    ✔ FUN PASS: 4.5☆ / 426 reviews [fun=0.30] | Games Workshop 64-71 Warhammer Middle Earth - Fellowship Of 
+    ✘ FUN FAIL: 4.5☆ / 83 reviews [fun=0.15] | Nicpower Massage Gun Charger Fit for Therabody The
+    ✘ FUN FAIL: 4.2☆ / 6254 reviews [fun=0.15] | Fellowes 48121 Standard Foot Rest, Graphite
+    ✘ FUN FAIL: 4.3☆ / 44 reviews [fun=0.15] | ChromaCast CC-440 Clip On Chromatic Tuner, Sunset 
+    ✘ FUN FAIL: 4.3☆ / 44 reviews [fun=0.15] | ChromaCast CC-440 Clip On Chromatic Tuner, Surf Gr
+    ✘ FUN FAIL: 4.1☆ / 10725 reviews [fun=0.15] | BASIC CONCEPTS Airplane Foot Hammock for Plane Tra
+  Tier done: 34 passing so far. Trying next tier in 5s...
+
+  › Tier 2 — Broader
+  [gifts_fun_under_50]
+    'gift for gadget lover'... (no new)
+    'unique gift under 50'... 
+      + [fun=0.30] 50 Pcs Underwater World in Bottles Stickers, Watercolor Ocea
+      +1
+    'impressive present gadget'... (no new)
+    'birthday gift unique cool'... (no new)
+    'white elephant gift useful'... (no new)
+    'gift for dad gadget'... (no new)
+    'secret santa gadget unique'... (no new)
+    total fun candidates: 1
+  [trending_viral_products]
+    'trending gadget viral'... (no new)
+    'shark tank product gadget'... (no new)
+    'instagram worthy gadget'... no results
+    'viral tiktok gadget amazon'... 
+      + [fun=0.66] Healthyish: The INSTANT SUNDAY TIMES BESTSELLER: The viral c
+
+      + [fun=0.42] Albert Can Cook: How To Cook Viral Recipes
+
+      + [fun=0.42] Shou Zi Chew:: A starting revelation regarding the CEO of Ti
+      +3
+    'product hunt gadget amazon'... (no new)
+    'popular unique find'... 
+      + [fun=0.30] Bob Ross by the Numbers (RP Minis)
+
+      + [fun=0.54] Bitzee Disney Interactive Toy & Digital Pet, Ages 5+ | Colle
+      +2
+    total fun candidates: 5
+  [problem_solver_clever]
+    'actually useful gadget'... 
+      + [fun=0.30] The Mr. Gadget® Consumer Tech Guide — Volume One: Electronic
+      +1
+    'life hack product'... (no new)
+    'problem solving tool clever'... 
+      + [fun=0.30] Problem Solving Tools: Solving work probelms at the root cau
+
+      + [fun=0.48] Solve It!: The Mindset and Tools of Smart Problem Solvers
+
+      + [fun=0.30] Tools for Thinking and Problem Solving
+
+      + [fun=0.30] Art of Problem Solving: Competition Math for Middle School
+      +4
+    total fun candidates: 5
+  [diy_maker_stem]
+    'DIY electronics kit'... 
+      + [fun=0.56] MIOYOOW DIY FM Radio Kit, Electronics Soldering Project for 
+      +1
+    'raspberry pi accessory'... 
+      + [fun=0.42] Hosyond 7 Inch Touchscreen IPS DSI Display Compatible with R
+
+      + [fun=0.50] CanaKit Raspberry Pi 5 Starter Kit PRO - Turbine Black (128G
+
+      + [fun=0.50] Freenove Ultimate Starter Kit for Raspberry Pi 5 4 Zero 2 W 
+
+      + [fun=0.30] Arducam 5MP Camera for Raspberry Pi, 1080P HD OV5647 Camera 
+      +4
+    total fun candidates: 5
+  Scraping ratings for 16 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ 0008730563: 4.4★ / 105 reviews
+⚠️ B0HFSBRP6M: 4.6★ / 3 reviews
+✅ B0CSJQHF6W: 4.6★ / 3983 reviews
+✅ B0CRSNCJ6Y: 4
+    stderr: PHASE 1: Checking 4 ASINs via PAAPI...
+  PAAPI found 0/4 ratings (cache grew by 0)
+⚠️ B0HNTQKZKM: 4.9★ / None reviews
+⚠️ 0139251405: 5.0★ / 1 reviews
+⚠️ 1934124206: 4.8★ / 6 reviews
+⚠️ B012V1HEP4: 4.4
+    Got 15/16 ratings for Tier 2 — Broader fun
+    ✔ FUN PASS: 4.4☆ / 105 reviews [fun=0.66] | Healthyish: The INSTANT SUNDAY TIMES BESTSELLER: The viral c
+    ✘ FUN FAIL: 4.6☆ / 3 reviews [fun=0.56] | MIOYOOW DIY FM Radio Kit, Electronics Soldering Pr
+    ✔ FUN PASS: 4.6☆ / 3983 reviews [fun=0.54] | Bitzee Disney Interactive Toy & Digital Pet, Ages 5+ | Colle
+    ✔ FUN PASS: 4.6☆ / 1461 reviews [fun=0.50] | CanaKit Raspberry Pi 5 Starter Kit PRO - Turbine Black (128G
+    ✔ FUN PASS: 4.6☆ / 4326 reviews [fun=0.50] | Freenove Ultimate Starter Kit for Raspberry Pi 5 4 Zero 2 W 
+    ✔ FUN PASS: 4.4☆ / 273 reviews [fun=0.48] | Solve It!: The Mindset and Tools of Smart Problem Solvers
+    ✘ FUN FAIL: 4.7☆ / 92 reviews [fun=0.42] | Albert Can Cook: How To Cook Viral Recipes
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.42] | Shou Zi Chew:: A starting revelation regarding the
+    ✔ FUN PASS: 4.3☆ / 472 reviews [fun=0.42] | Hosyond 7 Inch Touchscreen IPS DSI Display Compatible with R
+    ✔ FUN PASS: 4.5☆ / 150 reviews [fun=0.30] | 50 Pcs Underwater World in Bottles Stickers, Watercolor Ocea
+    ✔ FUN PASS: 4.3☆ / 7702 reviews [fun=0.30] | Bob Ross by the Numbers (RP Minis)
+    ✘ FUN FAIL: 5.0☆ / 4 reviews [fun=0.30] | The Mr. Gadget® Consumer Tech Guide — Volume One: 
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Problem Solving Tools: Solving work probelms at th
+    ✘ FUN FAIL: 5.0☆ / 1 reviews [fun=0.30] | Tools for Thinking and Problem Solving
+    ✘ FUN FAIL: 4.8☆ / 6 reviews [fun=0.30] | Art of Problem Solving: Competition Math for Middl
+    ✔ FUN PASS: 4.4☆ / 1266 reviews [fun=0.30] | Arducam 5MP Camera for Raspberry Pi, 1080P HD OV5647 Camera 
+  Tier done: 43 passing so far. Trying next tier in 5s...
+
+  › Tier 3 — Safety Net
+  [niche_desk_office]
+    'cable management desk'... (no new)
+    'wrist rest ergonomic'... (no new)
+    'wireless charger stand'... (no new)
+    'desk lamp LED'... (no new)
+    'pen holder unique'... (no new)
+    'mouse pad premium large'... (no new)
+    'monitor riser stand'... (no new)
+    total fun candidates: 0
+  [bathroom_grooming]
+    'electric razor travel'... (no new)
+    'bathroom organizer space saving'... 
+      + [fun=0.54] Dorvos 18 x 12 Inch Stainless Steel Shower Niche, No Tile Ne
+      +1
+    'shower speaker waterproof'... (no new)
+    'electric toothbrush travel'... (no new)
+    'nail care kit'... 
+      + [fun=0.15] Replacement Files for The Stylus 23° White (Outer) ATIS (240
+
+      + [fun=0.62] RidaaFri 3000pcs Junk Case Charms Kit, DIY Phone Case & Nail
+
+      + [fun=0.96] Portable Lash Dryer Fan, ABS Gentle Airflow for Eyelash Exte
+
+      + [fun=0.30] Abaodam Geometric Cube Photo Props Set 4Pcs Foam Blocks for 
+      +4
+    total fun candidates: 5
+  [garden_outdoor_living]
+    'self watering planter'... (no new)
+    'indoor garden kit'... (no new)
+    'garden tool ergonomic'... 
+      + [fun=0.30] Plant Binder Machine Ergonomic Handheld Labor Saving Profess
+      +1
+    'smart plant sensor'... 
+      + [fun=0.48] DIYables Capacitive Soil Moisture Sensor, TLC555I Chip, for 
+
+      + [fun=0.60] MTDELE 10Pcs 3.3V Capacitive Soil Moisture Sensor Module | C
+
+      + [fun=1.00] UbiBot GS1-A1RS - Smart WiFi Temperature & Humidity Sensor -
+      +3
+    'LED grow light'... (no new)
+    'outdoor string light'... 
+      + [fun=0.30] Permanent Lights for House (Warm White, 54Ft 36LED) | Christ
+      +1
+    total fun candidates: 5
+  [audio_video_gadget]
+    'portable bluetooth speaker unique'... (no new)
+    'headphone stand premium'... 
+      + [fun=0.30] Sanus Headphone Stand (Black)
+      +1
+    'cable organizer travel'... (no new)
+    'webcam cover slider'... (no new)
+    'turntable vinyl accessory'... 
+      + [fun=0.30] Menesia Silver Record Weight Stabilizer, Vinyl Weight for Tu
+
+      + [fun=0.52] Hudson Hi-Fi BigBen Record Weight Stabilizer with Protective
+      +2
+    'USB DAC portable'... 
+      + [fun=0.30] MECHEN AP10 USB DAC Dongle 3.5mm/4.4mm HiFi Amp Balanced Bla
+
+      + [fun=0.64] BZINK USB C to 3.5mm Audio Adapter with CX31993+MAX97220 DAC
+      +2
+    total fun candidates: 5
+  [travel_adventure]
+    'packing cube organizer'... 
+      + [fun=0.15] Samsonite Fortis 2.0 Packing Cube Closet system, Graphite
+
+      + [fun=0.30] Ambitful D1 Cube Camera Insert Padded Organizer with Divider
+      +2
+    'travel adapter universal'... (no new)
+    'portable espresso maker'... 
+      + [fun=1.00] BoxWave Smart Gadget Compatible with Nomious Prime Brew Port
+      +1
+    'travel towel quick dry'... 
+      + [fun=0.30] Microfiber Car Cleaning Towel 30x30cm Absorbent Quick-Dry
+
+      + [fun=0.30] Reallnaive 3 Pcs Sand Remover for Beach, Beach Vacation Esse
+      +2
+    total fun candidates: 5
+  Scraping ratings for 20 fun candidates...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0C4KHR9S9: 4.8★ / 6 reviews
+⚠️ B0F44VZFH8: 4.4★ / None reviews
+⚠️ B0HKFR9KD1: 4.4★ / None reviews
+⚠️ B0F5GK4KWC
+    stderr: PHASE 1: Checking 8 ASINs via PAAPI...
+  PAAPI found 0/8 ratings (cache grew by 0)
+⚠️ B0D5MT9P61: 4.6★ / 49 reviews
+✅ B0CYCKMT4X: 4.7★ / 504 reviews
+⚠️ B0GH7VQWJ2: 5.0★ / 30 reviews
+⚠️ B0GQZH7216: 4.7
+    Got 15/20 ratings for Tier 3 — Safety Net fun
+    ✘ FUN FAIL: 4.8☆ / 6 reviews [fun=1.00] | UbiBot GS1-A1RS - Smart WiFi Temperature & Humidit
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=1.00] | BoxWave Smart Gadget Compatible with Nomious Prime
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.96] | Portable Lash Dryer Fan, ABS Gentle Airflow for Ey
+    ✔ FUN PASS: 4.4☆ / 808 reviews [fun=0.64] | BZINK USB C to 3.5mm Audio Adapter with CX31993+MAX97220 DAC
+    ✘ FUN FAIL: 4.7☆ / 29 reviews [fun=0.62] | RidaaFri 3000pcs Junk Case Charms Kit, DIY Phone C
+    ✘ FUN FAIL: 4.6☆ / 10 reviews [fun=0.60] | MTDELE 10Pcs 3.3V Capacitive Soil Moisture Sensor 
+    ✘ FUN FAIL: 5.0☆ / 6 reviews [fun=0.54] | Dorvos 18 x 12 Inch Stainless Steel Shower Niche, 
+    ✔ FUN PASS: 4.8☆ / 2177 reviews [fun=0.52] | Hudson Hi-Fi BigBen Record Weight Stabilizer with Protective
+    ✘ FUN FAIL: 4.5☆ / 13 reviews [fun=0.48] | DIYables Capacitive Soil Moisture Sensor, TLC555I 
+    ✘ FUN FAIL: 2.6☆ / 3 reviews [fun=0.30] | Abaodam Geometric Cube Photo Props Set 4Pcs Foam B
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Plant Binder Machine Ergonomic Handheld Labor Savi
+    ✘ FUN FAIL: 4.3☆ / 42 reviews [fun=0.30] | Permanent Lights for House (Warm White, 54Ft 36LED
+    ✘ FUN FAIL: 4.6☆ / 49 reviews [fun=0.30] | Sanus Headphone Stand (Black)
+    ✔ FUN PASS: 4.7☆ / 504 reviews [fun=0.30] | Menesia Silver Record Weight Stabilizer, Vinyl Weight for Tu
+    ✘ FUN FAIL: 5.0☆ / 30 reviews [fun=0.30] | MECHEN AP10 USB DAC Dongle 3.5mm/4.4mm HiFi Amp Ba
+    ✘ FUN FAIL: 4.7☆ / 44 reviews [fun=0.30] | Ambitful D1 Cube Camera Insert Padded Organizer wi
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.30] | Microfiber Car Cleaning Towel 30x30cm Absorbent Qu
+    ✘ FUN FAIL: 4.6☆ / 12 reviews [fun=0.30] | Reallnaive 3 Pcs Sand Remover for Beach, Beach Vac
+    ✘ FUN FAIL: 0☆ / 0 reviews [fun=0.15] | Replacement Files for The Stylus 23° White (Outer)
+    ✘ FUN FAIL: 3.9☆ / 6 reviews [fun=0.15] | Samsonite Fortis 2.0 Packing Cube Closet system, G
+
+  Phase 1 complete: 144 total fun candidates, 46 passing filter
+
+────────────────────────────────────────────────────────────
+  PHASE 2: Standard Product Search (need ~51 candidates)
+────────────────────────────────────────────────────────────
+
+
+--- DESK_GAMING ---
+  'ergonomic desk accessory unique'... (no new)
+  'cable management clever'... (no new)
+  'monitor arm premium'... (no new)
+  'gaming desk organizer'... (no new)
+  'standing desk accessory'... (no new)
+  'wrist rest ergonomic'... (no new)
+  'desk lamp innovative'... (no new)
+  'mouse pad large premium'... (no new)
+  total: 0
+
+--- OUTDOOR ---
+  'camping essential'... (no new)
+  'outdoor gear'... (no new)
+  'hiking accessory'... (no new)
+  'backyard game'... 
+    + Walkie Talkies for Kids, Birthday Gift for 2‑6 Year Old Boys [fun=0.60]
+
+    + Poolmaster 72786 Above-Ground Pool Water Volleyball and Badm
+
+    + Gemscream 2 Pcs Inflatable Sailing Boat Raceway, 10ft Portab [fun=0.54]
+    +3
+  'travel gadget'... (no new)
+  'compact outdoor gear unique'... 
+    + Nikon Trailblazer II 10x25 | Ultra-Compact Waterproof and Fo
+
+    + Nikon ACULON A30 10x25 TrueTimber KANATI Camo Binocular | Du [fun=0.70]
+    +2
+  total: 5
+
+--- TOOLS ---
+  'home improvement tool'... 
+    + Pasco 3254 4" ram bit
+    +1
+  'DIY gadget'... 
+    + Tienyuu 120PCS Cell Phone Split Ring Straps – Detachable Lan
+
+    + Kimmybow 5.1 Inch 1520x720 Flexible OLED Touch Display with  [fun=0.80]
+
+    + EVEBOT Printpen mini Handheld protable Coffee Print Portable [fun=0.54]
+
+    + Dookoe XZW 2PCS 9V Battery Boxs with 2X Lead Wires Spring Cl [fun=0.50]
+    +4
+  total: 5
+
+--- KITCHEN ---
+  'unique kitchen gadget'... (no new)
+  'clever kitchen tool'... 
+    + (3PCs) Milf Man I Love Frogs 3" Sticker, Adult Joke Humor Fr
+    +1
+  'silicone kitchen accessory'... (no new)
+  'baking tool'... 
+    + Escali Pana V136 Large Volume Measuring Kitchen/Baking/Cooki
+
+    + MARCATO Ravioli Tablet. Ravioli Powder Pink Ravioli Mould. A [fun=0.60]
+
+    + Nimizo NIM830BND201
+    +3
+  'chef recommended kitchen'... 
+    + Mercer Culinary M20707 Genesis 7-Inch Blade Santoku Knife, B
+    +1
+  total: 5
+
+--- FITNESS_RECOVERY ---
+  'muscle recovery tool'... 
+    + EPLKAYNCBFRX Massage Gun 12 Heads High Frequency | Massage G
+
+    + CoolMouse NEBMLR-55
+
+    + Mamstcd 26V Adapter Charger for Ekrin Athletics B37 Massage 
+    +3
+  'posture corrector innovative'... (no new)
+  'massage gun compact'... (no new)
+  'balance trainer home'... (no new)
+  'resistance band system'... 
+    + Tower 200 Door Gym Accessories Parts, 2X 25 Pound Gray Power
+
+    + Samson Airline 77 Fitness Headset Wireless System (K5 Band) 
+    +2
+  total: 5
+
+--- LIFESTYLE ---
+  'everyday carry'... (no new)
+  'EDC gear'... (no new)
+  'travel essential'... (no new)
+  'phone accessory'... (no new)
+  'desk organizer'... (no new)
+  total: 0
+
+--- TECH_GADGETS ---
+  'USB hub premium design'... 
+    + HM LAB Z‑NEO 8K USB Gaming Hub with Custom Display, Independ [fun=0.72]
+    +1
+  'wireless charger unique stand'... (no new)
+  'bluetooth gadget clever useful'... (no new)
+  'desk toy functional adult'... 
+    + Big Enter Supersized Key USB Pillow Office Desktop Travel Na
+    +1
+  'tech organizer compact travel'... (no new)
+  'eInk display gadget unique'... (no new)
+  'mini projector portable personal'... (no new)
+  'digital gadget minimal design'... 
+    + DLO TransPod All-in-One Car Solution for iPod (Black)
+    +1
+  total: 3
+
+--- AUDIO_VIDEO ---
+  'bluetooth speaker unique design'... (no new)
+  'headphone stand premium material'... (no new)
+  'microphone accessory clever'... 
+    + Bonsicoky 4 Pack Microphone Anti-Roll Rubber Rings | Multi C
+
+    + CCeCCe 3 Set Wireless Microphone Protector Anti-rolling Ring
+    +2
+  'webcam cover premium slider'... (no new)
+  'earbuds case unique leather'... 
+    + SKPY Leather Case Compatible with Google Pixel Buds Pro/Buds [fun=0.88]
+    +1
+  'cable organizer audio premium'... (no new)
+  'dac portable high resolution'... 
+    + FiiO BTR7 Headphone Amp Bluetooth Receiver High Resolution P [fun=0.72]
+
+    + iFi hip-dac3 - Portable Hi-Res DAC/Headphone Amp - True Bala [fun=0.72]
+    +2
+  total: 5
+
+--- LIGHTING_DECOR ---
+  'LED lamp unique sculptural'... 
+    + Hinkley 4.5W G9 LED Replacement Lamp, White Finish
+    +1
+  'smart light bulb non standard'... (no new)
+  'night light kids adults unique'... (no new)
+  'string light clever outdoor'... (no new)
+  'desk lamp architect design'... (no new)
+  'reading light clip on premium'... (no new)
+  'mood light color changing creative'... (no new)
+  'sensor light closet cabinet'... (no new)
+  total: 1
+
+  Phase 2 complete: 29 standard candidates
+
+────────────────────────────────────────────────────────────
+  PHASE 3: Standard Product Rating Filter
+  Standard >= 4.5☆ / 100 reviews
+────────────────────────────────────────────────────────────
+  Cooldown 5s before scraping standard products...
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0DNZ2TKWV: 4.4★ / 580 reviews
+⚠️ B004T9UK94: 3.9★ / 205 reviews
+⚠️ B0FH15ZQ3F: 5.0★ / 1 reviews
+⚠️ B0GP76PRS8: 
+    stderr: PHASE 1: Checking 12 ASINs via PAAPI...
+  PAAPI found 0/12 ratings (cache grew by 0)
+⚠️ B0C7MDFYKK: 4.4★ / 7 reviews
+⚠️ B005JX2JBG: 4.4★ / 2187 reviews
+✅ B000IBVD4I: 4.8★ / 1596 reviews
+⚠️ B0HGBRSYFH:
+    stderr: PHASE 1: Checking 5 ASINs via PAAPI...
+  PAAPI found 0/5 ratings (cache grew by 0)
+⚠️ B0D7ZMZJ76: 4.3★ / 9 reviews
+⚠️ B0CD41C8W5: 4.4★ / 57 reviews
+⚠️ B09ZKJ5P5R: 4.3★ / 497 reviews
+⚠️ B0CKFKNNJH: 4.4
+    Got 24/29 ratings for standard products
+    FAIL: 4.4☆ / 580 reviews | Walkie Talkies for Kids, Birthday Gift for 2‑6 Yea
+    FAIL: 3.9☆ / 205 reviews | Poolmaster 72786 Above-Ground Pool Water Volleybal
+    FAIL: 5.0☆ / 1 reviews | Gemscream 2 Pcs Inflatable Sailing Boat Raceway, 1
+    FAIL: 4.3☆ / 47 reviews | Nikon Trailblazer II 10x25 | Ultra-Compact Waterpr
+    PASS: 4.6☆ / 1009 reviews | Nikon ACULON A30 10x25 TrueTimber KANATI Camo Binocular | Du
+    FAIL: 3.8☆ / 6 reviews | Pasco 3254 4" ram bit
+    FAIL: 4.3☆ / 21 reviews | Tienyuu 120PCS Cell Phone Split Ring Straps – Deta
+    FAIL: 0☆ / 0 reviews | Kimmybow 5.1 Inch 1520x720 Flexible OLED Touch Dis
+    FAIL: 0☆ / 0 reviews | EVEBOT Printpen mini Handheld protable Coffee Prin
+    FAIL: 4.0☆ / 16 reviews | Dookoe XZW 2PCS 9V Battery Boxs with 2X Lead Wires
+    FAIL: 0☆ / 0 reviews | (3PCs) Milf Man I Love Frogs 3" Sticker, Adult Jok
+    FAIL: 4.3☆ / 293 reviews | Escali Pana V136 Large Volume Measuring Kitchen/Ba
+    FAIL: 4.4☆ / 7 reviews | MARCATO Ravioli Tablet. Ravioli Powder Pink Raviol
+    FAIL: 4.4☆ / 2187 reviews | Nimizo NIM830BND201
+    PASS: 4.8☆ / 1596 reviews | Mercer Culinary M20707 Genesis 7-Inch Blade Santoku Knife, B
+    FAIL: 0☆ / 0 reviews | EPLKAYNCBFRX Massage Gun 12 Heads High Frequency |
+    FAIL: 4.6☆ / 56 reviews | CoolMouse NEBMLR-55
+    FAIL: 0☆ / 0 reviews | Mamstcd 26V Adapter Charger for Ekrin Athletics B3
+    FAIL: 4.4☆ / 31 reviews | Tower 200 Door Gym Accessories Parts, 2X 25 Pound 
+    FAIL: 1.0☆ / 3 reviews | Samson Airline 77 Fitness Headset Wireless System 
+    FAIL: 5.0☆ / 3 reviews | HM LAB Z‑NEO 8K USB Gaming Hub with Custom Display
+    FAIL: 4.6☆ / 88 reviews | Big Enter Supersized Key USB Pillow Office Desktop
+    FAIL: 3.6☆ / 142 reviews | DLO TransPod All-in-One Car Solution for iPod (Bla
+    FAIL: 4.8☆ / 61 reviews | Bonsicoky 4 Pack Microphone Anti-Roll Rubber Rings
+    FAIL: 4.3☆ / 9 reviews | CCeCCe 3 Set Wireless Microphone Protector Anti-ro
+    FAIL: 4.4☆ / 57 reviews | SKPY Leather Case Compatible with Google Pixel Bud
+    FAIL: 4.3☆ / 497 reviews | FiiO BTR7 Headphone Amp Bluetooth Receiver High Re
+    FAIL: 4.4☆ / 1198 reviews | iFi hip-dac3 - Portable Hi-Res DAC/Headphone Amp -
+    FAIL: 4.4☆ / 2 reviews | Hinkley 4.5W G9 LED Replacement Lamp, White Finish
+
+  After rating filter: 4/45 products
+
+  ENRICHMENT: PAAPI prices for 4 products
+  Enrichment complete
+
+  Final batch: 4 products (target 45)
+✓ Pass 4: 4 new products (running total 13)
+  [checkpoint] 13 products -> curated_batch_2026-12-02.json
+
+============================================================
+  GENERATING DESCRIPTIONS via LLM (13 products)
+============================================================
+  Generated descriptions for 13/13 products
+    HARD-BLOCK: CHULEAG Charging Case Cover for Apple Airpods Pro 3 (2025). 
+    TASTE-DROP (s=3.0 t=None Boring utility commodity for dog owners): Chuckit! Ultra Rubber Dog Ball, Floating Fetch Toy, 
+    TASTE-DROP (s=3.0 t=None Generic pet supply, not giftable): Nylabone Textured Knuckle Bone Power Chew Toys for D
+    TASTE-DROP (s=4.0 t=None Niche baking tool, low browse appeal): Mrs. Anderson's Baking Ceramic Pie Crust Weights, 13
+    TASTE-DROP (s=4.0 t=None Niche gadget, limited audience appeal): OCB 19815 MikrOmatic Cigarette Making Machine Chrome
+    TASTE-DROP (s=4.0 t=None Generic kitchen tool, boring utility): Mercer Culinary M20707 Genesis 7-Inch Blade Santoku 
+  fun-gate: kept 7, taste-dropped 5
+
+Saved 7 products to data/curated_batch_2026-12-02.json
+Descriptions auto-generated — run ./add_batch.sh data/curated_batch_2026-12-02.json to merge
+✓ Curation complete: 13 products

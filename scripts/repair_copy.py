@@ -43,6 +43,8 @@ LEGACY_PRICEPHRASE = [
     (re.compile(r"\bthe current Amazon price\b", re.I), "the going rate"),
 ]
 PASS1 = LEGACY_PRICEPHRASE + [
+    # 2026-12-03: repair merged-word artifacts from the $->phrase scrub ("high-valueicrofiber" etc.)
+    (re.compile(r"\b(high-value|budget-friendly|affordable|listed)(?=[a-z])"), r"\1 "),
     (re.compile(r"\s*(?:as we (?:wrote|checked) this(?: is)?|as of [A-Za-z]+ \d{1,2},? \d{4}|prices? (?:shown |listed )?as of [A-Za-z]+ \d{1,2},? \d{4})", re.I), ""),
     (re.compile(r"\bsub-?\s*" + PH, re.I), "sub-budget"),
     (re.compile(r"\b([A-Za-z]{1,12})-" + PH, re.I), r"\1-budget"),
