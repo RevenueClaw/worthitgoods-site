@@ -462,7 +462,7 @@ Example correct output:
 Return ONLY valid JSON, no explanation, no markdown."""
 
     payload = json.dumps({
-        "model": "deepseek/deepseek-v4.1-flash",
+        "model": "moonshotai/kimi-k3",
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": 1000,
         "temperature": 0.9,
@@ -895,7 +895,7 @@ DESCRIPTION: <2-4 sentences>
     updated = 0
     try:
         data_bytes = json.dumps({
-            "model": "deepseek/deepseek-v4.1-flash",
+            "model": "moonshotai/kimi-k3",
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": min(1500 * len(products), 8000)
         }).encode()
