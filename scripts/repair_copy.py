@@ -54,7 +54,7 @@ PASS1 = LEGACY_PRICEPHRASE + [
     (re.compile(r"\b(for|under|just|only|at)\s+" + PH, re.I), r"\1 a budget price"),
     (re.compile(r"\bthe current price on Amazon\b", re.I), "the going rate"),
     (re.compile(r"\((?:was |now |only |just )?\$[\d,.]+(?:\s*[^)\s<]{0,12})?\)", re.I), ""),
-    (re.compile(r"\$\s?\d[\d,]*(?:\.\d{1,2})?(?:\s*\/\s*(?:mo|month|yr|year))?"), "the going rate"),
+    (re.compile(r"(?<![Uu]nder\s)\$\s?\d[\d,]*(?:\.\d{1,2})?(?:\s*\/\s*(?:mo|month|yr|year))?"), "the going rate"),
     (re.compile(r"\((?:was |now |only |just )?\$?\d{1,4}(?:,\d{3})*\.\d{2}\)", re.I), ""),
     (re.compile(r"\b(for|at|under|to|was|now|just|only|around|about|or|and|costs|charges|charging)"
                 r"\s+\$?\d{1,4}(?:,\d{3})*\.\d{2}\b(?!\s*(?:%|stars?|out of|/|x\b|W\b))", re.I),
