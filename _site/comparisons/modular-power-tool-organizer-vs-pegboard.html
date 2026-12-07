@@ -86,7 +86,7 @@ blockquote { border-left: 4px solid #e5e7eb; padding: 8px 16px; margin: 1.25rem 
  <img src="https://m.media-amazon.com/images/I/71vQmJrlq2L._SL500_.jpg" alt="Modular Power Tool Organizer with Charging Station" class="product-img" loading="lazy">
  </div>
  <h3>🏆 Our Pick: Modular Power Tool Organizer with Charging Station <span class="winner-badge">Winner</span></h3>
- <p class="price-tag">Check current price </p>
+ <p class="price-tag">the going rate</p>
  <p>This wall-mount organizer solves the single biggest pain point of power tool storage: <strong>charging</strong>. It comes with 4 dedicated tool slots, 4 hooks, a drill bit rack, and a built-in 8-outlet metal power strip with 1200J surge protection and a 6-foot cord. The double-layer steel construction supports up to 33 lbs per shelf and can be daisy-chained with additional units for expansion. Assembly takes about 15 minutes, and it mounts securely to studs or pegboard.</p>
  <p><strong>Why it won:</strong> The integrated charging station is a game-changer. Instead of hunting for outlets or leaving batteries scattered across the bench, every tool stays plugged in and ready. at its listed price, it's dramatically cheaper than a full pegboard setup with comparable storage capacity, and the steel construction feels built to last. For anyone with 3-4 cordless power tools, this is the smarter buy.</p>
  <a href="https://www.amazon.com/dp/B0BMFW2WG5?tag=worthitgoods-20" class="article-cta" target="_blank" rel="noopener">Check Price on Amazon →</a><br><span class="amazon-disclaimer" style="font-size:12px;color:#6b7280;line-height:1.4;">As an Amazon Associate we earn from qualifying purchases.</span><br>
@@ -199,31 +199,31 @@ blockquote { border-left: 4px solid #e5e7eb; padding: 8px 16px; margin: 1.25rem 
 
 <!-- WIG-SIGNUP-BLOCK -->
 <div id="wigSignupBlock" style="max-width:560px;margin:3rem auto 1rem;padding:1.6rem;background:linear-gradient(135deg,#fff7ed,#fef2f2);border:1.5px solid #fdba74;border-radius:14px;text-align:center">
- <h3 style="margin:0 0 .3rem;font-size:1.25rem;color:#111827">Get the good finds in your inbox 🎁</h3>
- <p style="margin:0 0 1rem;font-size:.92rem;color:#6b7280">Weekly hand-picked picks &amp; new comparisons. No spam, one-click unsubscribe.</p>
- <form id="wigSignupForm" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap" onsubmit="return false">
- <input id="wigSignupEmail" type="email" placeholder="your@email.com" required style="padding:.7rem 1rem;border:1.5px solid #e5e7eb;border-radius:8px;font-size:1rem;min-width:230px">
- <button type="submit" style="padding:.7rem 1.4rem;background:#c41e3a;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer">Subscribe</button>
- </form>
- <p id="wigSignupMsg" style="margin:.7rem 0 0;font-size:.9rem;color:#059669"></p>
+  <h3 style="margin:0 0 .3rem;font-size:1.25rem;color:#111827">Get the good finds in your inbox 🎁</h3>
+  <p style="margin:0 0 1rem;font-size:.92rem;color:#6b7280">Weekly hand-picked picks &amp; new comparisons. No spam, one-click unsubscribe.</p>
+  <form id="wigSignupForm" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap" onsubmit="return false">
+    <input id="wigSignupEmail" type="email" placeholder="your@email.com" required style="padding:.7rem 1rem;border:1.5px solid #e5e7eb;border-radius:8px;font-size:1rem;min-width:230px">
+    <button type="submit" style="padding:.7rem 1.4rem;background:#c41e3a;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer">Subscribe</button>
+  </form>
+  <p id="wigSignupMsg" style="margin:.7rem 0 0;font-size:.9rem;color:#059669"></p>
 </div>
 <script>
 (function(){
- if(document.cookie.indexOf('wig_subscribed=')>-1||document.cookie.indexOf('wig_exit_dismissed=')>-1){
- var b=document.getElementById('wigSignupBlock');if(b)b.style.display='none';return;
- }
- var f=document.getElementById('wigSignupForm'); if(!f) return;
- f.addEventListener('submit', async function(){
- var el=document.getElementById('wigSignupEmail'), m=document.getElementById('wigSignupMsg');
- if(!el.value){return;}
- m.textContent='Subscribing...'; m.style.color='#6b7280';
- try{
- var res=await fetch('https://chipradar.io/api/worthitgoods/subscribe',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(el.value)});
- var d=await res.json();
- m.textContent=d.message||"You're on the list!"; m.style.color=d.success?'#059669':'#dc2626';
- if(d.success){el.value='';document.cookie='wig_subscribed=true; max-age=31536000; path=/; SameSite=Lax';}
- }catch(e){m.textContent="Network hiccup \u2014 try again in a sec";m.style.color='#dc2626';}
- });
+  if(document.cookie.indexOf('wig_subscribed=')>-1||document.cookie.indexOf('wig_exit_dismissed=')>-1){
+    var b=document.getElementById('wigSignupBlock');if(b)b.style.display='none';return;
+  }
+  var f=document.getElementById('wigSignupForm'); if(!f) return;
+  f.addEventListener('submit', async function(){
+    var el=document.getElementById('wigSignupEmail'), m=document.getElementById('wigSignupMsg');
+    if(!el.value){return;}
+    m.textContent='Subscribing...'; m.style.color='#6b7280';
+    try{
+      var res=await fetch('https://chipradar.io/api/worthitgoods/subscribe',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(el.value)});
+      var d=await res.json();
+      m.textContent=d.message||"You're on the list!"; m.style.color=d.success?'#059669':'#dc2626';
+      if(d.success){el.value='';document.cookie='wig_subscribed=true; max-age=31536000; path=/; SameSite=Lax';}
+    }catch(e){m.textContent="Network hiccup \u2014 try again in a sec";m.style.color='#dc2626';}
+  });
 })();
 </script>
 <footer style="background:#1f2937;color:rgba(255,255,255,0.6);text-align:center;padding:2rem;font-size:0.85rem;">

@@ -109,7 +109,7 @@ blockquote { border-left: 4px solid #e5e7eb; padding: 8px 16px; margin: 1.25rem 
  <p>The OXO is the default answer in America for a reason: a pump-action plunger on the lid spins the basket with a press of your palm — no cranking, no two-handed operation, no wrist rotation. A few pumps build real speed, and the centrifugal result is genuinely dry leaves, which is the entire point. Wet salad is where dressing goes to slide off and die.</p>
  <p>Its 6.22-quart bowl is the biggest in this comparison — enough to wash and spin a farmers-market haul in one go, and the clear bowl doubles as a mixing and serving vessel. The non-skid base stays put on slick counters, the basket lifts out as a colander, and everything dismounts for the dishwasher's top rack.</p>
  <p>Trade-offs are cosmetic and spatial. It looks like a lab beaker with a plunger — functional, invisible, and 100% destined for the deep cabinet. And pump mechanisms of this style have one known wear point: the spring and gears under the lid plunger are where long-term OXO spinner reviews cluster, either "still perfect after five years" or "pump went mushy." Storing it with the lid pressed down helps.</p>
- <p><strong>Key specs:</strong> 6.22-qt capacity, one-touch pump plunger drive (no cranking), clear bowl doubles as mixer/server, non-skid base, removable basket colander, dishwasher-safe (top rack), BPA-free, roughly the going rate–40 street.</p>
+ <p><strong>Key specs:</strong> 6.22-qt capacity, one-touch pump plunger drive (no cranking), clear bowl doubles as mixer/server, non-skid base, removable basket colander, dishwasher-safe (top rack), BPA-free, roughly $30–40 street.</p>
  <a href="https://www.amazon.com/dp/B00004OCKR?tag=worthitgoods-20" class="article-cta teal" target="_blank" rel="noopener">Buy OXO Good Grips 6.22-Qt →</a>
 </div>
 
@@ -161,31 +161,31 @@ blockquote { border-left: 4px solid #e5e7eb; padding: 8px 16px; margin: 1.25rem 
 
 <!-- WIG-SIGNUP-BLOCK -->
 <div id="wigSignupBlock" style="max-width:560px;margin:3rem auto 1rem;padding:1.6rem;background:linear-gradient(135deg,#fff7ed,#fef2f2);border:1.5px solid #fdba74;border-radius:14px;text-align:center">
- <h3 style="margin:0 0 .3rem;font-size:1.25rem;color:#111827">Get the good finds in your inbox 🎁</h3>
- <p style="margin:0 0 1rem;font-size:.92rem;color:#6b7280">Weekly hand-picked picks &amp; new comparisons. No spam, one-click unsubscribe.</p>
- <form id="wigSignupForm" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap" onsubmit="return false">
- <input id="wigSignupEmail" type="email" placeholder="your@email.com" required style="padding:.7rem 1rem;border:1.5px solid #e5e7eb;border-radius:8px;font-size:1rem;min-width:230px">
- <button type="submit" style="padding:.7rem 1.4rem;background:#c41e3a;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer">Subscribe</button>
- </form>
- <p id="wigSignupMsg" style="margin:.7rem 0 0;font-size:.9rem;color:#059669"></p>
+  <h3 style="margin:0 0 .3rem;font-size:1.25rem;color:#111827">Get the good finds in your inbox 🎁</h3>
+  <p style="margin:0 0 1rem;font-size:.92rem;color:#6b7280">Weekly hand-picked picks &amp; new comparisons. No spam, one-click unsubscribe.</p>
+  <form id="wigSignupForm" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap" onsubmit="return false">
+    <input id="wigSignupEmail" type="email" placeholder="your@email.com" required style="padding:.7rem 1rem;border:1.5px solid #e5e7eb;border-radius:8px;font-size:1rem;min-width:230px">
+    <button type="submit" style="padding:.7rem 1.4rem;background:#c41e3a;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer">Subscribe</button>
+  </form>
+  <p id="wigSignupMsg" style="margin:.7rem 0 0;font-size:.9rem;color:#059669"></p>
 </div>
 <script>
 (function(){
- if(document.cookie.indexOf('wig_subscribed=')>-1||document.cookie.indexOf('wig_exit_dismissed=')>-1){
- var b=document.getElementById('wigSignupBlock');if(b)b.style.display='none';return;
- }
- var f=document.getElementById('wigSignupForm'); if(!f) return;
- f.addEventListener('submit', async function(){
- var el=document.getElementById('wigSignupEmail'), m=document.getElementById('wigSignupMsg');
- if(!el.value){return;}
- m.textContent='Subscribing...'; m.style.color='#6b7280';
- try{
- var res=await fetch('https://chipradar.io/api/worthitgoods/subscribe',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(el.value)});
- var d=await res.json();
- m.textContent=d.message||"You're on the list!"; m.style.color=d.success?'#059669':'#dc2626';
- if(d.success){el.value='';document.cookie='wig_subscribed=true; max-age=31536000; path=/; SameSite=Lax';}
- }catch(e){m.textContent="Network hiccup \u2014 try again in a sec";m.style.color='#dc2626';}
- });
+  if(document.cookie.indexOf('wig_subscribed=')>-1||document.cookie.indexOf('wig_exit_dismissed=')>-1){
+    var b=document.getElementById('wigSignupBlock');if(b)b.style.display='none';return;
+  }
+  var f=document.getElementById('wigSignupForm'); if(!f) return;
+  f.addEventListener('submit', async function(){
+    var el=document.getElementById('wigSignupEmail'), m=document.getElementById('wigSignupMsg');
+    if(!el.value){return;}
+    m.textContent='Subscribing...'; m.style.color='#6b7280';
+    try{
+      var res=await fetch('https://chipradar.io/api/worthitgoods/subscribe',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(el.value)});
+      var d=await res.json();
+      m.textContent=d.message||"You're on the list!"; m.style.color=d.success?'#059669':'#dc2626';
+      if(d.success){el.value='';document.cookie='wig_subscribed=true; max-age=31536000; path=/; SameSite=Lax';}
+    }catch(e){m.textContent="Network hiccup \u2014 try again in a sec";m.style.color='#dc2626';}
+  });
 })();
 </script>
 <footer>
