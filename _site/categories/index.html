@@ -1,172 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Categories — WorthIt Goods</title>
-    <meta name="description" content="Browse WorthIt Goods by category. Kitchen, electronics, automotive, outdoor, and more — honest product picks with real prices.">
-    <link rel="canonical" href="https://www.worthitgoods.com/categories/">
-    <meta property="og:title" content="Product Categories — WorthIt Goods">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; color: #333; background: #f8fafc; }
-        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
-        .top-nav { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 12px 0; margin-bottom: 0; }
-        .top-nav .container { display: flex; align-items: center; gap: 24px; }
-        .top-nav .logo { font-size: 1.3rem; font-weight: 700; color: #1f2937; text-decoration: none; }
-        .top-nav .logo span { background: linear-gradient(135deg,#ff9a56,#ff6b6b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .top-nav a { color: #6b7280; text-decoration: none; font-size: 14px; font-weight: 500; }
-        .hero { background: linear-gradient(135deg, #ff9a56, #ff6b6b, #4ecdc4); background-size: 300% 300%; color: #fff; text-align: center; padding: 50px 20px 40px; animation: gradient-shift 15s ease infinite; }
-        @keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        .hero h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; }
-        .hero p { font-size: 1.1rem; opacity: 0.92; max-width: 500px; margin: 0 auto; }
-        .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 30px 0; }
-        .cat-card { background: #fff; border-radius: 12px; text-decoration: none; color: #1f2937; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.03); transition: transform .2s, box-shadow .2s; border: 1px solid #f3f4f6; overflow: hidden; display: flex; }
-        .cat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: #ff9a56; }
-        .cat-img { width: 100px; min-height: 100px; background: #f9fafb; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .cat-img img { width: 80px; height: 80px; object-fit: contain; }
-        .cat-img-fallback { background: linear-gradient(135deg, #fff7ed, #fef2f2); }
-        .cat-emoji { font-size: 2.4rem; line-height: 1; }
-        .cat-text { padding: 16px; flex: 1; }
-        .cat-text h3 { margin-bottom: 6px; font-size: 1rem; font-weight: 600; }
-        .cat-text p { color: #6b7280; font-size: .83rem; margin-bottom: 8px; line-height: 1.4; }
-        .cat-text .count { font-size: .78rem; color: #16a34a; font-weight: 600; }
-        .footer { margin-top: 40px; padding: 30px 0; border-top: 1px solid #e5e7eb; font-size: 13px; color: #9ca3af; text-align: center; }
-        .footer a { color: #ff6b6b; text-decoration: none; }
-    </style>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Product Categories — WorthIt Goods</title>
+ <meta name="description" content="Browse WorthIt Goods by category. Kitchen, electronics, automotive, outdoor, and more — honest product picks with real prices.">
+ <link rel="canonical" href="https://www.worthitgoods.com/categories/">
+ <meta property="og:title" content="Product Categories — WorthIt Goods">
+ <style>
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ body { font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; color: #333; background: #f8fafc; }
+ .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+ .top-nav { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 12px 0; margin-bottom: 0; }
+ .top-nav .container { display: flex; align-items: center; gap: 24px; }
+ .top-nav .logo { font-size: 1.3rem; font-weight: 700; color: #1f2937; text-decoration: none; }
+ .top-nav .logo span { background: linear-gradient(135deg,#ff9a56,#ff6b6b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+ .top-nav a { color: #6b7280; text-decoration: none; font-size: 14px; font-weight: 500; }
+ .hero { background: linear-gradient(135deg, #ff9a56, #ff6b6b, #4ecdc4); background-size: 300% 300%; color: #fff; text-align: center; padding: 50px 20px 40px; animation: gradient-shift 15s ease infinite; }
+ @keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+ .hero h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; }
+ .hero p { font-size: 1.1rem; opacity: 0.92; max-width: 500px; margin: 0 auto; }
+ .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 30px 0; }
+ .cat-card { background: #fff; border-radius: 12px; text-decoration: none; color: #1f2937; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.03); transition: transform .2s, box-shadow .2s; border: 1px solid #f3f4f6; overflow: hidden; display: flex; }
+ .cat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: #ff9a56; }
+ .cat-img { width: 100px; min-height: 100px; background: #f9fafb; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+ .cat-img img { width: 80px; height: 80px; object-fit: contain; }
+ .cat-img-fallback { background: linear-gradient(135deg, #fff7ed, #fef2f2); }
+ .cat-emoji { font-size: 2.4rem; line-height: 1; }
+ .cat-text { padding: 16px; flex: 1; }
+ .cat-text h3 { margin-bottom: 6px; font-size: 1rem; font-weight: 600; }
+ .cat-text p { color: #6b7280; font-size: .83rem; margin-bottom: 8px; line-height: 1.4; }
+ .cat-text .count { font-size: .78rem; color: #16a34a; font-weight: 600; }
+ .footer { margin-top: 40px; padding: 30px 0; border-top: 1px solid #e5e7eb; font-size: 13px; color: #9ca3af; text-align: center; }
+ .footer a { color: #ff6b6b; text-decoration: none; }
+ </style>
 </head>
 <body>
-    <div class="top-nav"><div class="container"><a href="/" class="logo"><span>WorthIt</span>Goods</a><a href="/">Home</a><a href="/comparisons/">Comparisons</a><a href="/blog/">Blog</a><a href="/categories/" style="font-weight:600;color:#1f2937;">Categories</a></div></div>
-    <div class="hero"><h1>Product Categories</h1><p>149 hand-picked products across 12 categories — every one with real prices and honest takes.</p></div>
-    <div class="container">
-        <div class="cat-grid">
-        <a href="/categories/general/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/51YW-jZHgjL._SL500_.jpg" alt="General" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>📦</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>General</h3>
-                <p>Useful products that don't fit neatly into one category — but still worth it.</p>
-                <span class="count">35 products</span>
-            </div>
-        </a>
-        <a href="/categories/kitchen/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/51tXEs69Q5L._SL500_.jpg" alt="Kitchen & Dining" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🍳</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>Kitchen & Dining</h3>
-                <p>Cooking gadgets, drinkware, and clever kitchen tools that make mealtime better.</p>
-                <span class="count">32 products</span>
-            </div>
-        </a>
-        <a href="/categories/electronics/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/41+3PcFwzIL._SL500_.jpg" alt="Electronics & Gadgets" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🔌</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>Electronics & Gadgets</h3>
-                <p>Desk accessories, charging solutions, and clever electronics for work and play.</p>
-                <span class="count">16 products</span>
-            </div>
-        </a>
-        <a href="/categories/health/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/41BXuhGwdQL._SL500_.jpg" alt="Health & Personal Care" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>💊</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>Health & Personal Care</h3>
-                <p>First aid, pain relief, insect repellent, and wellness products that actually work.</p>
-                <span class="count">11 products</span>
-            </div>
-        </a>
-        <a href="/categories/automotive/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/51KYxgaGwWL._SL500_.jpg" alt="Automotive & Car Care" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🚗</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>Automotive & Car Care</h3>
-                <p>Car accessories, emergency kits, cleaning supplies, and tools for your vehicle.</p>
-                <span class="count">11 products</span>
-            </div>
-        </a>
-        <a href="/categories/toys-games/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/51EsA-WI-CL._SL500_.jpg" alt="Toys & Games" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🎮</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>Toys & Games</h3>
-                <p>Creative toys, puzzles, art supplies, and fun activities for all ages.</p>
-                <span class="count">11 products</span>
-            </div>
-        </a>
-        <a href="/categories/outdoor/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/41onamOfOWL._SL500_.jpg" alt="Outdoor & Camping" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🏕️</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>Outdoor & Camping</h3>
-                <p>Camping gear, hiking essentials, and outdoor living products for adventurers.</p>
-                <span class="count">10 products</span>
-            </div>
-        </a>
-        <a href="/categories/clothing/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/41vqIYmiqsL._SL500_.jpg" alt="Clothing & Accessories" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>👕</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>Clothing & Accessories</h3>
-                <p>Socks, hats, wallets, bags, and wearable accessories with personality.</p>
-                <span class="count">5 products</span>
-            </div>
-        </a>
-        <a href="/categories/tools/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/41tFuYxx6GL._SL500_.jpg" alt="Tools & Hardware" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🔧</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>Tools & Hardware</h3>
-                <p>Multi-tools, screwdrivers, wrenches, and practical hardware for DIY projects.</p>
-                <span class="count">5 products</span>
-            </div>
-        </a>
-        <a href="/categories/home-decor/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/31ZnbTrkv9S._SL500_.jpg" alt="Home Decor" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🏠</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>Home Decor</h3>
-                <p>Vases, candles, blankets, pillows, and decorative touches for every room.</p>
-                <span class="count">5 products</span>
-            </div>
-        </a>
-        <a href="/categories/pets/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/414BWzB7-NL._SL500_.jpg" alt="Pet Supplies" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🐾</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>Pet Supplies</h3>
-                <p>Collars, leashes, feeders, and accessories for your furry friends.</p>
-                <span class="count">4 products</span>
-            </div>
-        </a>
-        <a href="/categories/gifts/" class="cat-card">
-            <div class="cat-img"><img src="https://m.media-amazon.com/images/I/81CoTAGDlOL._AC_SL1500_.jpg" alt="Gifts & Novelty" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🎁</span>&apos;"></div>
-            <div class="cat-text">
-                <h3>Gifts & Novelty</h3>
-                <p>Funny, quirky, and unexpected gifts that make people laugh and remember you.</p>
-                <span class="count">3 products</span>
-            </div>
-        </a>
+ <div class="top-nav"><div class="container"><a href="/" class="logo"><span>WorthIt</span>Goods</a><a href="/">Home</a><a href="/comparisons/">Comparisons</a><a href="/blog/">Blog</a><a href="/categories/" style="font-weight:600;color:#1f2937;">Categories</a></div></div>
+ <div class="hero"><h1>Product Categories</h1><p>149 hand-picked products across 12 categories — every one with real prices and honest takes.</p></div>
+ <div class="container">
+ <div class="cat-grid">
+ <a href="/categories/general/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/51YW-jZHgjL._SL500_.jpg" alt="General" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>📦</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>General</h3>
+ <p>Useful products that don't fit neatly into one category — but still worth it.</p>
+ <span class="count">35 products</span>
+ </div>
+ </a>
+ <a href="/categories/kitchen/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/51tXEs69Q5L._SL500_.jpg" alt="Kitchen & Dining" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🍳</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>Kitchen & Dining</h3>
+ <p>Cooking gadgets, drinkware, and clever kitchen tools that make mealtime better.</p>
+ <span class="count">32 products</span>
+ </div>
+ </a>
+ <a href="/categories/electronics/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/41+3PcFwzIL._SL500_.jpg" alt="Electronics & Gadgets" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🔌</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>Electronics & Gadgets</h3>
+ <p>Desk accessories, charging solutions, and clever electronics for work and play.</p>
+ <span class="count">16 products</span>
+ </div>
+ </a>
+ <a href="/categories/health/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/41BXuhGwdQL._SL500_.jpg" alt="Health & Personal Care" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>💊</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>Health & Personal Care</h3>
+ <p>First aid, pain relief, insect repellent, and wellness products that actually work.</p>
+ <span class="count">11 products</span>
+ </div>
+ </a>
+ <a href="/categories/automotive/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/51KYxgaGwWL._SL500_.jpg" alt="Automotive & Car Care" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🚗</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>Automotive & Car Care</h3>
+ <p>Car accessories, emergency kits, cleaning supplies, and tools for your vehicle.</p>
+ <span class="count">11 products</span>
+ </div>
+ </a>
+ <a href="/categories/toys-games/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/51EsA-WI-CL._SL500_.jpg" alt="Toys & Games" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🎮</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>Toys & Games</h3>
+ <p>Creative toys, puzzles, art supplies, and fun activities for all ages.</p>
+ <span class="count">11 products</span>
+ </div>
+ </a>
+ <a href="/categories/outdoor/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/41onamOfOWL._SL500_.jpg" alt="Outdoor & Camping" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🏕️</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>Outdoor & Camping</h3>
+ <p>Camping gear, hiking essentials, and outdoor living products for adventurers.</p>
+ <span class="count">10 products</span>
+ </div>
+ </a>
+ <a href="/categories/clothing/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/41vqIYmiqsL._SL500_.jpg" alt="Clothing & Accessories" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>👕</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>Clothing & Accessories</h3>
+ <p>Socks, hats, wallets, bags, and wearable accessories with personality.</p>
+ <span class="count">5 products</span>
+ </div>
+ </a>
+ <a href="/categories/tools/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/41tFuYxx6GL._SL500_.jpg" alt="Tools & Hardware" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🔧</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>Tools & Hardware</h3>
+ <p>Multi-tools, screwdrivers, wrenches, and practical hardware for DIY projects.</p>
+ <span class="count">5 products</span>
+ </div>
+ </a>
+ <a href="/categories/home-decor/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/31ZnbTrkv9S._SL500_.jpg" alt="Home Decor" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🏠</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>Home Decor</h3>
+ <p>Vases, candles, blankets, pillows, and decorative touches for every room.</p>
+ <span class="count">5 products</span>
+ </div>
+ </a>
+ <a href="/categories/pets/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/414BWzB7-NL._SL500_.jpg" alt="Pet Supplies" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🐾</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>Pet Supplies</h3>
+ <p>Collars, leashes, feeders, and accessories for your furry friends.</p>
+ <span class="count">4 products</span>
+ </div>
+ </a>
+ <a href="/categories/gifts/" class="cat-card">
+ <div class="cat-img"><img src="https://m.media-amazon.com/images/I/81CoTAGDlOL._AC_SL1500_.jpg" alt="Gifts & Novelty" loading="lazy" onerror="this.parentElement.innerHTML=&apos;<span class=cat-emoji>🎁</span>&apos;"></div>
+ <div class="cat-text">
+ <h3>Gifts & Novelty</h3>
+ <p>Funny, quirky, and unexpected gifts that make people laugh and remember you.</p>
+ <span class="count">3 products</span>
+ </div>
+ </a>
 
-        </div>
-        <div class="footer"><p>&#x1f6d2; As an Amazon Associate and eBay Partner, we earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of the product.</p><p style="margin-top:8px"><a href="/">&#8592; Back to WorthIt Goods</a></p></div>
-    </div>
+ </div>
+ <div class="footer"><p>&#x1f6d2; As an Amazon Associate and eBay Partner, we earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of the product.</p><p style="margin-top:8px"><a href="/">&#8592; Back to WorthIt Goods</a></p></div>
+ </div>
 <p style="font-size:0.8rem;color:#6b7280;margin:12px 0 0;">As an Amazon Associate we earn from qualifying purchases. Amazon pricing is not included in price tracking/graph. We do not issue alerts for any products through Amazon.</p><script src="/assets/exit-capture.js" defer></script>
 <!-- WIG-SIGNUP-BLOCK -->
 <div id="wigSignupBlock" style="max-width:560px;margin:3rem auto 1rem;padding:1.6rem;background:linear-gradient(135deg,#fff7ed,#fef2f2);border:1.5px solid #fdba74;border-radius:14px;text-align:center">
-  <h3 style="margin:0 0 .3rem;font-size:1.25rem;color:#111827">Get the good finds in your inbox 🎁</h3>
-  <p style="margin:0 0 1rem;font-size:.92rem;color:#6b7280">Weekly hand-picked picks &amp; new comparisons. No spam, one-click unsubscribe.</p>
-  <form id="wigSignupForm" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap" onsubmit="return false">
-    <input id="wigSignupEmail" type="email" placeholder="your@email.com" required style="padding:.7rem 1rem;border:1.5px solid #e5e7eb;border-radius:8px;font-size:1rem;min-width:230px">
-    <button type="submit" style="padding:.7rem 1.4rem;background:#c41e3a;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer">Subscribe</button>
-  </form>
-  <p id="wigSignupMsg" style="margin:.7rem 0 0;font-size:.9rem;color:#059669"></p>
+ <h3 style="margin:0 0 .3rem;font-size:1.25rem;color:#111827">Get the good finds in your inbox 🎁</h3>
+ <p style="margin:0 0 1rem;font-size:.92rem;color:#6b7280">Weekly hand-picked picks &amp; new comparisons. No spam, one-click unsubscribe.</p>
+ <form id="wigSignupForm" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap" onsubmit="return false">
+ <input id="wigSignupEmail" type="email" placeholder="your@email.com" required style="padding:.7rem 1rem;border:1.5px solid #e5e7eb;border-radius:8px;font-size:1rem;min-width:230px">
+ <button type="submit" style="padding:.7rem 1.4rem;background:#c41e3a;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer">Subscribe</button>
+ </form>
+ <p id="wigSignupMsg" style="margin:.7rem 0 0;font-size:.9rem;color:#059669"></p>
 </div>
 <script>
 (function(){
-  if(document.cookie.indexOf('wig_subscribed=')>-1||document.cookie.indexOf('wig_exit_dismissed=')>-1){
-    var b=document.getElementById('wigSignupBlock');if(b)b.style.display='none';return;
-  }
-  var f=document.getElementById('wigSignupForm'); if(!f) return;
-  f.addEventListener('submit', async function(){
-    var el=document.getElementById('wigSignupEmail'), m=document.getElementById('wigSignupMsg');
-    if(!el.value){return;}
-    m.textContent='Subscribing...'; m.style.color='#6b7280';
-    try{
-      var res=await fetch('https://chipradar.io/api/worthitgoods/subscribe',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(el.value)});
-      var d=await res.json();
-      m.textContent=d.message||"You're on the list!"; m.style.color=d.success?'#059669':'#dc2626';
-      if(d.success){el.value='';document.cookie='wig_subscribed=true; max-age=31536000; path=/; SameSite=Lax';}
-    }catch(e){m.textContent="Network hiccup \u2014 try again in a sec";m.style.color='#dc2626';}
-  });
+ if(document.cookie.indexOf('wig_subscribed=')>-1||document.cookie.indexOf('wig_exit_dismissed=')>-1){
+ var b=document.getElementById('wigSignupBlock');if(b)b.style.display='none';return;
+ }
+ var f=document.getElementById('wigSignupForm'); if(!f) return;
+ f.addEventListener('submit', async function(){
+ var el=document.getElementById('wigSignupEmail'), m=document.getElementById('wigSignupMsg');
+ if(!el.value){return;}
+ m.textContent='Subscribing...'; m.style.color='#6b7280';
+ try{
+ var res=await fetch('https://chipradar.io/api/worthitgoods/subscribe',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(el.value)});
+ var d=await res.json();
+ m.textContent=d.message||"You're on the list!"; m.style.color=d.success?'#059669':'#dc2626';
+ if(d.success){el.value='';document.cookie='wig_subscribed=true; max-age=31536000; path=/; SameSite=Lax';}
+ }catch(e){m.textContent="Network hiccup \u2014 try again in a sec";m.style.color='#dc2626';}
+ });
 })();
 </script>
 </body>
