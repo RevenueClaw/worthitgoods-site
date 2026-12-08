@@ -383,6 +383,115 @@ def _broad_cat(p):
     if any(k in t for k in ['toy','game','puzzle','craft','art','stem','educational']): return 'toys_games'
     return 'other'
 
+# ── Per-brand + per-product-type identity (owner fix 2026-12-08) ──
+# The homepage shipped 3 same-kind lanterns (2 Streamlight) because the only
+# diversity cap was per-broad-category and PER-BATCH — the lanterns landed in
+# different weekly batches and the cap keyed off a product "category" field that
+# is null for the whole catalog. These helpers are title-derived so they apply
+# regardless of any missing/None category field.
+def _brand_of(p):
+    """Best-effort brand key: PAAPI brand if present, else the first title token."""
+    b = (p.get("brand") or "").strip().lower()
+    if b:
+        return b
+    t = (p.get("title") or "").strip().lower()
+    return t.split()[0] if t else ""
+
+# Product-type families (word-boundary, ordered — first match wins). Generalizes
+# the pet cap into a guardrail against ANY same-type adjacent cluster
+# (lantern/flashlight/headlamp, knife, bottle, ...). A product matching no
+# family returns None and is never type-capped.
+_TYPE_FAMILIES = [
+    ("lantern", r"\b(lantern|lanterns)\b"),
+    ("light",   r"\b(flashlight|flashlights|headlamp|headlamps|beacon|spotlight|worklight|work\s*light|torch|light|lights|lighting|lamp|lamps|bulb|projector)\b"),
+    ("knife",   r"\b(knife|knives|cleaver|shears|scissors|multitool|multi-?tool)\b"),
+    ("bottle",  r"\b(bottle|bottles|tumbler|tumblers|mug|flask|thermos|cup|cups)\b"),
+    ("power",   r"\b(charger|power\s*bank|powerbank|adapter|hub|dock|charging\s*station)\b"),
+    ("cable",   r"\b(cable|cables|cord|usb|hdmi|ethernet)\b"),
+    ("fan",     r"\b(fan|fans|heater|humidifier|diffuser|purifier|dehumidifier)\b"),
+    ("bag",     r"\b(bag|bags|backpack|duffle|tote|sling|pouch|pack|case|holster|caddy|organizer|organiser)\b"),
+    ("pet",     r"\b(pet|pets|dog|dogs|cat|cats|puppy|puppies|kitten|kittens|leash|leashes|collar|collars|feeder|feeders|kennel|litter|aquarium)\b"),
+    ("toy",     r"\b(toy|toys|game|games|puzzle|plush|squishy|squishies|fidget)\b"),
+    ("tool",    r"\b(drill|hammer|wrench|screwdriver|saw|sander|pliers|level|clamp|multimeter)\b"),
+    ("camping", r"\b(camping|tent|hammock|sleeping\s*bag|cooler|paddle|survival)\b"),
+    ("fitness", r"\b(yoga|exercise|fitness|gym|workout|posture|resistance\s*band)\b"),
+]
+
+def _ptype(p):
+    """Product-type family key for a product, or None if it matches no family."""
+    t = (p.get("title") or "").lower()
+    for name, pat in _TYPE_FAMILIES:
+        if re.search(pat, t):
+            return name
+    return None
+
+# ── Intra-batch diversity caps (owner fixes 2026-12-07 / 2026-12-08) ──
+MAX_PER_CATEGORY = 2      # <=2 products from any broad category per batch (pets stricter)
+MAX_PETS_PER_BATCH = 1    # pet/dog/cat hard cap
+MAX_PER_BRAND = 1         # <=1 product per brand per batch
+MAX_PER_TYPE = 1          # <=1 product per product-type family per batch
+
+def _cat_cap(cat):
+    """Per-batch cap for a broad category (pets are stricter)."""
+    return MAX_PETS_PER_BATCH if cat == 'pets' else MAX_PER_CATEGORY
+
+def _cap_violation(p, brand_counts, type_counts, cat_counts):
+    """Return a human reason if p breaks a per-batch cap, else None. Pure."""
+    brand = _brand_of(p)
+    if brand and brand_counts.get(brand, 0) >= MAX_PER_BRAND:
+        return f"brand '{brand}'"
+    pt = _ptype(p)
+    if pt and type_counts.get(pt, 0) >= MAX_PER_TYPE:
+        return f"type '{pt}'"
+    cat = _broad_cat(p)
+    if cat_counts.get(cat, 0) >= _cat_cap(cat):
+        return f"category '{cat}'"
+    return None
+
+def _note_cap(p, brand_counts, type_counts, cat_counts):
+    """Record an accepted product against the per-batch cap counters."""
+    brand = _brand_of(p)
+    if brand:
+        brand_counts[brand] = brand_counts.get(brand, 0) + 1
+    pt = _ptype(p)
+    if pt:
+        type_counts[pt] = type_counts.get(pt, 0) + 1
+    cat = _broad_cat(p)
+    cat_counts[cat] = cat_counts.get(cat, 0) + 1
+
+def _selftest():
+    """Dry-run proof that the new brand + product-type caps bite.
+
+    Synthetic pool = 2 Streamlight lanterns + 1 Goal Zero lantern (the exact
+    2026-12-08 homepage cluster). Expected: only the first lantern survives —
+    Streamlight #2 is blocked by the brand cap and the Goal Zero by the
+    (same-type) lantern cap.
+    """
+    pool = [
+        {"title": "Streamlight 44931 Siege Coyote LED Lantern", "brand": "Streamlight"},
+        {"title": "Streamlight 44945 Super Siege USB Rechargeable Lantern", "brand": "Streamlight"},
+        {"title": "Goal Zero Crush Light Chroma Collapsible Lantern", "brand": "Goal Zero"},
+    ]
+    bc, tc, cc = {}, {}, {}
+    kept, dropped = [], []
+    for p in pool:
+        why = _cap_violation(p, bc, tc, cc)
+        if why:
+            dropped.append((p["title"], why))
+            continue
+        kept.append(p["title"])
+        _note_cap(p, bc, tc, cc)
+    print("SELFTEST synthetic pool: 2\u00d7 Streamlight + 1\u00d7 Goal Zero lantern")
+    print(f"  kept ({len(kept)}):")
+    for t in kept:
+        print(f"    + {t}")
+    print(f"  dropped ({len(dropped)}):")
+    for t, why in dropped:
+        print(f"    - [{why}] {t}")
+    ok = len(kept) == 1 and len(dropped) == 2
+    print("SELFTEST:", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
+
 def get_active_categories(active_count=9):
     """Return which categories to curate this week.
     
@@ -600,7 +709,7 @@ def search_fun_tier(api, seen_asins, tier_queries, fun_target=5, item_count=30):
                     "description":"(edit me - write genuine why-it-is-worth-it description)",
                     "blurb":"(edit me - one-line hook)",
                     "affiliate_url":f"https://www.amazon.com/dp/{asin}?tag={PARTNER_TAG}",
-                    "asin":asin,"_fun_score":round(score,2),
+                    "asin":asin,"brand":brand,"_fun_score":round(score,2),
                 }
                 candidates.append(product)
                 seen_asins.add(asin)
@@ -758,6 +867,7 @@ def curate_products(count_per_category=2, exclude_asins=None):
                     "blurb":"(edit me - one-line hook)",
                     "affiliate_url":f"https://www.amazon.com/dp/{asin}?tag={PARTNER_TAG}",
                     "asin":asin,
+                    "brand":brand,
                     "_fun_score":round(score,2),
                 }
                 standard_candidates.append(product)
@@ -805,28 +915,22 @@ def curate_products(count_per_category=2, exclude_asins=None):
     curated = []
     curated_asins = set()
 
-    # ── Intra-batch category diversity guard ──
-    # Max MAX_PER_CATEGORY products from any broad category per batch;
-    # prevents adjacent products like 4 OTC health items or 3 kitchen tools.
-    # Counts apply BOTH to fun products added first AND standard added second.
-    # E.g. 1 fun kitchen product leaves room for 1 more kitchen standard
-    # in the same batch (cap = 2).
-    MAX_PER_CATEGORY = 2
-    # Owner fix 2026-12-07: pet/dog/cat products get a hard cap of 1 per batch.
-    # The 2026-12-01 weekly run shipped 2 dog toys because no pet-diversity cap
-    # existed and a rate-starved pool surfaced only pet items.
-    MAX_PETS_PER_BATCH = 1
+    # ── Intra-batch diversity guard (category + brand + product-type) ──
+    # Caps (see module constants) prevent adjacent products like 4 OTC health
+    # items, 3 kitchen tools, or — the 2026-12-08 complaint — 2 Streamlights /
+    # 3 lanterns. Counts apply BOTH to fun products added first AND standard
+    # added second. Owner fix 2026-12-08: also <=1 product per BRAND and <=1 per
+    # product TYPE per batch. Caps are title-derived (see _brand_of/_ptype) so
+    # they bite even when a record's "category" field is null.
+    brand_counts = {}
+    type_counts = {}
     cat_counts = {}
-
-    def _cat_cap(cat):
-        """Per-batch cap for a broad category (pets are stricter)."""
-        return MAX_PETS_PER_BATCH if cat == 'pets' else MAX_PER_CATEGORY
 
     for p in fun_passing:
         if len(curated) >= fun_slots: break
-        cat = _broad_cat(p)
-        if cat_counts.get(cat, 0) >= _cat_cap(cat):
-            print(f"  [cap] skipping fun {cat} (cap {_cat_cap(cat)}): {p['title'][:50]}")
+        why = _cap_violation(p, brand_counts, type_counts, cat_counts)
+        if why:
+            print(f"  [cap] skipping fun product ({why}): {p['title'][:50]}")
             continue
         curated.append({
             "title":p["title"],"image":p["image"],
@@ -834,16 +938,14 @@ def curate_products(count_per_category=2, exclude_asins=None):
             "affiliate_url":p["affiliate_url"],"asin":p["asin"],
         })
         curated_asins.add(p["asin"])
-        cat_counts[cat] = cat_counts.get(cat, 0) + 1
+        _note_cap(p, brand_counts, type_counts, cat_counts)
 
     for p in standard_passing:
         if len(curated) >= total_target: break
         if p.get("asin") in curated_asins: continue
-        cat = _broad_cat(p)
-        current_cat_count = cat_counts.get(cat, 0)
-        if current_cat_count >= _cat_cap(cat):
-            if cat == 'pets':
-                print(f"  [pet-cap] skipping extra pet product: {p['title'][:50]}")
+        why = _cap_violation(p, brand_counts, type_counts, cat_counts)
+        if why:
+            print(f"  [cap] skipping product ({why}): {p['title'][:50]}")
             continue
         curated.append({
             "title":p["title"],"image":p["image"],
@@ -851,7 +953,7 @@ def curate_products(count_per_category=2, exclude_asins=None):
             "affiliate_url":p["affiliate_url"],"asin":p["asin"],
         })
         curated_asins.add(p["asin"])
-        cat_counts[cat] = current_cat_count + 1
+        _note_cap(p, brand_counts, type_counts, cat_counts)
 
     print(f"\n  After rating filter: {len(curated)}/{total_target} products")
 
@@ -873,16 +975,27 @@ def curate_products(count_per_category=2, exclude_asins=None):
     elif fun_slots == 0:
         print(f"  ⚠️  No fun products found — batch may lack engagement hooks")
 
-    # ── Defensive pet cap (owner fix 2026-12-07): no code path (fun picks,
-    # standard fill, or the fun-fallback injection above) may exceed 1 pet/batch.
-    _pet_seen = 0
+    # ── Defensive cap pass (owner fixes 2026-12-07 / 2026-12-08): no code path
+    # (fun picks, standard fill, or the fun-fallback injection above) may exceed
+    # the per-batch brand / product-type / category caps. Subsumes the earlier
+    # pet-only pass. Keeps first occurrence, drops later ones.
+    _brand_seen, _type_seen, _cat_seen = {}, {}, {}
     _filtered = []
     for _p in curated:
-        if _broad_cat(_p) == 'pets':
-            if _pet_seen >= MAX_PETS_PER_BATCH:
-                print(f"  [pet-cap] dropping extra pet product: {_p['title'][:50]}")
-                continue
-            _pet_seen += 1
+        _b, _t, _c = _brand_of(_p), _ptype(_p), _broad_cat(_p)
+        why = None
+        if _b and _brand_seen.get(_b, 0) >= MAX_PER_BRAND:
+            why = f"brand '{_b}'"
+        elif _t and _type_seen.get(_t, 0) >= MAX_PER_TYPE:
+            why = f"type '{_t}'"
+        elif _cat_seen.get(_c, 0) >= _cat_cap(_c):
+            why = f"category '{_c}'"
+        if why:
+            print(f"  [cap] dropping extra product ({why}): {_p['title'][:50]}")
+            continue
+        if _b: _brand_seen[_b] = _brand_seen.get(_b, 0) + 1
+        if _t: _type_seen[_t] = _type_seen.get(_t, 0) + 1
+        _cat_seen[_c] = _cat_seen.get(_c, 0) + 1
         _filtered.append(_p)
     curated = _filtered
 
@@ -1061,7 +1174,13 @@ def main():
     parser.add_argument("--count", type=int, default=2)
     parser.add_argument("--min-target", type=int, default=14,
                         help="Keep iterating until we have at least this many products (default 8)")
+    parser.add_argument("--selftest", action="store_true",
+                        help="Run the offline diversity-cap dry-run and exit (no API calls)")
     args = parser.parse_args()
+
+    # Offline dry-run: prove the brand/type caps bite without touching PAAPI.
+    if args.selftest:
+        return _selftest()
 
     # TOP-UP LOOP: run up to 3 curation passes. Each pass searches ALL 9
     # categories with a slightly deeper per-category target (2 -> 3 -> 4).
