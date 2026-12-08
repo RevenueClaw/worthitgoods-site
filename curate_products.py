@@ -361,6 +361,28 @@ def is_excluded(title, brand="", allow_giants=False):
 
 ALL_CATEGORIES = list(CURATION_QUERIES.keys())
 
+# Owner fix 2026-12-07: word-boundary pet detector. Checked FIRST in _broad_cat so
+# a pet product can never be reclassified by an incidental keyword (e.g. a "cat
+# window perch hammock" matching 'hammock' -> outdoor and dodging the pet cap).
+_PET_RE = re.compile(
+    r'\b(pet|pets|dog|dogs|cat|cats|puppy|puppies|kitten|kittens|leash|leashes|'
+    r'collar|collars|feeder|feeders|kennel|litter|aquarium)\b'
+)
+
+def _broad_cat(p):
+    """Map a product to one broad category for intra-batch diversity caps."""
+    t = p.get("title", "").lower()
+    if _PET_RE.search(t): return 'pets'
+    if any(k in t for k in ['kitchen','cook','egg','scissors','herb','gadget','pan','pot','knife','spatula','bowl','measur','spoon','grater','baking','freezer']): return 'kitchen'
+    if any(k in t for k in ['benadryl','itch','motion','insect repellent','first aid','bandaid','pain','muscle','massage','tens']): return 'health'
+    if any(k in t for k in ['monitor','keyboard','tablet','charging','cable','usb','desk','mouse','lamp','plug','fan','charger','phone']): return 'desk_electronics'
+    if any(k in t for k in ['camping','wipe','hammock','cooler','lantern','flashlight','backpack','hiking','tent','paddle','survival']): return 'outdoor'
+    if any(k in t for k in ['car','automotive','truck','vehicle','dashboard','seat cover']): return 'automotive'
+    if any(k in t for k in ['tool','screwdriver','drill','hammer','wrench','level','saw','sander','multitool']): return 'tools'
+    if any(k in t for k in ['yoga','exercise','fitness','gym','workout','posture']): return 'fitness'
+    if any(k in t for k in ['toy','game','puzzle','craft','art','stem','educational']): return 'toys_games'
+    return 'other'
+
 def get_active_categories(active_count=9):
     """Return which categories to curate this week.
     
@@ -512,6 +534,29 @@ Return ONLY valid JSON, no explanation, no markdown."""
     return fun_queries
 
 
+def api_search_with_backoff(api, query, attempts=3, base=5):
+    """Search PAAPI with backoff + retry on 429/rate-limit (owner fix 2026-12-07).
+
+    A transient 429 previously just dropped the query (starving the pool); now
+    rate-limit errors back off exponentially and retry before giving up. The
+    caller widens the pool via the top-up loop / extra fun tiers.
+    """
+    for i in range(attempts):
+        try:
+            return api.search_items(query)
+        except Exception as e:
+            msg = str(e).lower()
+            rate = any(t in msg for t in ("429", "too many requests", "throttl", "rate"))
+            if i < attempts - 1:
+                wait = base * (2 ** i) if rate else base
+                print(f"    [api] {'429/rate-limit ' if rate else ''}retry {i + 1}/{attempts - 1} in {wait}s: {e}")
+                time.sleep(wait)
+                continue
+            print(f"    [api] giving up on '{query}' after {attempts}: {e}")
+            raise
+    return []
+
+
 def search_fun_tier(api, seen_asins, tier_queries, fun_target=5, item_count=30):
     """Search a tier of fun queries and collect candidates.
     
@@ -528,7 +573,7 @@ def search_fun_tier(api, seen_asins, tier_queries, fun_target=5, item_count=30):
             if hits >= fun_target: break
             print(f"    '{query}'...", end=" ", flush=True)
             try:
-                results = api.search_items(query)
+                results = api_search_with_backoff(api, query)
             except Exception as e:
                 print(f"error: {e}")
                 continue
@@ -678,7 +723,7 @@ def curate_products(count_per_category=2, exclude_asins=None):
             if hits >= count_per_category or len(standard_candidates) >= standard_needed: break
             print(f"  '{query}'...", end=" ", flush=True)
             try:
-                results = api.search_items(query)
+                results = api_search_with_backoff(api, query)
             except Exception as e:
                 print(f"error: {e}")
                 continue
@@ -767,23 +812,22 @@ def curate_products(count_per_category=2, exclude_asins=None):
     # E.g. 1 fun kitchen product leaves room for 1 more kitchen standard
     # in the same batch (cap = 2).
     MAX_PER_CATEGORY = 2
+    # Owner fix 2026-12-07: pet/dog/cat products get a hard cap of 1 per batch.
+    # The 2026-12-01 weekly run shipped 2 dog toys because no pet-diversity cap
+    # existed and a rate-starved pool surfaced only pet items.
+    MAX_PETS_PER_BATCH = 1
     cat_counts = {}
 
-    def _broad_cat(p):
-        t = p.get("title","").lower()
-        if any(k in t for k in ['kitchen','cook','egg','scissors','herb','gadget','pan','pot','knife','spatula','bowl','measur','spoon','grater','baking','freezer']): return 'kitchen'
-        if any(k in t for k in ['benadryl','itch','motion','insect repellent','first aid','bandaid','pain','muscle','massage','tens']): return 'health'
-        if any(k in t for k in ['monitor','keyboard','tablet','charging','cable','usb','desk','mouse','lamp','plug','fan','charger','phone']): return 'desk_electronics'
-        if any(k in t for k in ['camping','wipe','hammock','cooler','lantern','flashlight','backpack','hiking','tent','paddle','survival']): return 'outdoor'
-        if any(k in t for k in ['car','automotive','truck','vehicle','dashboard','seat cover']): return 'automotive'
-        if any(k in t for k in ['pet','dog ','cat ','leash','collar','feeder']): return 'pets'
-        if any(k in t for k in ['tool','screwdriver','drill','hammer','wrench','level','saw','sander','multitool']): return 'tools'
-        if any(k in t for k in ['yoga','exercise','fitness','gym','workout','posture']): return 'fitness'
-        if any(k in t for k in ['toy','game','puzzle','craft','art','stem','educational']): return 'toys_games'
-        return 'other'
+    def _cat_cap(cat):
+        """Per-batch cap for a broad category (pets are stricter)."""
+        return MAX_PETS_PER_BATCH if cat == 'pets' else MAX_PER_CATEGORY
 
-    for p in fun_passing[:fun_slots]:
+    for p in fun_passing:
+        if len(curated) >= fun_slots: break
         cat = _broad_cat(p)
+        if cat_counts.get(cat, 0) >= _cat_cap(cat):
+            print(f"  [cap] skipping fun {cat} (cap {_cat_cap(cat)}): {p['title'][:50]}")
+            continue
         curated.append({
             "title":p["title"],"image":p["image"],
             "description":p["description"],"blurb":p["blurb"],
@@ -797,7 +841,10 @@ def curate_products(count_per_category=2, exclude_asins=None):
         if p.get("asin") in curated_asins: continue
         cat = _broad_cat(p)
         current_cat_count = cat_counts.get(cat, 0)
-        if current_cat_count >= MAX_PER_CATEGORY: continue
+        if current_cat_count >= _cat_cap(cat):
+            if cat == 'pets':
+                print(f"  [pet-cap] skipping extra pet product: {p['title'][:50]}")
+            continue
         curated.append({
             "title":p["title"],"image":p["image"],
             "description":p["description"],"blurb":p["blurb"],
@@ -825,6 +872,19 @@ def curate_products(count_per_category=2, exclude_asins=None):
             print(f"  ⚠️  No fun products AND no interesting standard candidates — batch may be flat")
     elif fun_slots == 0:
         print(f"  ⚠️  No fun products found — batch may lack engagement hooks")
+
+    # ── Defensive pet cap (owner fix 2026-12-07): no code path (fun picks,
+    # standard fill, or the fun-fallback injection above) may exceed 1 pet/batch.
+    _pet_seen = 0
+    _filtered = []
+    for _p in curated:
+        if _broad_cat(_p) == 'pets':
+            if _pet_seen >= MAX_PETS_PER_BATCH:
+                print(f"  [pet-cap] dropping extra pet product: {_p['title'][:50]}")
+                continue
+            _pet_seen += 1
+        _filtered.append(_p)
+    curated = _filtered
 
     # Enrichment: PAAPI prices
     if curated:
@@ -976,6 +1036,25 @@ DESCRIPTION: <2-4 sentences>
     print(f"\nSaved {len(products)} products to {OUTPUT_FILE}")
     print(f"Descriptions {'auto-generated' if updated else 'need editing'} — run ./add_batch.sh {OUTPUT_FILE} to merge")
 
+def defer_partial_batch(output_file):
+    """Move a below-minimum checkpoint aside so publishers skip it (owner fix 2026-12-07).
+
+    A rate-limited run that only surfaced a handful of candidates must not
+    overwrite the site with a thin batch; the partial file is renamed so
+    add_batch.sh / the publisher never pick it up, and the next scheduled run
+    starts clean.
+    """
+    try:
+        if Path(output_file).exists():
+            deferred = Path(str(output_file) + ".deferred")
+            os.replace(str(output_file), str(deferred))
+            print(f"  [defer] partial batch -> {deferred.name} (not committed)")
+            return str(deferred)
+    except Exception as e:
+        print(f"  [defer] could not defer partial batch: {e}")
+    return None
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser()
@@ -1065,6 +1144,30 @@ def main():
             wait = 30 * (attempt + 1)
             print(f"  Only {len(all_products)}/{args.min_target} — digging deeper in {wait}s (count -> {count + 1})...")
             time.sleep(wait)
+
+    # ── FULL-BATCH GUARD (owner fix 2026-12-07) ──
+    # A rate-limited run (429s starving the candidate pool) that yields fewer
+    # than min_target products is ABORTED and DEFERRED to the next run instead
+    # of committing a thin batch (the 2026-12-01 run committed just 2 products).
+    if len(all_products) < args.min_target:
+        print(f"\N{cross mark} THIN BATCH GUARD: {len(all_products)} products < min_target "
+              f"{args.min_target} — ABORTING (no commit), deferring to next run.")
+        defer_partial_batch(OUTPUT_FILE)
+        try:
+            import requests as _rq
+            _tok = os.environ.get("TELEGRAM_WIG_BOT_TOKEN", "")
+            if _tok:
+                _rq.post(f"https://api.telegram.org/bot{_tok}/sendMessage",
+                         json={"chat_id": os.environ.get("WIG_ALERT_CHAT_ID", "8645083973"),
+                               "text": f"\u26a0\ufe0f WIG weekly curation {date.today():%Y-%m-%d}: only "
+                                       f"{len(all_products)} products (< min {args.min_target}) after all "
+                                       f"passes \u2014 likely PAAPI rate-limiting. Batch NOT committed; "
+                                       f"deferred to next run. Check API quota/keys.",
+                               "disable_web_page_preview": True}, timeout=10)
+                print("  thin-batch Telegram alert sent")
+        except Exception as _e:
+            print(f"  thin-batch alert failed: {_e}")
+        return 1
 
     if all_products:
         save(all_products)

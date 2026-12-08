@@ -20,7 +20,12 @@ from pathlib import Path
 # Rate limits
 MAX_CURL_REQUESTS = 30  # curl is slow, use sparingly
 PAAPI_SLEEP = 1.5       # between PAAPI batches
-CURL_SLEEP = 2.0        # between curl scrapes
+# Owner fix 2026-12-07: deliberate per-ASIN cooldown on the curl scrape path.
+# Heavy Amazon 429 rate-limiting during the weekly run starved the candidate
+# pool (thin batches). ~15s cooldown + ~3s scrape ≈ the 15-18s/ASIN noted in
+# the module docstring. Override with WIG_ASIN_THROTTLE_SECONDS (e.g. "0" for
+# fast offline tests).
+CURL_SLEEP = float(os.environ.get("WIG_ASIN_THROTTLE_SECONDS", "15"))
 
 MIN_STAR_RATING = 4.5
 MIN_REVIEW_COUNT = 100
