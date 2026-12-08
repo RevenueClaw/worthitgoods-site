@@ -403,6 +403,10 @@ def _brand_of(p):
 # family returns None and is never type-capped.
 _TYPE_FAMILIES = [
     ("lantern", r"\b(lantern|lanterns)\b"),
+    # band family FIRST (before light/bag/fitness): a FlexPro wristband title contains
+    # "Light Pink" (-> light) and the multicolor set contains "Carry Bag" (-> bag);
+    # both must resolve to one band family so <=1 holds across band/wristband/bands.
+    ("band",    r"\b(band|bands|wristband|wristbands|resistance\s*band|resistance\s*bands)\b"),
     ("light",   r"\b(flashlight|flashlights|headlamp|headlamps|beacon|spotlight|worklight|work\s*light|torch|light|lights|lighting|lamp|lamps|bulb|projector)\b"),
     ("knife",   r"\b(knife|knives|cleaver|shears|scissors|multitool|multi-?tool)\b"),
     ("bottle",  r"\b(bottle|bottles|tumbler|tumblers|mug|flask|thermos|cup|cups)\b"),
