@@ -588,19 +588,47 @@ def _note_cap(p, brand_counts, type_counts, cat_counts):
     cat = _broad_cat(p)
     cat_counts[cat] = cat_counts.get(cat, 0) + 1
 
-def _apply_batch_caps(products):
-    """Enforce the per-batch brand / product-type / category caps across a
-    WHOLE product list, keeping the first occurrence and dropping later ones.
-    Used both inside a single curation pass AND on the final multi-pass batch
-    (main()) so <=1/type and <=1/brand hold across ALL passes, not just one."""
+def _cap_rank(p):
+    """Higher = better gift candidate. Used to choose WHICH member of a
+    family/brand survives the final cross-pass cap (keep-best, not keep-first)."""
+    return ((p.get('_gift_fit') or 0)
+            + 0.5 * (p.get('_fun_score') or 0)
+            + 0.5 * (p.get('_gift_score') or 0)
+            + 0.3 * (p.get('_utility_score') or 0))
+
+def _apply_batch_caps(products, max_per_type=MAX_PER_TYPE,
+                      max_per_brand=MAX_PER_BRAND, max_per_category=None,
+                      keep_best=False):
+    """Enforce per-batch brand / product-type / category caps across a WHOLE
+    product list, keeping the first occurrence and dropping later ones.
+
+    Called twice: (a) inside a single curation pass, and (b) in save() on the
+    FINAL post-taste multi-pass batch. (b) always uses the strict <=1 caps, so
+    the shipped batch can never carry two of a family/brand. (a) may pass
+    looser caps (see WIG_RELAX_PASS_CAPS) so each pass still surfaces breadth;
+    the strict final cap is what actually guarantees diversity — loosening (a)
+    does NOT relax any shipped gate.
+    """
     bc, tc, cc = {}, {}, {}
     out = []
-    for p in products:
-        why = _cap_violation(p, bc, tc, cc)
-        if why:
-            print(f"  [cap] dropping extra product ({why}): {str(p.get('title',''))[:50]}")
+    seq = sorted(products, key=_cap_rank, reverse=True) if keep_best else products
+    for p in seq:
+        brand = _brand_of(p)
+        if brand and max_per_brand is not None and bc.get(brand, 0) >= max_per_brand:
+            print(f"  [cap] dropping extra product (brand '{brand}'): {str(p.get('title',''))[:50]}")
             continue
-        _note_cap(p, bc, tc, cc)
+        pt = _ptype(p)
+        if pt and max_per_type is not None and tc.get(pt, 0) >= max_per_type:
+            print(f"  [cap] dropping extra product (type '{pt}'): {str(p.get('title',''))[:50]}")
+            continue
+        cat = _broad_cat(p)
+        _mcat = _cat_cap(cat) if max_per_category is None else max_per_category
+        if cc.get(cat, 0) >= _mcat:
+            print(f"  [cap] dropping extra product (category '{cat}'): {str(p.get('title',''))[:50]}")
+            continue
+        if brand: bc[brand] = bc.get(brand, 0) + 1
+        if pt: tc[pt] = tc.get(pt, 0) + 1
+        cc[cat] = cc.get(cat, 0) + 1
         out.append(p)
     return out
 
@@ -1191,7 +1219,14 @@ def curate_products(count_per_category=2, exclude_asins=None, pass_index=0):
     # (fun picks, standard fill, or the fun-fallback injection above) may exceed
     # the per-batch brand / product-type / category caps. Subsumes the earlier
     # pet-only pass. Keeps first occurrence, drops later ones.
-    curated = _apply_batch_caps(curated)
+    if os.environ.get("WIG_RELAX_PASS_CAPS"):
+        # Accumulation mode: within a single pass keep breadth (no type/brand
+        # cap) so successive varied-term passes surface MORE families; the
+        # strict <=1/type & <=1/brand guarantees are enforced on the FINAL
+        # post-taste batch in save(). No shipped gate is relaxed.
+        curated = _apply_batch_caps(curated, max_per_type=None, max_per_brand=None)
+    else:
+        curated = _apply_batch_caps(curated)
 
     # Enrichment: PAAPI prices
     if curated:
@@ -1356,7 +1391,7 @@ DESCRIPTION: <2-4 sentences>
     # <=1/brand hold across ALL passes. Runs AFTER the taste gate so the kept
     # survivor of each family is a browse-worthy one, not a boring one.
     _pre_cap = len(products)
-    products = _apply_batch_caps(products)
+    products = _apply_batch_caps(products, keep_best=True)  # keep best-ranked per family/brand
     if len(products) != _pre_cap:
         print(f"  [final cap] {_pre_cap} -> {len(products)} after cross-pass diversity caps")
 
