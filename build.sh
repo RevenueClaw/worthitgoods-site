@@ -59,6 +59,12 @@ if [ -d "_site/comparisons" ]; then
     done
 fi
 
+# ── Orphan comparison gate (2026-12-08): drop any comparison page that
+# references a product retired from the catalog, and prune every link to it
+# (comparison index, deals feed, blog cards). Runs AFTER the _site recovery
+# safety-net above so a stale built copy can never resurrect a pruned page.
+python3 scripts/prune_orphan_comparisons.py || echo 'WARN: orphan prune failed'
+
 # ── Preflight validation gate: invalid products are dropped and logged.
 python3 scripts/filter_valid_products.py data/sample_products.json data/sample_products.valid.json
 python3 scripts/sync_products_snapshot.py || echo 'products snapshot sync skipped'

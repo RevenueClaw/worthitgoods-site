@@ -5,7 +5,7 @@
     <link>https://www.worthitgoods.com/blog.html</link>
     <description>Honest, hand-picked products that actually deliver. Weekly finds, seasonal guides, comparisons, and gear worth your money.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 13:17:59 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 13:23:29 GMT</lastBuildDate>
     <atom:link href="https://www.worthitgoods.com/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>720</ttl>
     <image>
@@ -16,6 +16,16 @@
       <height>630</height>
     </image>
         <item>
+      <title>All Product Comparisons · WorthIt Goods</title>
+      <link>https://www.worthitgoods.com/comparisons/index.html</link>
+      <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/index.html</guid>
+      <pubDate>Tue, 08 Dec 2026 13:23:20 GMT</pubDate>
+      <category>Comparison</category>
+      <description>Browse all 124 product comparisons on WorthIt Goods. Honest head-to-head reviews with affiliate links.</description>
+      <media:content url="https://www.worthitgoods.com/assets/og-image-v2.jpg" medium="image" type="image/jpeg"/>
+      <enclosure url="https://www.worthitgoods.com/assets/og-image-v2.jpg" type="image/jpeg" length="144211"/>
+    </item>
+    <item>
       <title>Moocoo Electric Wine Opener vs Le Chateau Crystal Decanter — Best Wine Gift Under $60 (2026)</title>
       <link>https://www.worthitgoods.com/comparisons/moocoo-electric-wine-opener-vs-le-chateau-decanter.html</link>
       <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/moocoo-electric-wine-opener-vs-le-chateau-decanter.html</guid>
@@ -52,26 +62,6 @@
       <pubDate>Sat, 05 Dec 2026 05:00:00 GMT</pubDate>
       <category>Comparison</category>
       <description>Brita Metro Small 6-Cup vs ZeroWater 7-Cup — the classic budget pitcher against the TDS-obsessed purifier. Filter cost, speed, lead removal, and real cost per gallon compared.</description>
-      <media:content url="https://www.worthitgoods.com/assets/og-image-v2.jpg" medium="image" type="image/jpeg"/>
-      <enclosure url="https://www.worthitgoods.com/assets/og-image-v2.jpg" type="image/jpeg" length="144211"/>
-    </item>
-    <item>
-      <title>Streamlight Super Siege vs Siege Compact — Which Emergency Lantern Is Worth It? (2026)</title>
-      <link>https://www.worthitgoods.com/comparisons/streamlight-super-siege-vs-siege-compact.html</link>
-      <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/streamlight-super-siege-vs-siege-compact.html</guid>
-      <pubDate>Fri, 04 Dec 2026 07:03:49 GMT</pubDate>
-      <category>Comparison</category>
-      <description>Streamlight&apos;s Super Siege (1,100 lumens, USB rechargeable core) goes head to head with the Siege Compact (540 lumens, three D cells, floats). We compare light output, runtime, durability, and real-world storm-outage and camping use to find out which one earns its spot in your kit.</description>
-      <media:content url="https://m.media-amazon.com/images/I/41y0xddLnwL._SL500_.jpg" medium="image" type="image/jpeg"/>
-      <enclosure url="https://m.media-amazon.com/images/I/41y0xddLnwL._SL500_.jpg" type="image/jpeg" length="18063"/>
-    </item>
-    <item>
-      <title>All Product Comparisons · WorthIt Goods</title>
-      <link>https://www.worthitgoods.com/comparisons/index.html</link>
-      <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/index.html</guid>
-      <pubDate>Thu, 03 Dec 2026 07:04:13 GMT</pubDate>
-      <category>Comparison</category>
-      <description>Browse all 154 product comparisons on WorthIt Goods. Honest head-to-head reviews with affiliate links.</description>
       <media:content url="https://www.worthitgoods.com/assets/og-image-v2.jpg" medium="image" type="image/jpeg"/>
       <enclosure url="https://www.worthitgoods.com/assets/og-image-v2.jpg" type="image/jpeg" length="144211"/>
     </item>
@@ -184,16 +174,6 @@
       <description>Cuisinart 7&amp;quot; Stainless Steel Cleaver (&lt;strong&gt;the going rate&lt;/strong&gt;) vs Clever Cutter 2-in-1 Knife &amp;amp; Cutting Board (&lt;strong&gt;the going rate&lt;/strong&gt;) — a classic workhorse knife against the As-Seen-on-TV gadget. We compare chopping power, safety, cleanup, and real kitchen versatility.</description>
       <media:content url="https://m.media-amazon.com/images/I/31zcu4y+NlL._SL500_.jpg" medium="image" type="image/jpeg"/>
       <enclosure url="https://m.media-amazon.com/images/I/31zcu4y+NlL._SL500_.jpg" type="image/jpeg" length="12201"/>
-    </item>
-    <item>
-      <title>Goal Zero Crush Light Chroma vs Streamlight Siege Compact — Best Compact Camping Lantern (2026)</title>
-      <link>https://www.worthitgoods.com/comparisons/goal-zero-crush-light-vs-streamlight-siege.html</link>
-      <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/goal-zero-crush-light-vs-streamlight-siege.html</guid>
-      <pubDate>Wed, 02 Dec 2026 00:27:00 GMT</pubDate>
-      <category>Comparison</category>
-      <description>Goal Zero Crush Light Chroma vs Streamlight Siege Compact — a 60-lumen collapsible solar lantern against a 540-lumen floating emergency light. Real specs, honest verdict.</description>
-      <media:content url="https://m.media-amazon.com/images/I/31qeSK7f8WL._SL500_.jpg" medium="image" type="image/jpeg"/>
-      <enclosure url="https://m.media-amazon.com/images/I/31qeSK7f8WL._SL500_.jpg" type="image/jpeg" length="15455"/>
     </item>
     <item>
       <title>Gorilla Double Sided Mounting Tape vs 3M VHB — Best Heavy Duty Mounting Tape (2026)</title>
@@ -636,16 +616,6 @@
       <enclosure url="https://m.media-amazon.com/images/I/413Y1146Z9L._SL500_.jpg" type="image/jpeg" length="24775"/>
     </item>
     <item>
-      <title>Best Pets Picks (2026) — WorthIt Goods</title>
-      <link>https://www.worthitgoods.com/comparisons/best-pets-2026.html</link>
-      <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/best-pets-2026.html</guid>
-      <pubDate>Tue, 01 Dec 2026 16:37:30 GMT</pubDate>
-      <category>Comparison</category>
-      <description>Our hand-picked best pets finds for 2026 — real picks, real prices, no filler.</description>
-      <media:content url="https://m.media-amazon.com/images/I/513PDVt6dPL._AC_SX679_.jpg" medium="image" type="image/jpeg"/>
-      <enclosure url="https://m.media-amazon.com/images/I/513PDVt6dPL._AC_SX679_.jpg" type="image/jpeg" length="32983"/>
-    </item>
-    <item>
       <title>Best Sports &amp;amp; Fitness Picks (2026) — WorthIt Goods</title>
       <link>https://www.worthitgoods.com/comparisons/best-sports-and-fitness-2026.html</link>
       <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/best-sports-and-fitness-2026.html</guid>
@@ -704,16 +674,6 @@
       <description>We compare the Funny Travel Cable Organizer Pouch vs BAGSMART Electronics Organizer. Features, price, capacity, and which is the better buy in 2026.</description>
       <media:content url="https://m.media-amazon.com/images/I/51PKNy6v7+L._AC_.jpg" medium="image" type="image/jpeg"/>
       <enclosure url="https://m.media-amazon.com/images/I/51PKNy6v7+L._AC_.jpg" type="image/jpeg" length="56189"/>
-    </item>
-    <item>
-      <title>Cat Socks Cat Gifts vs 6 Pairs Cat Socks for Women: Best Cat Lover Socks Compared</title>
-      <link>https://www.worthitgoods.com/comparisons/cat-socks-vs-novelty-cat-socks.html</link>
-      <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/cat-socks-vs-novelty-cat-socks.html</guid>
-      <pubDate>Tue, 01 Dec 2026 16:37:30 GMT</pubDate>
-      <category>Comparison</category>
-      <description>Compare Cat Socks Cat Gifts vs 6 Pairs Cat Socks for Women Girls — side-by-side on print quality, fabric comfort, durability, value, and which 6-pack of cat-themed socks is the best gift for cat lovers in 2026.</description>
-      <media:content url="https://www.worthitgoods.com/assets/og-image-v2.jpg" medium="image" type="image/jpeg"/>
-      <enclosure url="https://www.worthitgoods.com/assets/og-image-v2.jpg" type="image/jpeg" length="144211"/>
     </item>
     <item>
       <title>Chemical Guys Clay Bar Kit vs Adam&apos;s Polishes – Which Clay Bar System Delivers a Glass-Smooth Finish?</title>
@@ -966,16 +926,6 @@
       <enclosure url="https://m.media-amazon.com/images/I/618Q8TlSyKL._SL500_.jpg" type="image/jpeg" length="18826"/>
     </item>
     <item>
-      <title>Heat Wave Visual Lazer vs Oakley Holbrook — Best Tactical Sunglasses (2026)</title>
-      <link>https://www.worthitgoods.com/comparisons/heat-wave-visual-lazer-vs-oakley-holbrook.html</link>
-      <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/heat-wave-visual-lazer-vs-oakley-holbrook.html</guid>
-      <pubDate>Thu, 05 Nov 2026 05:00:00 GMT</pubDate>
-      <category>Comparison</category>
-      <description>Heat Wave Visual Lazer (&lt;strong&gt;the going rate&lt;/strong&gt;) vs Oakley Holbrook — two heavy-hitters in tactical eyewear compared head-to-head. We test lens clarity, durability, comfort, and value for everyday wear and range use.</description>
-      <media:content url="https://www.worthitgoods.com/assets/og-image-v2.jpg" medium="image" type="image/jpeg"/>
-      <enclosure url="https://www.worthitgoods.com/assets/og-image-v2.jpg" type="image/jpeg" length="144211"/>
-    </item>
-    <item>
       <title>🦃 Thanksgiving Hosting — Nov 1 Curated Picks</title>
       <link>https://www.worthitgoods.com/blog/2026-11-01-seasonal-thanksgiving_host.html</link>
       <guid isPermaLink="true">https://www.worthitgoods.com/blog/2026-11-01-seasonal-thanksgiving_host.html</guid>
@@ -1106,16 +1056,6 @@
       <enclosure url="https://m.media-amazon.com/images/I/71hHn0mj2tL._SL500_.jpg" type="image/jpeg" length="27133"/>
     </item>
     <item>
-      <title>Silicone License Plate Frames vs Metal Frames — Best Car License Plate Frame (2026)</title>
-      <link>https://www.worthitgoods.com/comparisons/silicone-license-plate-frames-vs-metal-frames.html</link>
-      <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/silicone-license-plate-frames-vs-metal-frames.html</guid>
-      <pubDate>Sun, 04 Oct 2026 04:00:00 GMT</pubDate>
-      <category>Comparison</category>
-      <description>Silicone license plate frames vs traditional metal frames — we compare rust resistance, rattle reduction, installation, and overall value. Find out which frame protects your plate better.</description>
-      <media:content url="https://m.media-amazon.com/images/I/71Nl3cGM+ZL._SL500_.jpg" medium="image" type="image/jpeg"/>
-      <enclosure url="https://m.media-amazon.com/images/I/71Nl3cGM+ZL._SL500_.jpg" type="image/jpeg" length="44184"/>
-    </item>
-    <item>
       <title>🎃 Halloween Fun — WorthItGoods Picks</title>
       <link>https://www.worthitgoods.com/blog/2026-10-01-seasonal-halloween.html</link>
       <guid isPermaLink="true">https://www.worthitgoods.com/blog/2026-10-01-seasonal-halloween.html</guid>
@@ -1204,16 +1144,6 @@
       <description>Onebttl Coffee Mug with Wrench Spanner Handle (&lt;strong&gt;the going rate&lt;/strong&gt;) vs Home Essentials Hammer Handle Mug — we compare design, durability, capacity, and gifting appeal to find the best novelty tool-themed mug for Father&apos;s Day, birthdays, and everyday use.</description>
       <media:content url="https://m.media-amazon.com/images/I/41CdORT5XnL._SL500_.jpg" medium="image" type="image/jpeg"/>
       <enclosure url="https://m.media-amazon.com/images/I/41CdORT5XnL._SL500_.jpg" type="image/jpeg" length="4095"/>
-    </item>
-    <item>
-      <title>TOURSUIT vs LumiMokki — Best Car Registration and Insurance Card Holder (2026)</title>
-      <link>https://www.worthitgoods.com/comparisons/toursuit-vs-lumimokki-car-document-holder.html</link>
-      <guid isPermaLink="true">https://www.worthitgoods.com/comparisons/toursuit-vs-lumimokki-car-document-holder.html</guid>
-      <pubDate>Thu, 24 Sep 2026 04:00:00 GMT</pubDate>
-      <category>Comparison</category>
-      <description>TOURSUIT Car Registration &amp; Insurance Card Holder (&lt;strong&gt;the going rate&lt;/strong&gt;) vs LumiMokki Premium Leather Car Document Holder — two popular glove box organizers compared. Slim profile, material, and storage capacity.</description>
-      <media:content url="https://www.worthitgoods.com/assets/og-image-v2.jpg" medium="image" type="image/jpeg"/>
-      <enclosure url="https://www.worthitgoods.com/assets/og-image-v2.jpg" type="image/jpeg" length="144211"/>
     </item>
     <item>
       <title>Gadgets &amp; Geekery Worth Your Money</title>
