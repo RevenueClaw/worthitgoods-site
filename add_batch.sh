@@ -2,6 +2,20 @@
 # add_batch.sh – safely prepend a new batch of products (jq-free)
 # Usage: ./add_batch.sh path/to/new_batch.json
 set -euo pipefail
+
+# --- Secrets (owner fix 2026-12-08) -------------------------------------------
+# Source the workspace .env so OPENROUTER_API_KEY is present for the diversity
+# pre-flight — regardless of how this script is invoked (weekly cron wrapper,
+# gift-batch flow, manual). Refuse to publish un-gated otherwise.
+ENV_FILE="${WIG_ENV_FILE:-/home/rock/.openclaw/workspace/.env}"
+if [[ -f "$ENV_FILE" ]]; then
+  set -a; . "$ENV_FILE"; set +a
+fi
+if [[ -z "${OPENROUTER_API_KEY:-}" && -z "${LLM_API_KEY:-}" ]]; then
+  echo "❌ OPENROUTER_API_KEY/LLM_API_KEY not set — refusing to publish un-gated (diversity pre-flight would fail open). Set it in $ENV_FILE." >&2
+  exit 1
+fi
+
 PRODUCTS_FILE="data/sample_products.json"
 if [[ $# -ne 1 ]]; then
   echo "Usage: $0 path/to/new_batch.json" >&2
