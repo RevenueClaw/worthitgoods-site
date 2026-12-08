@@ -36,6 +36,20 @@ PY
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# Diversity pre-flight gate (owner fix 2026-12-08): model-assisted near-duplicate
+# clustering + commodity exclusion + deterministic quality-gate recap. Blocks
+# the merge if violations remain; weekly curation AND gift-batch publishing both
+# run through this script, so both flows are gated.
+PREFLIGHT_SCRIPT="$SCRIPT_DIR/scripts/diversity_preflight.py"
+if [[ -f "$PREFLIGHT_SCRIPT" ]]; then
+  echo "🛡️  Running diversity preflight..."
+  if ! python3 "$PREFLIGHT_SCRIPT" "$NEW_BATCH"; then
+    echo "❌ Diversity preflight BLOCKED this batch — see report above. No products were added."
+    exit 1
+  fi
+  echo "✅ Diversity preflight passed"
+fi
+
 # Validation gate: each record must describe the same product it links to.
 VALIDATE_SCRIPT="$SCRIPT_DIR/scripts/validate_product_record.py"
 FILTER_SCRIPT="$SCRIPT_DIR/scripts/filter_valid_products.py"

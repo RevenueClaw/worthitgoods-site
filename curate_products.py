@@ -36,7 +36,12 @@ from amazon_creators_api_v3 import AmazonCreatorsAPI
 
 PARTNER_TAG = "worthitgoods-20"
 OUTPUT_DIR = Path("data")
-OUTPUT_FILE = OUTPUT_DIR / f"curated_batch_{date.today():%Y-%m-%d}.json"
+# Scratch-output override (owner batch-review workflow 2026-12-08): when
+# WIG_CURATED_OUTPUT is set, the candidate batch is written there instead of the
+# live data/ tree, so an UNPUBLISHED batch can be reviewed before publishing.
+OUTPUT_FILE = (Path(os.environ["WIG_CURATED_OUTPUT"])
+               if os.environ.get("WIG_CURATED_OUTPUT")
+               else OUTPUT_DIR / f"curated_batch_{date.today():%Y-%m-%d}.json")
 
 MIN_STAR_RATING = 4.5
 MIN_REVIEW_COUNT = 100
@@ -269,6 +274,65 @@ FUN_QUERIES_TIER_3 = {
 
 FUN_BORING_PATTERNS = [r"basic",r"standard",r"ordinary",r"plain",r"simple",r"generic",r"replacement",r"refill",r"bulk",r"value pack",r"economy",r"set of \d",r"pack of \d",r"\d+ pack",r"combo pack",r"variety pack"]
 
+# ── Christmas-gift query tier (owner request 2026-12-08) ─────────────────────
+# Gift-SHAPED, varied terms layered on top of the existing tiers. Deliberately
+# NOT a copy of Amazon's generic 'gift' recommendation surfaces — these favor
+# our lanes (weird-but-useful, Made-in-USA, artisan, high-review-value) and the
+# real shopper framings (dad, new homeowner, college student, white elephant).
+GIFT_QUERIES = {
+    "gift_for_dad": [
+        "unique gift for dad under $50",
+        "gift for dad gadget",
+        "practical gift for dad",
+    ],
+    "gift_that_gets_used": [
+        "practical gift that actually gets used",
+        "useful gift they will use everyday",
+        "gift for someone who has everything",
+    ],
+    "stocking_stuffer": [
+        "stocking stuffer for adults",
+        "white-elephant gift",
+        "white elephant gift useful",
+        "small gift under 20",
+    ],
+    "made_in_usa_gift": [
+        "made-in-usa gift",
+        "made in usa gift artisan",
+        "american made gift unique",
+    ],
+    "new_homeowner_gift": [
+        "gift for a new homeowner",
+        "housewarming gift useful",
+        "first apartment gift",
+    ],
+    "college_student_gift": [
+        "gift for a college student",
+        "dorm room gift useful",
+        "practical gift for student",
+    ],
+    "weird_but_useful": [
+        "weird but useful gift",
+        "funny useful gift",
+        "unusual gift under 30",
+    ],
+}
+
+# Rotating order so MULTIPLE VARIED-TERM PASSES search different gift angles
+# (each pass re-runs every group but the pool of seen ASINs grows, surfacing
+# new candidate products until the full-batch target is met).
+_GIFT_GROUP_ORDER = list(GIFT_QUERIES.keys())
+
+def _rotated_gift_queries(pass_index=0):
+    """GIFT_QUERIES with group order rotated per pass (varied-term passes)."""
+    n = len(_GIFT_GROUP_ORDER)
+    if n == 0:
+        return dict(GIFT_QUERIES)
+    start = (pass_index * 2) % n
+    order = _GIFT_GROUP_ORDER[start:] + _GIFT_GROUP_ORDER[:start]
+    return {k: GIFT_QUERIES[k] for k in order}
+
+
 def fun_score(title, brand=""):
     t = title.lower()
     score = 0.3
@@ -286,6 +350,54 @@ def fun_score(title, brand=""):
     if re.search(r"\b(whimsical|playful|delight|surprising|unexpected|charming)\b", t, re.I): score += 0.08
     if re.search(r"\b(shark tank|dragon's den|as seen on tv|kickstarter|indiegogo|funded)\b", t, re.I): score += 0.20
     return max(0.0, min(1.0, score))
+
+# ── Gift-suitability signal (owner request 2026-12-08) ───────────────────────
+# SOFT, RANKING-ONLY. This is NOT a filter — every existing quality gate
+# (rating/review floors, title guard, copy lint, brand/type/category caps,
+# full-batch defer guard, taste gate) stays authoritative. It only nudges gift-
+# shaped products up the sort order so a gift batch favors things that *read as
+# gifts* (novelty/useful, price sweet-spot, reusable/2-in-1/artisan/made-in-usa)
+# and de-prioritizes boring commodities/consumables.
+GIFT_POSITIVE_PATTERNS = [
+    r"\b(gift|gifts|present|presents|christmas|holiday|stocking\s*stuffer|white\s*elephant|secret\s*santa)\b",
+    r"\b(reusable|2-in-1|3-in-1|multi-?functional|artisan|handmade|hand-?crafted|made\s*in\s*usa|made\s*in\s*the\s*usa|american\s*made)\b",
+    r"\b(novelty|unique|clever|practical|useful|must-?have|conversation|gadget)\b",
+    r"\b(personalized|custom|monogram|engraved)\b",
+]
+GIFT_NEGATIVE_PATTERNS = [
+    r"\b(refill|replacement|consumable|subscription|gift\s*card|bulk|value\s*pack|economy|pack\s*of|\d+\s*pack|set\s*of\s*\d+)\b",
+    r"\b(batteries|paper\s*towel|toilet\s*paper|trash\s*bag|diaper|snack|supplement|vitamin)\b",
+]
+
+def gift_fit_score(title, brand="", price=None):
+    """Soft 0..1 gift-suitability score (ranking-only, never a hard filter).
+
+    Rewards gift framing + our lanes (reusable / 2-in-1 / artisan / made-in-usa)
+    and a gift price sweet-spot; penalizes boring commodities/consumables.
+    Price is optional (candidate stage usually lacks it; enrichment adds it
+    later) and never required.
+    """
+    t = (title or "").lower()
+    s = 0.0
+    for pat in GIFT_POSITIVE_PATTERNS:
+        if re.search(pat, t):
+            s += 0.18
+    for pat in GIFT_NEGATIVE_PATTERNS:
+        if re.search(pat, t):
+            s -= 0.22
+    # Price sweet-spot (only if we actually have a price — never invented).
+    if price is not None:
+        try:
+            pv = float(re.sub(r"[^0-9.]", "", str(price).split("-")[0]) or 0)
+            if 15 <= pv <= 75:
+                s += 0.20          # classic gift range
+            elif pv < 15:
+                s += 0.05          # stocking-stuffer range
+            elif pv > 150:
+                s -= 0.10          # above impulse-gift range
+        except Exception:
+            pass
+    return max(0.0, min(1.0, round(s, 2)))
 
 # ALWAYS hard-banned: Amazon's own devices (literal self-preference), software/
 # services (not shippable gifts), and overplayed commodity staples.
@@ -407,6 +519,19 @@ _TYPE_FAMILIES = [
     # "Light Pink" (-> light) and the multicolor set contains "Carry Bag" (-> bag);
     # both must resolve to one band family so <=1 holds across band/wristband/bands.
     ("band",    r"\b(band|bands|wristband|wristbands|resistance\s*band|resistance\s*bands)\b"),
+    # ── gift-batch families (v2, owner 2026-12-08) ──
+    # Placed BEFORE the coarse light/bag/fitness buckets so gift-type clusters
+    # (books, puzzles, maker kits, audiophile, bar, graters, coffee) resolve to
+    # ONE family each and the <=1/type cap actually bites. Most-specific first:
+    # "maker kit" precedes "book" (an Arduino title contains "Projects Book")
+    # and "puzzle" precedes "book" (crossword-puzzle books are puzzles).
+    ("maker kit", r"\b(starter\s*kit|diy\s*kit|electronics\s*kit|solder\w*|breadboard|arduino|raspberry\s*pi|circuit|circuits)\b"),
+    ("puzzle",  r"\b(puzzle|puzzles|crossword|crosswords|sudoku|sudokus|word\s*search|brain\s*teaser|brain\s*teasers|riddle|riddles)\b"),
+    ("book",    r"\b(book|books|journal|journals|notebook|notebooks|diary|handbook|almanac|guide|guides|trivia)\b"),
+    ("audiophile", r"\b(turntable|turntables|cartridge|cartridges|record\s*weight|record\s*stabilizer|vinyl|phonograph|stylus|phono|rice\s*wax|hifi|hi-?fi|audiophile)\b"),
+    ("bar",     r"\b(whiskey|whisky|cocktail|cocktails|smoker|decanter|jigger|bourbon|wine|corkscrew|aerator|stopper|stopper\s*set|champagne)\b"),
+    ("grater",  r"\b(grater|graters|peeler|peelers|zester|zesters|mandoline|mandolin|slicer|slicers)\b"),
+    ("coffee",  r"\b(coffee|espresso|percolator|moka|french\s*press|tea\s*pot|teapot|kettle)\b"),
     ("light",   r"\b(flashlight|flashlights|headlamp|headlamps|beacon|spotlight|worklight|work\s*light|torch|light|lights|lighting|lamp|lamps|bulb|projector)\b"),
     ("knife",   r"\b(knife|knives|cleaver|shears|scissors|multitool|multi-?tool)\b"),
     ("bottle",  r"\b(bottle|bottles|tumbler|tumblers|mug|flask|thermos|cup|cups)\b"),
@@ -463,6 +588,22 @@ def _note_cap(p, brand_counts, type_counts, cat_counts):
     cat = _broad_cat(p)
     cat_counts[cat] = cat_counts.get(cat, 0) + 1
 
+def _apply_batch_caps(products):
+    """Enforce the per-batch brand / product-type / category caps across a
+    WHOLE product list, keeping the first occurrence and dropping later ones.
+    Used both inside a single curation pass AND on the final multi-pass batch
+    (main()) so <=1/type and <=1/brand hold across ALL passes, not just one."""
+    bc, tc, cc = {}, {}, {}
+    out = []
+    for p in products:
+        why = _cap_violation(p, bc, tc, cc)
+        if why:
+            print(f"  [cap] dropping extra product ({why}): {str(p.get('title',''))[:50]}")
+            continue
+        _note_cap(p, bc, tc, cc)
+        out.append(p)
+    return out
+
 def _selftest():
     """Dry-run proof that the new brand + product-type caps bite.
 
@@ -475,6 +616,21 @@ def _selftest():
         {"title": "Streamlight 44931 Siege Coyote LED Lantern", "brand": "Streamlight"},
         {"title": "Streamlight 44945 Super Siege USB Rechargeable Lantern", "brand": "Streamlight"},
         {"title": "Goal Zero Crush Light Chroma Collapsible Lantern", "brand": "Goal Zero"},
+        # v2 gift families — each pair must collapse to <=1:
+        {"title": "The Book of Unusual Knowledge: Big Book of Fascinating Facts"},
+        {"title": "Forbidden Knowledge for Curious Minds: 500+ Strange Trivia"},
+        {"title": "Freenove Ultimate Starter Kit for Raspberry Pi 5", "brand": "Freenove"},
+        {"title": "Official Arduino Starter Kit [K000007] - Projects Book", "brand": "Official"},
+        {"title": "Hudson Hi-Fi Turntable Cartridge Alignment Kit", "brand": "Hudson"},
+        {"title": "Pro-Ject Vinyl Record Weight Stabilizer", "brand": "Pro-Ject"},
+        {"title": "Remember That?! Crossword Puzzle Book for Adults", "brand": "Remember"},
+        {"title": "Advent Calendar Sudoku Riddles & Brain Teasers", "brand": "Advent"},
+        {"title": "Electric Whiskey Smoker Kit with Heating System", "brand": "Electric"},
+        {"title": "Rabbit Wine Aerator and Pourer", "brand": "Rabbit"},
+        {"title": "Stansport Enamel Percolator Coffee Pot & 4 Mug Set", "brand": "Stansport"},
+        {"title": "Onebttl Coffee Mug With Wrench Spanner Handle", "brand": "Onebttl"},
+        {"title": "Microplane Specialty Spice Grater", "brand": "Microplane"},
+        {"title": "Deiss PRO Lemon Zester & Heavy Duty Grater", "brand": "Deiss"},
     ]
     bc, tc, cc = {}, {}, {}
     kept, dropped = [], []
@@ -485,14 +641,15 @@ def _selftest():
             continue
         kept.append(p["title"])
         _note_cap(p, bc, tc, cc)
-    print("SELFTEST synthetic pool: 2\u00d7 Streamlight + 1\u00d7 Goal Zero lantern")
+    print("SELFTEST synthetic pool: 3 lanterns + v2 gift pairs (book/maker/puzzle/audiophile/bar/coffee/grater)")
     print(f"  kept ({len(kept)}):")
     for t in kept:
         print(f"    + {t}")
     print(f"  dropped ({len(dropped)}):")
     for t, why in dropped:
         print(f"    - [{why}] {t}")
-    ok = len(kept) == 1 and len(dropped) == 2
+    # 8 families in the pool, brand+type caps => exactly 8 kept, 9 dropped.
+    ok = len(kept) == 8 and len(dropped) == 9
     print("SELFTEST:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -670,7 +827,7 @@ def api_search_with_backoff(api, query, attempts=3, base=5):
     return []
 
 
-def search_fun_tier(api, seen_asins, tier_queries, fun_target=5, item_count=30):
+def search_fun_tier(api, seen_asins, tier_queries, fun_target=5, item_count=30, tier_label=""):
     """Search a tier of fun queries and collect candidates.
     
     Returns list of candidate product dicts with _fun_score set.
@@ -714,6 +871,8 @@ def search_fun_tier(api, seen_asins, tier_queries, fun_target=5, item_count=30):
                     "blurb":"(edit me - one-line hook)",
                     "affiliate_url":f"https://www.amazon.com/dp/{asin}?tag={PARTNER_TAG}",
                     "asin":asin,"brand":brand,"_fun_score":round(score,2),
+                    "_gift_fit":gift_fit_score(title,brand),
+                    "_found_in":tier_label or "fun",
                 }
                 candidates.append(product)
                 seen_asins.add(asin)
@@ -727,7 +886,7 @@ def search_fun_tier(api, seen_asins, tier_queries, fun_target=5, item_count=30):
     return candidates
 
 
-def curate_products(count_per_category=2, exclude_asins=None):
+def curate_products(count_per_category=2, exclude_asins=None, pass_index=0):
     _GIANT_ALLOWANCE["n"] = 0
     api = AmazonCreatorsAPI(partner_tag=PARTNER_TAG)
     fun_candidates = []
@@ -765,6 +924,7 @@ def curate_products(count_per_category=2, exclude_asins=None):
     rating_fetcher = os.path.join(os.path.dirname(__file__),'scripts','fetch_rating.py')
     fun_passing = []
     fun_query_tiers = [
+        ("Tier 0 — Christmas Gift", _rotated_gift_queries(pass_index)),
         ("Tier 1 — Primary", FUN_QUERIES),
         ("Tier 2 — Broader", FUN_QUERIES_TIER_2),
         ("Tier 3 — Safety Net", FUN_QUERIES_TIER_3),
@@ -772,7 +932,7 @@ def curate_products(count_per_category=2, exclude_asins=None):
 
     for tier_label, tier_queries in fun_query_tiers:
         print(f"\n  \u203a {tier_label}")
-        tier_candidates = search_fun_tier(api, seen_asins, tier_queries, fun_target=5, item_count=30)
+        tier_candidates = search_fun_tier(api, seen_asins, tier_queries, fun_target=5, item_count=30, tier_label=tier_label)
         if not tier_candidates:
             print(f"  No candidates found in {tier_label}")
             continue
@@ -820,7 +980,11 @@ def curate_products(count_per_category=2, exclude_asins=None):
     # a 4.9* / 3000review product with a plain name.
     def fun_quality_score(p):
         rating = p.get("rating") or 0
-        return (rating * 2000 + (p.get("reviews_count") or 0)) * 0.7 + (p.get("_fun_score", 0) * 1000) * 0.3
+        base = (rating * 2000 + (p.get("reviews_count") or 0)) * 0.7 + (p.get("_fun_score", 0) * 1000) * 0.3
+        # Soft gift-suitability nudge (ranking-only, owner request 2026-12-08).
+        # Adds at most the equivalent of ~0.15★ so it can reorder close calls
+        # but can never smuggle in a low-rated product past the gates above.
+        return base + (p.get("_gift_fit", 0) * 250) * 0.3
     fun_passing.sort(key=fun_quality_score, reverse=True)
     print(f"\n  Phase 1 complete: {len(fun_candidates)} total fun candidates, {len(fun_passing)} passing filter")
 
@@ -873,6 +1037,8 @@ def curate_products(count_per_category=2, exclude_asins=None):
                     "asin":asin,
                     "brand":brand,
                     "_fun_score":round(score,2),
+                    "_gift_fit":gift_fit_score(title,brand),
+                    "_found_in":f"standard:{category}",
                 }
                 standard_candidates.append(product)
                 seen_asins.add(asin)
@@ -940,6 +1106,11 @@ def curate_products(count_per_category=2, exclude_asins=None):
             "title":p["title"],"image":p["image"],
             "description":p["description"],"blurb":p["blurb"],
             "affiliate_url":p["affiliate_url"],"asin":p["asin"],
+            "_found_in":p.get("_found_in","fun"),"_gift_fit":p.get("_gift_fit",0),
+            "_fun_score":p.get("_fun_score",0),
+            "_gift_score":p.get("_gift_score",0),
+            "_utility_score":p.get("_utility_score",0),
+            "_rating":p.get("rating"),"_reviews_count":p.get("reviews_count"),
         })
         curated_asins.add(p["asin"])
         _note_cap(p, brand_counts, type_counts, cat_counts)
@@ -955,9 +1126,45 @@ def curate_products(count_per_category=2, exclude_asins=None):
             "title":p["title"],"image":p["image"],
             "description":p["description"],"blurb":p["blurb"],
             "affiliate_url":p["affiliate_url"],"asin":p["asin"],
+            "_found_in":p.get("_found_in","standard"),"_gift_fit":p.get("_gift_fit",0),
+            "_fun_score":p.get("_fun_score",0),
+            "_gift_score":p.get("_gift_score",0),
+            "_utility_score":p.get("_utility_score",0),
+            "_rating":p.get("rating"),"_reviews_count":p.get("reviews_count"),
         })
         curated_asins.add(p["asin"])
         _note_cap(p, brand_counts, type_counts, cat_counts)
+
+    # ── Top-up from the fun/gift pool (owner request 2026-12-08) ──
+    # The classic build takes at most 2 fun/gift products and fills the rest
+    # from standard category queries. On weeks where the standard pool is thin
+    # (most standard hits miss the 4.5★/100 bar) that starves the batch and
+    # forces a defer — exactly what the gift tier is meant to fix. So we top up
+    # the remaining slots from fun_passing, using ONLY products that already
+    # cleared the fun rating gate (4.3★/100, or the sliding novelty bar).
+    # No quality gate is relaxed here.
+    if len(curated) < total_target:
+        _before = len(curated)
+        for p in fun_passing:
+            if len(curated) >= total_target: break
+            if p.get("asin") in curated_asins: continue
+            why = _cap_violation(p, brand_counts, type_counts, cat_counts)
+            if why:
+                continue
+            curated.append({
+                "title":p["title"],"image":p["image"],
+                "description":p["description"],"blurb":p["blurb"],
+                "affiliate_url":p["affiliate_url"],"asin":p["asin"],
+                "_found_in":p.get("_found_in","fun"),"_gift_fit":p.get("_gift_fit",0),
+                "_fun_score":p.get("_fun_score",0),
+                "_gift_score":p.get("_gift_score",0),
+                "_utility_score":p.get("_utility_score",0),
+                "_rating":p.get("rating"),"_reviews_count":p.get("reviews_count"),
+            })
+            curated_asins.add(p["asin"])
+            _note_cap(p, brand_counts, type_counts, cat_counts)
+        if len(curated) > _before:
+            print(f"  [top-up] filled +{len(curated) - _before} from fun/gift pool -> {len(curated)}/{total_target}")
 
     print(f"\n  After rating filter: {len(curated)}/{total_target} products")
 
@@ -971,6 +1178,7 @@ def curate_products(count_per_category=2, exclude_asins=None):
                 "title": best_fun["title"], "image": best_fun["image"],
                 "description": best_fun["description"], "blurb": best_fun["blurb"],
                 "affiliate_url": best_fun["affiliate_url"], "asin": best_fun["asin"],
+                "_found_in": best_fun.get("_found_in","standard"), "_gift_fit": best_fun.get("_gift_fit",0),
             })
             curated_asins.add(best_fun["asin"])
             print(f"  ⚡ Fun fallback: injected most interesting standard product [fun={best_fun.get('_fun_score',0):.2f}]")
@@ -983,25 +1191,7 @@ def curate_products(count_per_category=2, exclude_asins=None):
     # (fun picks, standard fill, or the fun-fallback injection above) may exceed
     # the per-batch brand / product-type / category caps. Subsumes the earlier
     # pet-only pass. Keeps first occurrence, drops later ones.
-    _brand_seen, _type_seen, _cat_seen = {}, {}, {}
-    _filtered = []
-    for _p in curated:
-        _b, _t, _c = _brand_of(_p), _ptype(_p), _broad_cat(_p)
-        why = None
-        if _b and _brand_seen.get(_b, 0) >= MAX_PER_BRAND:
-            why = f"brand '{_b}'"
-        elif _t and _type_seen.get(_t, 0) >= MAX_PER_TYPE:
-            why = f"type '{_t}'"
-        elif _cat_seen.get(_c, 0) >= _cat_cap(_c):
-            why = f"category '{_c}'"
-        if why:
-            print(f"  [cap] dropping extra product ({why}): {_p['title'][:50]}")
-            continue
-        if _b: _brand_seen[_b] = _brand_seen.get(_b, 0) + 1
-        if _t: _type_seen[_t] = _type_seen.get(_t, 0) + 1
-        _cat_seen[_c] = _cat_seen.get(_c, 0) + 1
-        _filtered.append(_p)
-    curated = _filtered
+    curated = _apply_batch_caps(curated)
 
     # Enrichment: PAAPI prices
     if curated:
@@ -1048,11 +1238,12 @@ def save(products):
     if llm_api_key:
         headers["Authorization"] = f"Bearer {llm_api_key}"
     
-    product_info = "\n".join(
-        f"PRODUCT {i}: ${p.get('price','?')} — {p['title']}\n  ASIN: {asin_from_url(p.get('affiliate_url',''))}\n  Image: {p.get('image','')}"
-        for i, p in enumerate(products)
-    )
-    prompt = f"""You are writing product descriptions for WorthItGoods.com, an honest product curation site.
+    def _build_prompt(chunk, offset):
+        info = "\n".join(
+            f"PRODUCT {i}: ${p.get('price','?')} — {p['title']}\n  ASIN: {asin_from_url(p.get('affiliate_url',''))}\n  Image: {p.get('image','')}"
+            for i, p in enumerate(chunk, start=offset)
+        )
+        return f"""You are writing product descriptions for WorthItGoods.com, an honest product curation site.
 Voice: direct, slightly irreverent, no hype. Use contractions.
 Keep blurbs under 15 words and descriptions under 60 words.
 
@@ -1066,42 +1257,67 @@ BLURB: <one line>
 DESCRIPTION: <2-4 sentences>
 
 ---
-{product_info}
+{info}
 """
-    
-    updated = 0
-    try:
-        data_bytes = json.dumps({
-            "model": "moonshotai/kimi-k3",
-            "messages": [{"role": "user", "content": prompt}],
-            "max_tokens": min(1500 * len(products), 8000)
-        }).encode()
-        import urllib.request
-        req = urllib.request.Request(llm_url, data=data_bytes, headers=headers, method="POST")
-        resp = urllib.request.urlopen(req, timeout=180)
-        llm_result = json.loads(resp.read())
-        response_text = llm_result["choices"][0]["message"]["content"].strip()
-        
-        # Parse responses
+
+    def _parse_desc(text):
         current_idx = None
-        for line in response_text.split("\n"):
+        for line in (text or "").split("\n"):
             m = re.match(r"PRODUCT\s+(\d+):", line)
             if m:
                 current_idx = int(m.group(1))
                 continue
             m = re.match(r"BLURB:\s*(.+)", line)
-            if m and current_idx is not None and current_idx < len(products):
+            if m and current_idx is not None and 0 <= current_idx < len(products):
                 products[current_idx]["blurb"] = m.group(1).strip()
                 continue
             m = re.match(r"DESCRIPTION:\s*(.+)", line)
-            if m and current_idx is not None and current_idx < len(products):
+            if m and current_idx is not None and 0 <= current_idx < len(products):
                 if "description" not in products[current_idx] or "edit me" in str(products[current_idx].get("description","")):
                     products[current_idx]["description"] = m.group(1).strip()
-        
-        updated = sum(1 for p in products if "edit me" not in str(p.get("description","")) and "edit me" not in str(p.get("blurb","")))
-        print(f"  Generated descriptions for {updated}/{len(products)} products")
-    except Exception as e:
-        print(f"  LLM description generation failed (will save with placeholders): {e}")
+
+    updated = 0
+    # Model list: primary configurable, with a known-good non-reasoning fallback.
+    # (2026-12-08: moonshotai/kimi-k3 is a REASONING model that returns
+    # content=null when its token budget is spent on reasoning, silently
+    # zeroing every batch at the validation gate. Prefer an instruct model and
+    # fall back if a model yields null/empty content.)
+    desc_models = [os.environ.get("WIG_DESC_MODEL", "deepseek/deepseek-chat"),
+                   "deepseek/deepseek-chat",
+                   "qwen/qwen-2.5-72b-instruct"]
+    import urllib.request
+    # Chunk small: a single call for a 20+ product batch exceeds the model's
+    # output budget and silently truncates (only the first ~11 got descriptions,
+    # so the validation gate dropped the rest — 2026-12-08 fix).
+    DESC_CHUNK = 4
+    for _start in range(0, len(products), DESC_CHUNK):
+        _chunk = products[_start:_start + DESC_CHUNK]
+        _prompt = _build_prompt(_chunk, _start)
+        _ok = False
+        for _model in desc_models:
+            try:
+                data_bytes = json.dumps({
+                    "model": _model,
+                    "messages": [{"role": "user", "content": _prompt}],
+                    "max_tokens": 4000,
+                }).encode()
+                req = urllib.request.Request(llm_url, data=data_bytes, headers=headers, method="POST")
+                resp = urllib.request.urlopen(req, timeout=180)
+                llm_result = json.loads(resp.read())
+                _content = (llm_result.get("choices", [{}])[0].get("message", {}) or {}).get("content")
+                if _content and _content.strip():
+                    _parse_desc(_content.strip())
+                    print(f"  descriptions {_start + 1}-{_start + len(_chunk)} via {_model}")
+                    _ok = True
+                    break
+                print(f"  desc model '{_model}' returned empty content; trying next")
+            except Exception as e:
+                print(f"  desc model '{_model}' failed: {e}")
+        if not _ok:
+            print(f"  chunk {_start + 1}-{_start + len(_chunk)}: no description generated")
+
+    updated = sum(1 for p in products if "edit me" not in str(p.get("description","")) and "edit me" not in str(p.get("blurb","")))
+    print(f"  Generated descriptions for {updated}/{len(products)} products")
     
     # ── Validation gate: runs AFTER description generation. (2026-11-17 fix:
     # it previously ran BEFORE, so every product still carrying the "edit me"
@@ -1132,6 +1348,17 @@ DESCRIPTION: <2-4 sentences>
     # ── Taste gate (2026-11-17): hard restock-block + LLM browse-appeal review.
     # Keyword boring lists alone shipped tongue-phones and battery 2-packs.
     products = fun_gate(products)
+
+    # ── Final cross-batch diversity cap (owner 2026-12-08 v2) ──
+    # Per-pass caps only guarantee <=1/type WITHIN a single pass; a multi-pass
+    # accumulation could otherwise smuggle two books (one per pass). Re-apply the
+    # brand/type/category caps to the WHOLE post-taste batch so <=1/type and
+    # <=1/brand hold across ALL passes. Runs AFTER the taste gate so the kept
+    # survivor of each family is a browse-worthy one, not a boring one.
+    _pre_cap = len(products)
+    products = _apply_batch_caps(products)
+    if len(products) != _pre_cap:
+        print(f"  [final cap] {_pre_cap} -> {len(products)} after cross-pass diversity caps")
 
     # STEP 2: Assign badges (Hidden Gem / Under $10) based on fun_score + price
     try:
@@ -1194,7 +1421,7 @@ def main():
     # trims (~20-30% raw loss), so raw target floors at 14 regardless of the
     # CLI arg — callers can ask for MORE, never less. Gates never relax.
     args.min_target = max(args.min_target, 14)
-    max_passes = 4
+    max_passes = 5
     all_products = []
     all_asins = set()
 
@@ -1235,7 +1462,7 @@ def main():
         print(f"  CURATION PASS {attempt + 1}/{max_passes} (count_per_category={count})")
         print(f"{'='*60}")
         try:
-            products = curate_products(count_per_category=count, exclude_asins=all_asins)
+            products = curate_products(count_per_category=count, exclude_asins=all_asins, pass_index=attempt)
         except Exception as e:
             print(f"\N{cross mark} Pass {attempt+1}/{max_passes} failed: {e}")
             if attempt < max_passes - 1:
