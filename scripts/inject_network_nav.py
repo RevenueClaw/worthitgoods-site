@@ -17,8 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "_site"
 MARKER = "Part of our network"
 
-# Faithful copy of cross_network.network_footer("worthitgoods")
-# affinity: toolcompare -> chipradar -> automatecompare
+# Updated for 6-property network: each property links the other five.
 BLOCK = (
     '<div class="network-nav" style="margin-top:12px;padding-top:10px;'
     'border-top:1px solid rgba(255,255,255,0.12);font-size:0.85em">'
@@ -29,6 +28,10 @@ BLOCK = (
     'title="SBC & AI-hardware price tracker" rel="noopener">ChipRadar.io</a>\n'
     '                <a href="https://automatecompare.com/comparisons/" '
     'title="Automation & workflow tools" rel="noopener">AutomateCompare.com</a>\n'
+    '                <a href="https://devtoolrank.com/comparisons/" '
+    'title="Developer tool rankings" rel="noopener">DevToolRank.com</a>\n'
+    '                <a href="https://shaynesailab.com/" '
+    'title="AI engineering products & AgentKit" rel="noopener">Shayne\'s AI Lab</a>\n'
     '            </div>'
 )
 
