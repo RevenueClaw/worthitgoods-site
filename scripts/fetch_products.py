@@ -9,7 +9,7 @@ IMPACT_SID = os.environ.get("IMPACT_SID", "")
 AWIN_TOKEN = os.environ.get("AWIN_TOKEN", "")
 
 # Output path
-OUTPUT_DIR = Path("/home/rock/.openclaw/workspace/worthitgoods-site/data")
+OUTPUT_DIR = Path("/home/rock/.openclaw/workspace/worthitgoods-repo/data")  # repointed 2026-12-10: old worthitgoods-site path retired 2026-12-02
 OUTPUT_FILE = OUTPUT_DIR / "offers.json"
 
 def fetch_partnerize_offers():
