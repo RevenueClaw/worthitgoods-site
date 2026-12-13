@@ -94,7 +94,10 @@ def main():
         return 0
 
     # Re-fetch ratings in batches
-    BATCH = 20
+    # 2026-12-13: was BATCH=20 / timeout=300 — fetch_rating.py takes ~15-18s/ASIN
+    # (PAAPI + occasional slow Amazon page), so a 20-22 item batch reliably blew the
+    # 300s cap and killed the weekly recheck 4x straight. Shrink + headroom.
+    BATCH = 6
     for start in range(0, len(near_pass), BATCH):
         batch = near_pass[start:start + BATCH]
         if not quiet:
@@ -102,7 +105,7 @@ def main():
 
         result = subprocess.run(
             [sys.executable, str(FETCH_SCRIPT)] + batch,
-            capture_output=True, text=True, timeout=300
+            capture_output=True, text=True, timeout=600
         )
 
         for line in result.stdout.split('\n'):
