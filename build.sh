@@ -169,6 +169,9 @@ python3 scripts/build_hubs.py || { echo "FATAL: hub pages build failed"; exit 1;
 # verdicts, USA callout, smart pairings (idempotent, marker-guarded)
 python3 scripts/roundup_enrich.py _site || echo "WARN: roundup enrich failed (non-fatal)"
 
+# Blog overlay: 2026-12-13-gift-ideas
+cp blog/custom-2026-12-13-gift-ideas.html _site/blog/2026-12-13-gift-ideas.html
+
 # Copy privacy page
 cp unsubscribe.html _site/
 cp privacy.html _site/
