@@ -621,6 +621,8 @@ def curate_seasonal(theme_key, products_per_subcat=1, require_fun=1):
             title = r.get("title", "") or ""
             if is_duplicate(title):
                 continue
+            if re.fullmatch(r"\d{9}[\dXx]|978\d{10}", str(asin)):
+                continue  # books excluded from seasonal batches too (owner 12-18: cap 1/batch, not our focus)
             images = r.get("images", {})
             primary = images.get("primary", {}) if isinstance(images, dict) else {}
             large = primary.get("large", {}) if isinstance(primary, dict) else {}

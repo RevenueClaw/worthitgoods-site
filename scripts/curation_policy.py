@@ -65,6 +65,7 @@ Rubric (follow exactly):
 - AMUSING GIFT with a recipient and an occasion (funny apron for Dad, gag birthday card, cheeky stocking stuffer, "Emergency Shart Kit") = 5-7. Humor with a person to give it to IS the point of this site (thisiswhyimbroke/dudeiwantthat lineage) — do NOT penalize gag gifts that someone would actually buy as a joke present.
 - Shock/novelty with no gift angle and no practical joy (a desk telephone shaped like a tongue) = 2-3. Weird without giftable-ness is not interesting.
 - Boring utility commodity or generic phone accessory (plain organizer, plain tape, phone case, screen protector) = 3-4
+- Printed book / cookbook / novel / guide = 2-3 — the site is NOT book-focused (owner 12-18); only a genuinely novel book-shaped gift reaches 4, never 5+.
 - Useful with a clever angle or good design (motion-activated light, gooseneck mount, vacuum food container) = 5-7
 - Genuine hidden gem / conversation starter / premium gift = 8-10
 

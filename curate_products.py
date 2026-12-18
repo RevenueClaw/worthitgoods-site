@@ -527,7 +527,7 @@ _TYPE_FAMILIES = [
     # and "puzzle" precedes "book" (crossword-puzzle books are puzzles).
     ("maker kit", r"\b(starter\s*kit|diy\s*kit|electronics\s*kit|solder\w*|breadboard|arduino|raspberry\s*pi|circuit|circuits)\b"),
     ("puzzle",  r"\b(puzzle|puzzles|crossword|crosswords|sudoku|sudokus|word\s*search|brain\s*teaser|brain\s*teasers|riddle|riddles)\b"),
-    ("book",    r"\b(book|books|journal|journals|notebook|notebooks|diary|handbook|almanac|guide|guides|trivia)\b"),
+    ("book",    r"\b(book|books|cookbook|paperback|hardcover|novel|memoir|biography|journal|journals|notebook|notebooks|diary|handbook|almanac|guide|guides|trivia)\b"),
     ("audiophile", r"\b(turntable|turntables|cartridge|cartridges|record\s*weight|record\s*stabilizer|vinyl|phonograph|stylus|phono|rice\s*wax|hifi|hi-?fi|audiophile)\b"),
     ("bar",     r"\b(whiskey|whisky|cocktail|cocktails|smoker|decanter|jigger|bourbon|wine|corkscrew|aerator|stopper|stopper\s*set|champagne)\b"),
     ("grater",  r"\b(grater|graters|peeler|peelers|zester|zesters|mandoline|mandolin|slicer|slicers)\b"),
@@ -548,6 +548,15 @@ _TYPE_FAMILIES = [
 
 def _ptype(p):
     """Product-type family key for a product, or None if it matches no family."""
+    # Books use their ISBN-10/13 AS the ASIN (all-numeric) — decisive signal. Titles
+    # like "Project 333" / "Solve It!" carry no book word, and 3 such books shipped in
+    # the 2026-12-14 batch on title-only matching (owner 12-18: cap 1/batch, not our focus).
+    a = str(p.get("asin") or "")
+    if not a:
+        m = re.search(r"/dp/([A-Z0-9]{10})", str(p.get("affiliate_url", "") or p.get("url", "")))
+        a = m.group(1) if m else ""
+    if re.fullmatch(r"\d{9}[\dXx]|978\d{10}", a):
+        return "book"
     t = (p.get("title") or "").lower()
     for name, pat in _TYPE_FAMILIES:
         if re.search(pat, t):
@@ -1057,6 +1066,8 @@ def curate_products(count_per_category=2, exclude_asins=None, pass_index=0):
                 is_similar = any(len(t_tokens & st) >= max(2, min(len(t_tokens), len(st)) // 2) for st in batch_titles)
                 if is_similar:
                     continue
+                if re.fullmatch(r"\d{9}[\dXx]|978\d{10}", str(asin)):
+                    continue  # ISBN-ASIN = book: never fills a standard category slot (owner 12-18)
                 product = {
                     "title":title,"image":img,
                     "description":"(edit me - write genuine why-it-is-worth-it description)",
