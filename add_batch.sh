@@ -117,8 +117,11 @@ if [[ -x ./build.sh ]]; then
   # Now: capture the log, ping Telegram, still exit non-zero.
   BUILD_LOG="logs/last_build.log"
   mkdir -p logs
-  if ! build_out=$(./build.sh 2>&1); then
-    rc=$?
+  # rc MUST be captured via `|| rc=$?` — with `if ! cmd; then rc=$?`, $? is the
+  # negated condition (always 0) and a failing build would exit the whole chain 0.
+  rc=0
+  build_out=$(./build.sh 2>&1) || rc=$?
+  if [ $rc -ne 0 ]; then
     printf '%s\n' "$build_out" > "$BUILD_LOG"
     echo "❌ build.sh FAILED (rc=$rc) — full log: $BUILD_LOG" >&2
     if [[ -f "$SCRIPT_DIR/scripts/wig_alert.sh" ]]; then

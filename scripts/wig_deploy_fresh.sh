@@ -68,10 +68,13 @@ if [ -z "$live" ]; then
   log "SKIP: live fetch failed/empty (site down / transient net) — not claiming staleness"
   exit 0
 fi
-live_marker=$(printf '%s' "$live" | grep -oE 'wig-build:[0-9a-f]+' | head -1)
+live_marker=$(printf '%s' "$live" | grep -m1 -oE 'wig-build:[0-9a-f]+')
 
 for m in "${accept_markers[@]}"; do
-  if printf '%s' "$live" | grep -q "$m"; then
+  # NOTE: pure-bash substring test on purpose. `printf|grep -q` exits 141 via
+  # SIGPIPE+pipefail even when the match SUCCEEDS (grep quits early on a ~720KB
+  # page) — this exact bug made the first drill false-alert on a healthy site.
+  if [[ "$live" == *"$m"* ]]; then
     if grep -q stale "$STATE" 2>/dev/null; then log "RECOVERED: live marker now matches $m"; fi
     echo ok > "$STATE"
     exit 0
@@ -97,6 +100,7 @@ ${live_line}
 HEAD: ${head_desc} (age $((head_age/60)) min, grace ${GRACE}s passed)
 Likely a failing Pages build (build.sh FATAL — e.g. title_guard/blog_lint). Check CF Pages -> deployments, fix the gate, push again. Until it ships, ALL site updates (products/comparisons/blog) 404 live.
 Watchdog: scripts/wig_deploy_fresh.sh (*/30 host cron)"
+[[ "$head_desc" == *"forced test marker"* ]] && msg="🧪 *[DRILL: forced-marker test — production may be healthy]*"$'\n'"$msg"
 
 if bash scripts/wig_alert.sh "$msg"; then
   log "ALERT SENT: accepted=[${accept_markers[*]}] live=${live_marker:-NO-MARKER}"
