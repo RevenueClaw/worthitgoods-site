@@ -39,7 +39,7 @@ def load_items():
     p = Path(__file__).resolve().parent.parent / "_data" / "made_in_usa.json"
     raw = json.loads(p.read_text())
     items = raw.get("products", raw) if isinstance(raw, dict) else raw
-    return [i for i in items if i.get("made_in_usa")]
+    return [i for i in items if i.get("made_in_usa") and i.get("verification_status") == "high"]
 
 
 def pick(items, d):
@@ -114,7 +114,7 @@ def main():
     subject = f"🎁 12 Days of Worth-It Gifts — Day {day}: {todays['name']}"
     html = (f"<p><strong>Day {day} of our 12 Days of Worth-It Gifts:</strong> {todays['name']}</p>"
             f"<p>{todays.get('verify_note', '')}</p>"
-            f"<p>Made in {todays.get('factory_state', 'the USA')} · <a href='https://worthitgoods.com/made-in-usa/'>See all 🇺🇸 Made-in-USA picks</a></p>"
+            f"<p>Made in {todays.get('factory_state', 'the USA')} · <a href='https://worthitgoods.com/made-in-usa/'>See all Made-in-USA picks →</a></p>"
             f"<p style='color:#777;font-size:12px'>WorthItGoods · reply STOP to unsubscribe</p>")
     if test_addr:
         st = send_agentmail(test_addr, "[TEST] " + subject, html)

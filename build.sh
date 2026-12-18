@@ -273,6 +273,9 @@ python3 scripts/inject_network_nav.py || echo "network-nav injection skipped"
 find _site -name '*.html' | wc -l | xargs -I{} echo "{} HTML pages built."
 
 # ── Gate 1 (2026-12-01): Made-in-USA collection + holiday conversion UI (date-gated) ──
+# 2026-12-18: usa scout bridges curation catalog -> made_in_usa.json (the collection
+# was hand-seeded Dec 1 and never written again; the storefront could not grow).
+python3 scripts/us_scout.py || echo "WARN: us_scout failed"
 python3 scripts/build_made_in_usa.py || echo "WARN: build_made_in_usa failed"
 python3 scripts/holiday_ui_inject.py || echo "WARN: holiday_ui_inject failed"
 # ── Final pipeline gates (2026-12-01): unified nav on built output, title audit, copy lint ──

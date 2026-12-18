@@ -59,7 +59,7 @@ def gate():
 
 
 def picks(products, week, n=3):
-    pool = [p for p in products if p.get("made_in_usa")]
+    pool = [p for p in products if p.get("made_in_usa") and p.get("verification_status") == "high"]
     n = max(2, min(n, len(pool)))
     start = (week * 3) % len(pool)
     return [pool[(start + i) % len(pool)] for i in range(n)]
@@ -68,7 +68,7 @@ def picks(products, week, n=3):
 def render(sel, week):
     rows = "".join(
         "<p><strong>{name}</strong> — {brand}, made in {city}, {state}<br>"
-        "<a href='https://worthitgoods.com/made-in-usa/'>See all 🇺🇸 verified picks</a></p>".format(
+        "<a href='https://worthitgoods.com/made-in-usa/'>See all verified USA picks</a></p>".format(
             name=p["name"], brand=p.get("brand", "USA-made"),
             city=p.get("factory_city", ""), state=p.get("factory_state", "USA"))
         for p in sel)
@@ -76,7 +76,7 @@ def render(sel, week):
         clicks = click_report.build_html(days=7, top=3)
     except Exception:
         clicks = ""
-    return (f"<h3>🇺🇸 American-Made Roundup — week {week}</h3>{rows}"
+    return (f"<h3>American-Made Roundup — week {week}</h3>{rows}"
             + clicks +
             "<p style='color:#777;font-size:12px'>Every pick is factory-verified per our "
             "Made-in-USA filter. WorthItGoods · reply STOP to unsubscribe</p>")
@@ -120,7 +120,7 @@ def main():
     week = datetime.now(timezone.utc).isocalendar()[1]
     sel = picks(items, week)
     body = render(sel, week)
-    subject = f"🇺🇸 American-Made Roundup — week {week}: {len(sel)} verified USA-made finds"
+    subject = f"American-Made Roundup — week {week}: {len(sel)} verified USA-made finds"
     if "--dry" in args:
         print("DRY:", subject)
         print(re.sub(r"<[^>]+>", " ", body))

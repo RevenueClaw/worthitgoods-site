@@ -32,7 +32,7 @@
           '<input type="email" id="wig-exit-email" placeholder="your@email.com" required style="flex:1;min-width:190px;padding:12px 14px;border:2px solid #e5e7eb;border-radius:10px;font-size:0.95rem;outline:none;font-family:inherit;color:#1f2937;">' +
           '<button type="submit" style="white-space:nowrap;padding:12px 18px;border:none;border-radius:10px;background:#ff6b6b;color:#fff;font-weight:700;font-size:0.95rem;cursor:pointer;font-family:inherit;">Subscribe \u2192</button>' +
         '</form>' +
-        '<label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:#4b5563;cursor:pointer;margin:2px 0 0;"><input type="checkbox" id="wig-exit-am" style="width:14px;height:14px;accent-color:#ff6b6b;"> 🇺🇸 Also send me the American-Made Roundup (2–5 verified USA-made finds/week)</label>' +
+        '<label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:#4b5563;cursor:pointer;margin:2px 0 0;"><input type="checkbox" id="wig-exit-am" style="width:14px;height:14px;accent-color:#ff6b6b;"> <svg viewBox="0 0 18 9" width="14" height="7" aria-hidden="true" style="display:inline-block;vertical-align:-1px;margin-right:4px"><rect width="18" height="9" fill="#b22234"/><g fill="#ffffff"><rect y="1" width="18" height="1"/><rect y="3" width="18" height="1"/><rect y="5" width="18" height="1"/><rect y="7" width="18" height="1"/></g><rect width="8" height="5" fill="#3c3b6e"/></svg> Also send me the American-Made Roundup (2–5 verified USA-made finds/week)</label>' +
         '<p id="wig-exit-msg" style="display:none;font-size:0.9rem;margin:10px 0 0;"></p>' +
         '<p style="color:#9ca3af;font-size:0.75rem;margin:10px 0 0;">No spam \u00b7 Unsubscribe with 1 click</p>' +
       '</div>';

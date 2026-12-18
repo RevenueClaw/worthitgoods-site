@@ -21,6 +21,9 @@ function wigUSAFor(p) {
     return null;
 }
 
+// 🇺🇸 regional indicators render as literal "us" on Windows font stacks — use inline SVG.
+const FLAG_US = '<svg viewBox="0 0 18 9" width="16" height="8" aria-hidden="true" style="display:inline-block;vertical-align:-1px;margin-right:4px"><rect width="18" height="9" fill="#b22234"/><g fill="#ffffff"><rect y="1" width="18" height="1"/><rect y="3" width="18" height="1"/><rect y="5" width="18" height="1"/><rect y="7" width="18" height="1"/></g><rect width="8" height="5" fill="#3c3b6e"/></svg>';
+
 // ── Seasonal Theme Configuration ──────────────────────────────────────────────
 const SEASONAL_THEME = process.env.SEASONAL_THEME || (() => {
     try {
@@ -374,7 +377,7 @@ function renderProduct(p) {
                         ${badge}
                     </div>
                     <div class="content">
-                        <h3>${cleanTitle(p.title)}${_usa ? ' <span class="usa-chip" style="font-size:12px;background:#fef3c7;border-radius:8px;padding:1px 6px;white-space:nowrap">🇺🇸 Made in USA</span>' : ''}</h3>
+                        <h3>${cleanTitle(p.title)}${_usa ? ' <span class="usa-chip" style="font-size:12px;background:#fef3c7;border-radius:8px;padding:1px 6px;white-space:nowrap">' + FLAG_US + 'Made in USA</span>' : ''}</h3>
                         
                         
                         
@@ -794,7 +797,7 @@ const indexHTML = `<!DOCTYPE html>
                 <input type="email" id="heroWigEmail" placeholder="your@email.com" required aria-label="Email address" style="flex:1;padding:13px 18px;border:2px solid rgba(255,255,255,0.65);border-radius:10px;font-size:0.95rem;outline:none;font-family:inherit;color:#1f2937;">
                 <button type="submit" style="padding:13px 22px;border:none;border-radius:10px;background:#fff;color:#ff6b6b;font-weight:700;font-size:0.95rem;cursor:pointer;font-family:inherit;white-space:nowrap;">Get the Worth-It List</button>
             </form>
-            <label style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:0.85rem;color:rgba(255,255,255,0.92);cursor:pointer;"><input type="checkbox" id="heroWigAmMade" style="width:15px;height:15px;accent-color:#fff;"> 🇺🇸 Email me the American-Made Roundup (2–5 verified USA-made finds/week)</label>
+            <label style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:0.85rem;color:rgba(255,255,255,0.92);cursor:pointer;"><input type="checkbox" id="heroWigAmMade" style="width:15px;height:15px;accent-color:#fff;"> ${FLAG_US}Email me the American-Made Roundup (2–5 verified USA-made finds/week)</label>
             <div id="heroWigMsg" role="status" style="font-size:0.95rem;margin-top:6px;font-weight:600;"></div>
             <p style="font-size:0.85rem;opacity:0.92;margin-top:6px;">Free · Hand-picked only · Unsubscribe in 1 click</p>
         </div>
@@ -847,7 +850,7 @@ const indexHTML = `<!DOCTYPE html>
         <div class="category-bar" style="text-align:center;margin:0 auto 36px;max-width:1200px;">
           ${topCategories.map(c => `<a href="/${c.key}.html" class="category-pill" style="background:${c.color};color:#fff;border-radius:999px;padding:12px 22px;margin:6px 6px;display:inline-block;font-weight:700;text-decoration:none;font-size:0.95rem;box-shadow:0 2px 6px rgba(0,0,0,0.15);">${c.label}</a>`).join('')}
           <a href="/seasonal.html" class="category-pill" style="background:#581c87;color:#fff;border-radius:999px;padding:12px 22px;margin:6px 6px;display:inline-block;font-weight:700;text-decoration:none;font-size:0.95rem;box-shadow:0 2px 6px rgba(0,0,0,0.15);">🎉 Seasonal &amp; Gifts</a>
-          <a href="/patriotic.html" class="category-pill" style="background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;margin:6px 6px;display:inline-block;font-weight:700;text-decoration:none;font-size:0.95rem;box-shadow:0 2px 6px rgba(0,0,0,0.15);">🇺🇸 Patriotic</a>
+          <a href="/patriotic.html" class="category-pill" style="background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;margin:6px 6px;display:inline-block;font-weight:700;text-decoration:none;font-size:0.95rem;box-shadow:0 2px 6px rgba(0,0,0,0.15);">${FLAG_US}Patriotic</a>
         </div>
         <div class="products-grid">
             ${evergreenProducts.slice(0, 9).map(p => renderProduct(p)).join('')}

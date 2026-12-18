@@ -29,10 +29,21 @@ CATS = {"kitchen": "Kitchen & Home", "tools": "Tools & Hardware",
         "stationery": "Everyday Carry"}
 
 
+FLAG = ('<svg viewBox="0 0 18 9" width="16" height="8" aria-hidden="true" '
+        'style="display:inline-block;vertical-align:-1px;margin-right:5px">'
+        '<rect width="18" height="9" fill="#b22234"/>'
+        '<g fill="#ffffff"><rect y="1" width="18" height="1"/><rect y="3" width="18" height="1"/>'
+        '<rect y="5" width="18" height="1"/><rect y="7" width="18" height="1"/></g>'
+        '<rect width="8" height="5" fill="#3c3b6e"/></svg>')
+
+
 def provenance(p):
     city, state = _b(p, "factory_city"), _b(p, "factory_state")
     brand = _b(p, "brand")
     pid = _b(p, "id")
+    if _b(p, "verification_status") == "listed":
+        tag = f"Brand listing states: Made in {state}" if state else "Brand listing states: Made in USA"
+        return f'<p class="miu-provenance">{tag}</p>'
     if pid == "kitchenaid-artisan":
         tag = "Assembled in Greenville, OH with US &amp; global parts"
     elif pid == "bunn-grb":
@@ -82,7 +93,7 @@ def editorial(p):
         "kitchenaid-artisan":
             "The 5-quart tilt-head stand mixer, assembled in Greenville, OH since 1946. The hub powers attachments from pasta rollers to ice-cream makers.",
     }.get(pid, "")
-    return copy or _b(p, "search_query")[:120]
+    return copy or _b(p, "blurb") or _b(p, "description")[:160] or _b(p, "search_query")[:120]
 
 
 def card(p):
@@ -128,7 +139,7 @@ def main():
     items = json.loads((R / "_data" / "made_in_usa.json").read_text())
     if isinstance(items, dict):
         items = items.get("products") or items.get("items", [])
-    cards_list = [p for p in items if p.get("asin") and p.get("verification_status") == "high"]
+    cards_list = [p for p in items if p.get("asin") and p.get("verification_status") in ("high", "listed")]
     cards_html = "\n".join(card(p) for p in cards_list)
 
     pills_html = "".join(
@@ -141,10 +152,10 @@ def main():
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Made in USA Everyday Goods — WorthItGoods</title>
-<meta name="description" content="15 American-made everyday goods with verified US factory provenance — kitchen, tools, apparel, and everyday carry.">
+<meta name="description" content="{len(cards_list)} American-made everyday goods with verified or brand-stated US provenance — kitchen, tools, apparel, and everyday carry.">
 <link rel="canonical" href="https://www.worthitgoods.com/made-in-usa/">
 <meta property="og:title" content="Made in USA Everyday Goods — WorthItGoods">
-<meta property="og:description" content="15 American-made picks with published US factory provenance. Kitchen, tools, apparel, and everyday carry.">
+<meta property="og:description" content="{len(cards_list)} American-made picks with published US provenance. Kitchen, tools, apparel, and everyday carry.">
 <meta property="og:image" content="{first_img}">
 <meta property="og:url" content="https://www.worthitgoods.com/made-in-usa/">
 <meta property="og:type" content="website">
@@ -179,12 +190,12 @@ def main():
 </style>
 </head><body>
 {NAV}
-<div class="miu-hero"><h1>🇺🇸 Made in USA Everyday Goods</h1>
-<p>Every item below ships with verified US factory provenance — city, state, and materials confirmed from the brand's published info. No hype, no import masquerading as American-made. 15 picks that are built to last.</p></div>
+<div class="miu-hero"><h1>{FLAG} Made in USA Everyday Goods</h1>
+<p>Every item below is US-made — factory-verified provenance (city, state, materials from the brand's published info) wherever we confirmed it, and brand-stated origin from the product listing where noted. No hype, no import masquerading as American-made. {len(cards_list)} picks that are built to last.</p></div>
 {pills_html}
 <main class="miu-grid product-grid">{cards_html}</main>
 <div class="miu-signup" id="miuSignup">
-<h3>🇺🇸 Get the Weekly American-Made Roundup</h3>
+<h3>{FLAG} Get the Weekly American-Made Roundup</h3>
 <p>2–5 vetted US-made finds every week — free, hand-checked, no spam.</p>
 <form id="miuForm"><input type="email" id="miuEmail" placeholder="your@email.com" required><button type="submit">Subscribe</button></form>
 <div class="miu-msg" id="miuMsg"></div>
