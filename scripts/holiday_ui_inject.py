@@ -111,7 +111,10 @@ def spotlight_block(show):
              "var s=document.querySelectorAll('.wig-spot');"
              "for(var i=0;i<s.length;i++){s[i].style.display=(+s[i].getAttribute('data-day')===d)?'':'none';}"
              "}catch(e){}})();")
-    return '<div id="wig-holiday-spotlight"' + style + '><h2>' + FLAG + ' 12 Days of Worth-It Gifts</h2>' + days + '<script>' + guard + '</script></div>'
+    # 2026-12-18 owner pass 2: standalone h2 removed — the card's own red eyebrow label
+    # already carries the campaign name; a left-aligned "12 Days…" line above a centered
+    # card read rough/out of place. Container div stays (JS sunset targets it).
+    return '<div id="wig-holiday-spotlight"' + style + '>' + days + '<script>' + guard + '</script></div>'
 
 
 def _strip(t):
