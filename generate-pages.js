@@ -4,21 +4,30 @@ const path = require('path');
 const productsDataPath = process.env.PRODUCTS_FILE || 'data/sample_products.json';
 const siteDir = '_site';
 
-// ── Made-in-USA provenance map (Gate 1, 2026-12-01) ─────────────────────────
-const wigUSAMap = (() => {
+// ── Made-in-USA provenance (Gate 1 2026-12-01; ASIN-strict rework 2026-12-18) ──
+// Owner 13:39: USA chips/tags must be per-product verified. Brand-substring matching
+// used to tag ANY product whose title contained a collection brand name (e.g. an
+// imported "Lodge" accessory) — replaced with exact ASIN match against the curated
+// collection. "pending"-tier entries are never tagged.
+const wigUSAByAsin = (() => {
     const map = {};
     try {
         const raw = JSON.parse(fs.readFileSync('_data/made_in_usa.json', 'utf8'));
-        (raw.products || raw.items || raw).forEach(p => { if (p && p.made_in_usa) map[String(p.brand || '').toLowerCase()] = p; });
+        (raw.products || raw.items || raw).forEach(p => {
+            if (p && p.made_in_usa && ['high', 'listed'].includes(String(p.verification_status || '')) && p.asin) {
+                map[String(p.asin).toUpperCase()] = p;
+            }
+        });
     } catch (e) { console.log('made_in_usa map unavailable:', e.message); }
     return map;
 })();
 function wigUSAFor(p) {
-    const t = (p.title || '').toLowerCase();
-    for (const b of Object.keys(wigUSAMap).sort((a, c) => c.length - a.length)) {
-        if (b && t.includes(b)) return wigUSAMap[b];
+    let a = p.asin ? String(p.asin).toUpperCase() : '';
+    if (!a) {
+        const m = String(p.affiliate_url || p.url || '').match(/\/dp\/([A-Z0-9]{10})/);
+        if (m) a = m[1];
     }
-    return null;
+    return (a && wigUSAByAsin[a]) || null;
 }
 
 // 🇺🇸 regional indicators render as literal "us" on Windows font stacks — use inline SVG.
