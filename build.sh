@@ -285,3 +285,16 @@ python3 scripts/title_guard.py . || { echo "FATAL: duplicate blog titles (>=0.80
 python3 scripts/blog_lint.py _site || { echo "FATAL: blog lint violations — build NOT deployable"; exit 1; }
 echo "PIPELINE GUARDS: date gate + title guard + copy lint all PASS"
 
+# ── Deploy-freshness marker (2026-12-18) ──
+# After the Dec-13 title_guard FATAL silently killed ALL CF Pages deploys for 5
+# days, scripts/wig_deploy_fresh.sh (*/30 cron) proves live == pushed source.
+# This stamp is the marker it compares: Pages sets CF_PAGES_COMMIT_SHA to the
+# commit it builds; local builds stamp current HEAD.
+BUILD_SHA="${CF_PAGES_COMMIT_SHA:-$(git rev-parse HEAD 2>/dev/null)}"
+if [ -n "$BUILD_SHA" ] && [ -f _site/index.html ]; then
+  sed -i -e 's/<!-- wig-build:[0-9a-f]\{12\} -->//g' \
+         -e "0,/<\/title>/s|</title>|</title><!-- wig-build:${BUILD_SHA:0:12} -->|" \
+         _site/index.html
+  echo "MARKER: wig-build:${BUILD_SHA:0:12}"
+fi
+

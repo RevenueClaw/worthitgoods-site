@@ -112,6 +112,25 @@ mv "$TMP" "$PRODUCTS_FILE"
 # Optional local build if script exists
 if [[ -x ./build.sh ]]; then
   echo "🚧 Running local build..."
-  ./build.sh
+  # 2026-12-18 (deploy rail fix): a non-zero build.sh here used to only echo and
+  # die with the caller's chain — exactly how the Dec-13 Pages outage went unseen.
+  # Now: capture the log, ping Telegram, still exit non-zero.
+  BUILD_LOG="logs/last_build.log"
+  mkdir -p logs
+  if ! build_out=$(./build.sh 2>&1); then
+    rc=$?
+    printf '%s\n' "$build_out" > "$BUILD_LOG"
+    echo "❌ build.sh FAILED (rc=$rc) — full log: $BUILD_LOG" >&2
+    if [[ -f "$SCRIPT_DIR/scripts/wig_alert.sh" ]]; then
+      tail_lines=$(printf '%s\n' "$build_out" | tail -8)
+      bash "$SCRIPT_DIR/scripts/wig_alert.sh" "🚨 *WIG build.sh FAILED* rc=$rc in add_batch.sh — NO commit/push/deploy will happen for batch $NEW_BATCH.
+\`\`\`
+$tail_lines
+\`\`\`
+Head: $(git rev-parse --short HEAD 2>/dev/null) · $(date '+%F %T')" || echo "WARN: alert send failed" >&2
+    fi
+    exit "$rc"
+  fi
+  printf '%s\n' "$build_out" > "$BUILD_LOG"
   echo "✅ Build finished"
 fi
