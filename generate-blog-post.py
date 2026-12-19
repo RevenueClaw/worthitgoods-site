@@ -59,6 +59,31 @@ THEMES = {
     },
 }
 
+
+# Distinct title variants per theme (first = original). Chosen to keep pairwise
+# content-word Jaccard <0.80 vs each other and vs sibling themes (Dec-19 fix —
+# see pick_unique_title docstring for the Dec-13 deploy-stall incident).
+TITLE_VARIANTS = {
+    "kitchen-essentials": [("Kitchen Essentials That Earn Their Drawer Space", ""),
+                ("Tools You'll Reach For Every Time You Cook", "reach-for"),
+                ("Countertop Winners That Actually Save Time", "countertop")],
+    "edc-pocket-gear": [("Everyday Carry: Gear You'll Actually Use", ""),
+            ("Pocket, Bag, and Desk Gear That Pulls Its Weight", "pulls-weight"),
+            ("Carry Kit Upgrades for the Daily Grind", "daily-grind")],
+    "home-office": [("Home & Desk Upgrades That Make a Difference", ""),
+             ("Small Fixes That Quietly Improve Your Space", "quiet-fixes"),
+             ("Desk and Room Wins Worth Real Money", "room-wins")],
+    "gadgets-geekery": [("Gadgets & Geekery Worth Your Money", ""),
+                ("Nerdy Toys That Justify Their Price Tag", "price-tag"),
+                ("Buttons, Motors, and Mildly Ridiculous Tech", "ridiculous")],
+    "gift-ideas": [("Gift Ideas That Don't Feel Like a Gift Card", ""),
+              ("Presents People Will Actually Use", "actually-use"),
+              ("Holiday Picks for Hard-to-Shop-For People", "holiday-picks")],
+    "outdoor-trail": [("Outdoor & Trail Gear That Holds Up", ""),
+                ("Camp, Hike, and Road-Trip Kit That Works", "camp-kit"),
+                ("Fresh Air Equipment Built To Survive", "built-survive")],
+}
+
 def load_products():
     with open(DATA_FILE) as f:
         return json.load(f)
@@ -296,6 +321,31 @@ def choose_theme(products):
             return key
     return ranked[0][0]
 
+def pick_unique_title(theme_key, theme):
+    """Dec-19: title_guard (build.sh line 284) FATALs the whole build on >=0.80 title
+    overlap with ANY existing post — and the 30d theme guard is shorter than the
+    blog's life, so a returning theme's static title is a guaranteed landmine
+    (killed all WIG deploys Dec 13-18). Rotate distinct title variants per theme;
+    graceful skip beats a poisoned build. First variant == original."""
+    try:
+        sys.path.insert(0, str(BASE / "scripts"))
+        from title_guard import max_overlap
+    except Exception:
+        return theme["title"], ""  # guard unavailable: keep old behavior
+    existing = []
+    for f in BLOG_DIR.glob("*.html"):
+        try:
+            m = re.search(r"<title>([^<]+)</title>", f.read_text(errors="ignore"))
+            if m:
+                existing.append(m.group(1))
+        except Exception:
+            pass
+    for title, suffix in TITLE_VARIANTS.get(theme_key, [(theme["title"], "")]):
+        if not existing or max_overlap(title, existing)[0] < 0.80:
+            return title, suffix
+    return None, ""
+
+
 def main():
     dry = "--dry-run" in sys.argv
     force = "--force" in sys.argv
@@ -307,6 +357,12 @@ def main():
     products = load_products()
     tk = choose_theme(products)
     theme = THEMES[tk]
+    title, suffix = pick_unique_title(tk, theme)
+    if title is None:
+        print(f"SKIP: all title variants for '{theme['title']}' collide >=0.80 with existing posts — add variants to TITLE_VARIANTS. Build NOT poisoned.")
+        return
+    theme = {**theme, "title": title,
+             "slug_prefix": theme["slug_prefix"] + ("-" + suffix if suffix else "")}
     print(f"Theme: {theme['title']}")
     selected = pick_products(theme["match"], products, 6)
     for p in selected: print(f"  • {p.get('title','?')}")
