@@ -172,6 +172,9 @@ python3 scripts/roundup_enrich.py _site || echo "WARN: roundup enrich failed (no
 # Blog overlay: 2026-12-13-gift-ideas
 cp blog/custom-2026-12-13-gift-ideas.html _site/blog/2026-12-13-gift-ideas.html
 
+# Blog overlay: 2026-12-27-outdoor-trail-camp-kit
+cp blog/custom-2026-12-27-outdoor-trail-camp-kit.html _site/blog/2026-12-27-outdoor-trail-camp-kit.html
+
 # Copy privacy page
 cp unsubscribe.html _site/
 cp privacy.html _site/
