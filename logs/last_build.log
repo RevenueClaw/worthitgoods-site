@@ -1,0 +1,304 @@
+prune_orphan_comparisons: clean (retired=75, no orphan pages)
+filter_valid: 301 in, 301 valid, 0 rejected
+products snapshot synced: 301 items (was 295 legacy, 0 skipped-no-asin)
+⏳ Seasonal theme expired
+Generated site with 301 products. Enhanced descriptions now collapsible.
+Generated 301 product detail pages for SEO
+Generated category page: kitchen-cooking.html (54 products)
+Generated category page: desk-tech.html (37 products)
+Generated category page: outdoor-travel.html (37 products)
+Generated category page: home-lifestyle.html (25 products)
+Generated category page: seasonal.html (44 products)
+Generated category page: patriotic.html (18 products)
+Generated 2026-05-08-summer-gear-and-upgrades.html with 8 products
+Generated 2026-04-30-tools-toys-and-treats.html with 5 products
+Generated 2026-04-29-party-trail-everyday-picks.html with 5 products
+Generated 2026-04-29-best-kitchen-tools.html with 6 products
+Generated 2026-04-29-top-gifts-home.html with 6 products
+Generated 2026-04-29-tech-fitness-gear.html with 6 products
+Generated 2026-04-29-outdoor-survival-essentials.html with 6 products
+All blogs regenerated successfully!
+scrubbed: blog/2026-04-29-best-kitchen-tools.html
+scrubbed: blog/2026-04-29-outdoor-survival-essentials.html
+scrubbed: blog/2026-04-29-party-trail-everyday-picks.html
+scrubbed: blog/2026-04-29-tech-fitness-gear.html
+scrubbed: blog/2026-04-29-top-gifts-home.html
+scrubbed: blog/2026-04-30-tools-toys-and-treats.html
+scrubbed: blog/2026-05-08-summer-gear-and-upgrades.html
+scrubbed: blog/2026-06-21-fathers-day-gifts.html
+scrubbed: blog/250th-product-milestone-4th-of-july-summer-fun.html
+SCRUB_BUILT: 9 file(s) cleaned
+RSS feed generated: 202 entries (24 blog + 178 comparisons) → _site/feed.xml
+GATE: visible cards sorted newest-first (9 kept); deferred 0 future card(s): —
+✅ No changes needed
+nav unified: blog/2026-04-29-best-kitchen-tools.html
+nav unified: blog/2026-04-29-outdoor-survival-essentials.html
+nav unified: blog/2026-04-29-party-trail-everyday-picks.html
+nav unified: blog/2026-04-29-tech-fitness-gear.html
+nav unified: blog/2026-04-29-top-gifts-home.html
+nav unified: blog/2026-04-30-tools-toys-and-treats.html
+nav unified: blog/2026-05-08-summer-gear-and-upgrades.html
+nav unified: blog/2026-06-21-fathers-day-gifts.html
+nav unified: blog/250th-product-milestone-4th-of-july-summer-fun.html
+UNIFY_NAV: 9 file(s) updated
+WARN: amz_price_scrub reported leftovers - investigate before promoting
+hub /under-25/ -> 60 cards
+hub /under-50/ -> 60 cards
+hub /gifts-for-him/ -> 60 cards
+hub /gifts-for-her/ -> 60 cards
+BUILD_HUBS: 4 hub pages written
+enriched: _site/blog/2026-06-21-fathers-day-gifts.html
+enriched: _site/blog/2026-07-08-5-kitchen-tools.html
+enriched: _site/blog/2026-07-19-home-office.html
+enriched: _site/blog/2026-07-20-seasonal-back_to_school.html
+enriched: _site/blog/2026-08-30-edc-pocket-gear.html
+enriched: _site/blog/2026-09-13-gadgets-geekery.html
+enriched: _site/blog/2026-09-27-kitchen-essentials.html
+enriched: _site/blog/2026-10-01-seasonal-halloween.html
+enriched: _site/blog/2026-10-11-outdoor-trail.html
+enriched: _site/blog/2026-10-25-gift-ideas.html
+enriched: _site/blog/2026-11-01-seasonal-thanksgiving_host.html
+enriched: _site/blog/2026-11-07-seasonal-holiday_gifts.html
+enriched: _site/blog/2026-11-17-seasonal-thanksgiving_host.html
+enriched: _site/blog/2026-11-28-seasonal-holiday_gifts.html
+enriched: _site/blog/2026-12-13-gift-ideas.html
+enriched: _site/blog/2026-12-27-outdoor-trail-camp-kit.html
+enriched: _site/blog/250th-product-milestone-4th-of-july-summer-fun.html
+ROUNDUP_ENRICH: 17 post(s) | notes=113 pairs=6
+press product count -> 301
+press readership -> ~13,529/30d (2026-11-17)
+Sitemap: 518 URLs
+  ✅ IndexNow: 200 (512 urls)
+  ✅ Yandex: 200
+  ⚠️ Seznam (Czech): 404 — Not Found
+
+  Submitted to 2/3 search engines
+exit-capture: injected into 539/541 pages
+signup block injected into 216 pages (0 already had one)
+network-nav: injected into 540/541 pages
+541 HTML pages built.
+us_scout v2: collection=16 (new +0, demoted -0) pending_queue=2 (new 0)
+wrote made_in_usa.json + made_in_usa_pending.json
+made-in-usa: 16 cards -> _site/made-in-usa/index.html
+holiday UI injected: _site/index.html (visible=no — outside Dec 12-23 EST window)
+holiday UI injected: _site/categories/gifts/index.html (visible=no — outside Dec 12-23 EST window)
+holiday UI injected: _site/best-of/index.html (visible=no — outside Dec 12-23 EST window)
+nav unified: _site/about.html
+nav unified: _site/affiliate-disclosure.html
+nav unified: _site/contact.html
+nav unified: _site/index.html
+nav unified: _site/newsletter.html
+nav unified: _site/press.html
+nav unified: _site/privacy.html
+nav unified: _site/terms.html
+UNIFY_NAV: 8 file(s) updated
+scrubbed: _site/blog/2026-04-29-best-kitchen-tools.html
+scrubbed: _site/blog/2026-04-29-outdoor-survival-essentials.html
+scrubbed: _site/blog/2026-04-29-party-trail-everyday-picks.html
+scrubbed: _site/blog/2026-04-29-tech-fitness-gear.html
+scrubbed: _site/blog/2026-04-29-top-gifts-home.html
+scrubbed: _site/blog/2026-04-30-tools-toys-and-treats.html
+scrubbed: _site/blog/2026-05-08-summer-gear-and-upgrades.html
+scrubbed: _site/blog/2026-06-21-fathers-day-gifts.html
+scrubbed: _site/blog/2026-07-08-5-kitchen-tools.html
+scrubbed: _site/blog/2026-07-19-home-office.html
+scrubbed: _site/blog/2026-07-20-seasonal-back_to_school.html
+scrubbed: _site/blog/2026-08-30-edc-pocket-gear.html
+scrubbed: _site/blog/2026-09-13-gadgets-geekery.html
+scrubbed: _site/blog/2026-09-27-kitchen-essentials.html
+scrubbed: _site/blog/2026-10-01-seasonal-halloween.html
+scrubbed: _site/blog/2026-10-11-outdoor-trail.html
+scrubbed: _site/blog/2026-10-25-gift-ideas.html
+scrubbed: _site/blog/2026-11-01-seasonal-thanksgiving_host.html
+scrubbed: _site/blog/2026-11-07-seasonal-holiday_gifts.html
+scrubbed: _site/blog/2026-11-17-seasonal-thanksgiving_host.html
+scrubbed: _site/blog/2026-11-28-seasonal-holiday_gifts.html
+scrubbed: _site/blog/2026-12-13-gift-ideas.html
+scrubbed: _site/blog/2026-12-27-outdoor-trail-camp-kit.html
+scrubbed: _site/blog/250th-product-milestone-4th-of-july-summer-fun.html
+scrubbed: _site/blog.html
+scrubbed: _site/index.html
+scrubbed: _site/categories/index.html
+scrubbed: _site/comparisons/1-gallon-glass-cookie-jars-vs-anchor-hocking.html
+scrubbed: _site/comparisons/100w-gan-vs-30w-charger.html
+scrubbed: _site/comparisons/12-inch-floor-vase-vs-utopia-home.html
+scrubbed: _site/comparisons/14-in-1-survival-kit-vs-everlit.html
+scrubbed: _site/comparisons/30-pack-squishy-toys-vs-100-pack-mochi-squishies.html
+scrubbed: _site/comparisons/6-inch-clip-fan-vs-opolar.html
+scrubbed: _site/comparisons/addtam-vs-belkin-surge-protector.html
+scrubbed: _site/comparisons/airlonv-desk-lamp-vs-govee-rgbic-table-lamp.html
+scrubbed: _site/comparisons/alpha-grillers-vs-thermoworks-thermopop-2.html
+scrubbed: _site/comparisons/american-flag-bunting-vs-anley-bunting.html
+scrubbed: _site/comparisons/american-flag-windsock-vs-anley-windsock.html
+scrubbed: _site/comparisons/amish-farms-bar-soap-vs-dr-bronners.html
+scrubbed: _site/comparisons/angry-mama-vs-impresa-microwave-cleaner.html
+scrubbed: _site/comparisons/apple-watch-series-9-vs-samsung-galaxy-watch-9.html
+scrubbed: _site/comparisons/bandaid-vs-surviveware-first-aid-kit.html
+scrubbed: _site/comparisons/beef-tallow-vs-epic-bison-tallow.html
+scrubbed: _site/comparisons/best-clothing-and-accessories-2026.html
+scrubbed: _site/comparisons/best-electronics-and-tech-2026.html
+scrubbed: _site/comparisons/best-home-and-decor-2026.html
+scrubbed: _site/comparisons/best-kitchen-2026.html
+scrubbed: _site/comparisons/best-outdoor-and-survival-2026.html
+scrubbed: _site/comparisons/best-sports-and-fitness-2026.html
+scrubbed: _site/comparisons/best-tools-and-hardware-2026.html
+scrubbed: _site/comparisons/best-toys-and-games-2026.html
+scrubbed: _site/comparisons/bluetooth-beanie-vs-lc-dolida-sleep-headphones.html
+scrubbed: _site/comparisons/blusabaca-cat-mousepad-vs-logitech-studio-mouse-pad.html
+scrubbed: _site/comparisons/braun-series-3-vs-philips-oneblade-360.html
+scrubbed: _site/comparisons/brita-metro-vs-zerowater-7-cup.html
+scrubbed: _site/comparisons/bunch-o-balloons-vs-traditional-water-balloons.html
+scrubbed: _site/comparisons/burrito-blanket-vs-pizza-novelty-blanket.html
+scrubbed: _site/comparisons/cable-organizer-pouch-vs-bagsmart.html
+scrubbed: _site/comparisons/camping-body-wipes-vs-dude-wipes.html
+scrubbed: _site/comparisons/camping-lantern-vs-neck-light-vs-spotlight.html
+scrubbed: _site/comparisons/canakit-pi-5-pro-vs-vilros-pi-5-max.html
+scrubbed: _site/comparisons/carhartt-lunchbox-vs-arctic-zone.html
+scrubbed: _site/comparisons/cerakote-vs-meguiars-trim-coat.html
+scrubbed: _site/comparisons/cheese-dish-towel-vs-secret-ingredient.html
+scrubbed: _site/comparisons/chemical-guys-clay-bar-kit-vs-adams-polishes.html
+scrubbed: _site/comparisons/chemical-guys-vs-meguiars-wash-mitt.html
+scrubbed: _site/comparisons/chemical-guys-vs-mothers-clay-bar.html
+scrubbed: _site/comparisons/chosmoyi-vs-clipon-sunglass-holder.html
+scrubbed: _site/comparisons/circulon-vs-cuisinart-vs-enamel-roasting-pan.html
+scrubbed: _site/comparisons/cliganic-vs-off-clip-on-mosquito-repellent.html
+scrubbed: _site/comparisons/cocktail-smoker-vs-aged-charred-smoker.html
+scrubbed: _site/comparisons/coffee-mug-gift-set-for-dog-lovers-vs-spotted-dog.html
+scrubbed: _site/comparisons/coleman-snap-n-go-vs-yeti-roadie.html
+scrubbed: _site/comparisons/coremuse-vs-coghlans-collapsible-water-container.html
+scrubbed: _site/comparisons/corsair-mm350-pro-vs-steelseries-qck.html
+scrubbed: _site/comparisons/cranach-vs-zonon-multitool-pen.html
+scrubbed: _site/comparisons/crayola-create-n-carry-vs-melissa-doug-puffy-sticker.html
+scrubbed: _site/comparisons/crayola-create-n-carry-vs-melissa-doug-water-wow.html
+scrubbed: _site/comparisons/crochet-chicken-coasters-vs-stone-coasters.html
+scrubbed: _site/comparisons/cuisinart-cleaver-vs-clever-cutter.html
+scrubbed: _site/comparisons/dad-not-sleeping-blanket-vs-bedsure-sherpa.html
+scrubbed: _site/comparisons/deyace-vs-tomtoc-sling-bag.html
+scrubbed: _site/comparisons/dgxwllw-tesla-usb-hub-vs-sabrent-powered-hub.html
+scrubbed: _site/comparisons/dorcy-flashlight-vs-bright-basics-motion-led.html
+scrubbed: _site/comparisons/dosmix-vs-victrola-retro-speaker.html
+scrubbed: _site/comparisons/dr-squatch-vs-duke-cannon-bar-soap.html
+scrubbed: _site/comparisons/dumpster-fire-challenge-coin-vs-memento-mori.html
+scrubbed: _site/comparisons/ekorest-vs-goho-porch-goose-outfit.html
+scrubbed: _site/comparisons/electric-salt-pepper-grinder-vs-battery-operated-mill.html
+scrubbed: _site/comparisons/elegoo-uno-super-starter-kit-vs-arduino-official-starter-kit.html
+scrubbed: _site/comparisons/elizabat-vs-henckels-kitchen-scissors.html
+scrubbed: _site/comparisons/emotional-pickle-vs-fancy-homi-emotional-doll.html
+scrubbed: _site/comparisons/empune-bamboo-cutting-board-vs-clever-cutter.html
+scrubbed: _site/comparisons/eva-solo-vs-oxo-salad-spinner.html
+scrubbed: _site/comparisons/first-secure-vs-swiss-safe-car-emergency-kit.html
+scrubbed: _site/comparisons/fisher-space-pen-bullet-vs-tacray-mini-titanium-stylus.html
+scrubbed: _site/comparisons/fly2sky-vs-biolite-luci-lantern.html
+scrubbed: _site/comparisons/freenove-raspberry-pi-kit-vs-piper-computer-kit.html
+scrubbed: _site/comparisons/funny-stemless-wine-glass-vs-size-matters.html
+scrubbed: _site/comparisons/garmin-forerunner-265-vs-coros-pace-3.html
+scrubbed: _site/comparisons/geeekpi-pi5-case-vs-argon-one-v3.html
+scrubbed: _site/comparisons/gerber-paraframe-mini-vs-kershaw-shuffle.html
+scrubbed: _site/comparisons/goal-zero-crush-light-vs-streamlight-super-siege.html
+scrubbed: _site/comparisons/gorilla-vs-3m-mounting-tape.html
+scrubbed: _site/comparisons/govee-smart-lamp-vs-philips-hue-go.html
+scrubbed: _site/comparisons/goveelife-vs-levoit-mini-air-purifier.html
+scrubbed: _site/comparisons/handheld-turbo-fan-vs-jisulife.html
+scrubbed: _site/comparisons/handmade-leather-journal-vs-moleskine-notebook.html
+scrubbed: _site/comparisons/heavy-duty-tool-bag-vs-craftsman-versastack.html
+scrubbed: _site/comparisons/hompow-vs-wimius-mini-projector.html
+scrubbed: _site/comparisons/host-freeze-vs-dnd-dice-beer-glasses.html
+scrubbed: _site/comparisons/hotligh-zf8313-vs-olight-arkpro-ultra.html
+scrubbed: _site/comparisons/hotor-vs-fortem-trunk-organizer.html
+scrubbed: _site/comparisons/icasso-desk-mat-vs-logitech-g840.html
+scrubbed: _site/comparisons/index.html
+scrubbed: _site/comparisons/iniu-45w-vs-anker-nano-power-bank.html
+scrubbed: _site/comparisons/innotoys-toss-catch-vs-juegoal-yard-games.html
+scrubbed: _site/comparisons/inspection-borescope-vs-depstech-endoscope.html
+scrubbed: _site/comparisons/jansport-laptop-backpack-vs-north-face-jester.html
+scrubbed: _site/comparisons/jbl-go-4-vs-sony-srs-xb100.html
+scrubbed: _site/comparisons/jump-n-carry-vs-noco-boost-plus.html
+scrubbed: _site/comparisons/kaluns-grilling-vs-grillart-bbq-set.html
+scrubbed: _site/comparisons/kasa-vs-amazon-basics-smart-plug.html
+scrubbed: _site/comparisons/kitchen-tools-under-11.html
+scrubbed: _site/comparisons/kitchenaid-7-speed-vs-cuisinart-power-advantage.html
+scrubbed: _site/comparisons/kitchenaid-meat-tenderizer-vs-oxo.html
+scrubbed: _site/comparisons/kl-ein-vs-power-gear-gfci-tester.html
+scrubbed: _site/comparisons/klein-tools-vs-megapro-screwdriver.html
+scrubbed: _site/comparisons/lamicall-vs-magipea-tablet-holder.html
+scrubbed: _site/comparisons/large-4th-july-banner-vs-bemroc.html
+scrubbed: _site/comparisons/laser-level-vs-huepar.html
+scrubbed: _site/comparisons/letauci-ceramic-vs-usa-pan-pie-pan.html
+scrubbed: _site/comparisons/lovevook-vs-matein-travel-backpack.html
+scrubbed: _site/comparisons/luococo-vs-oxo-egg-separator.html
+scrubbed: _site/comparisons/magnetic-dry-erase-board-vs-u-brands.html
+scrubbed: _site/comparisons/magnetic-measuring-spoons-vs-spring-chef.html
+scrubbed: _site/comparisons/magnetic-wooden-chess-set-vs-folding-chess.html
+scrubbed: _site/comparisons/mango-wood-keepsake-box-vs-wooden-jewelry-box.html
+scrubbed: _site/comparisons/meguiars-ultimate-wash-wax-vs-chemical-guys-mr-pink.html
+scrubbed: _site/comparisons/microplane-vs-deiss-pro-zester.html
+scrubbed: _site/comparisons/modular-power-tool-organizer-vs-pegboard.html
+scrubbed: _site/comparisons/monicas-door-vs-ukonic-friends-door-mirror.html
+scrubbed: _site/comparisons/moocoo-electric-wine-opener-vs-le-chateau-decanter.html
+scrubbed: _site/comparisons/mora-ceramic-bowls-vs-kook-pasta-bowls.html
+scrubbed: _site/comparisons/motoloot-keychain-vs-leather-fob.html
+scrubbed: _site/comparisons/mr-pen-mechanical-calculator-vs-projectcalc.html
+scrubbed: _site/comparisons/nelko-p21-vs-brother-ptouch-p300bt.html
+scrubbed: _site/comparisons/ninja-blendpro-vs-vitamix-explorian.html
+scrubbed: _site/comparisons/ninja-slushi-vs-homintell-slushie.html
+scrubbed: _site/comparisons/noco-vs-battery-tender-charger.html
+scrubbed: _site/comparisons/novelty-can-mustache-clip-vs-hiccup-mustache-straws.html
+scrubbed: _site/comparisons/nulaxy-laptop-stand-vs-gianotter-monitor-stand.html
+scrubbed: _site/comparisons/omoton-phone-stand-vs-lamicall-gooseneck.html
+scrubbed: _site/comparisons/onebttl-wrench-mug-vs-hammer-handle-mug.html
+scrubbed: _site/comparisons/onion-holder-vs-mueller-mandoline.html
+scrubbed: _site/comparisons/owala-freesip-vs-hydro-flask-bottle.html
+scrubbed: _site/comparisons/oxo-angled-measuring-cups-vs-pyrex-glass-measuring-cups.html
+scrubbed: _site/comparisons/oxo-cleaning-kit-vs-wolfbox-megaflow-50.html
+scrubbed: _site/comparisons/pcb-circuit-board-coasters-vs-gabnico-stone-coasters.html
+scrubbed: _site/comparisons/petode-vs-lint-lizard-dryer-vent-cleaner.html
+scrubbed: _site/comparisons/pooch-selfie-vs-bairuyao-pet-selfie.html
+scrubbed: _site/comparisons/premium-leather-vs-nomatic-messenger-bag.html
+scrubbed: _site/comparisons/proctor-silex-vs-cuisinart-electric-knife.html
+scrubbed: _site/comparisons/ptdecor-dog-bandana-vs-blueberry-pet.html
+scrubbed: _site/comparisons/pyrex-deep-vs-oxo-glass-baking-dish.html
+scrubbed: _site/comparisons/radicaln-marble-salt-cellar-vs-le-creuset.html
+scrubbed: _site/comparisons/rak-magnetic-wristband-vs-latme.html
+scrubbed: _site/comparisons/ready-hour-vs-mountain-house-emergency-food.html
+scrubbed: _site/comparisons/red-rock-vs-rothco-ghillie-suit.html
+scrubbed: _site/comparisons/reduce-saltini-vs-brumate-toast-cocktail-tumbler.html
+scrubbed: _site/comparisons/retro-keyboard-vs-azio.html
+scrubbed: _site/comparisons/retroflag-nespi-vs-argon-one-pi-case.html
+scrubbed: _site/comparisons/roc-vs-irocker-paddle-board.html
+scrubbed: _site/comparisons/saker-vs-king-charles-caulking-tool.html
+scrubbed: _site/comparisons/sanding-sponge-8-pack-vs-3m-angled.html
+scrubbed: _site/comparisons/sasquatch-edc-multitool-vs-swisstech-utilikey.html
+scrubbed: _site/comparisons/sawyer-permethrin-vs-bens-clothing-gear.html
+scrubbed: _site/comparisons/sawyer-vs-coleman-permethrin.html
+scrubbed: _site/comparisons/silicone-spatula-set-vs-wooden-cooking-spoons.html
+scrubbed: _site/comparisons/souper-cubes-vs-walfos-freezer-trays.html
+scrubbed: _site/comparisons/star-wars-vader-controller-holder-vs-wood-phone-dock.html
+scrubbed: _site/comparisons/stem-magnetic-tiles-vs-magna-tiles.html
+scrubbed: _site/comparisons/strebito-142-piece-vs-workpro-screwdriver.html
+scrubbed: _site/comparisons/suck-it-england-shirt-vs-american-flag-tee.html
+scrubbed: _site/comparisons/tallow-face-moisturizer-vs-vanicream.html
+scrubbed: _site/comparisons/tens-7000-vs-auvon-tens-unit.html
+scrubbed: _site/comparisons/tens-7000-vs-auvon.html
+scrubbed: _site/comparisons/tens-unit-vs-muscle-roller.html
+scrubbed: _site/comparisons/thinkwork-pink-vs-cartman-car-emergency-kit.html
+scrubbed: _site/comparisons/topstache-leather-vs-maxpedition-multitool-sheath.html
+scrubbed: _site/comparisons/tosy-flying-disc-vs-nite-ize-flashflight.html
+scrubbed: _site/comparisons/trendplain-vs-evo-oil-sprayer.html
+scrubbed: _site/comparisons/trendplain-vs-evo-olive-oil-sprayer.html
+scrubbed: _site/comparisons/trex-birthday-card-vs-dino-popup-card.html
+scrubbed: _site/comparisons/under-armour-vs-nike-duffle-bag.html
+scrubbed: _site/comparisons/upstreman-vs-magic-chef-mini-fridge.html
+scrubbed: _site/comparisons/victorinox-vs-leatherman-rev-multitool.html
+scrubbed: _site/comparisons/vivere-vs-amazon-basics-hammock.html
+scrubbed: _site/comparisons/vortex-triumph-hd-vs-8x42-monocular.html
+scrubbed: _site/comparisons/web-launcher-vs-silly-webz-shooter.html
+scrubbed: _site/comparisons/wishbety-night-vision-vs-monocular-telescope.html
+scrubbed: _site/comparisons/wolfbox-mf400-vs-megaflow-50.html
+scrubbed: _site/comparisons/wood-phone-docking-station-vs-teslyar.html
+scrubbed: _site/comparisons/wooden-tower-stacking-game-vs-jenga-giant.html
+scrubbed: _site/comparisons/yeti-rambler-vs-hydro-flask-bottle.html
+SCRUB_BUILT: 205 file(s) cleaned
+TITLE GUARD: OK
+BLOG LINT: OK (0 violations)
+PIPELINE GUARDS: date gate + title guard + copy lint all PASS
+MARKER: wig-build:e98e2049643e
