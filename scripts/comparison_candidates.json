@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-15T15:00:09.374501+00:00",
+  "generated_at": "2027-01-01T15:00:09.424082+00:00",
   "report": {
-    "total_products": 596,
-    "unique_asins_found": 407,
-    "already_compared": 324,
-    "remaining_candidates": 38,
+    "total_products": 602,
+    "unique_asins_found": 415,
+    "already_compared": 354,
+    "remaining_candidates": 27,
     "by_category": {
-      "kitchen": 12,
-      "car care": 1,
-      "electronics": 14,
+      "kitchen": 8,
+      "car care": 0,
+      "electronics": 12,
       "outdoor": 2,
-      "health": 2,
-      "tools": 7,
+      "health": 1,
+      "tools": 4,
       "home": 0
     },
-    "existing_comparison_pairs": 351
+    "existing_comparison_pairs": 369
   },
   "candidates": [
     {
@@ -32,25 +32,11 @@
       "url": "https://www.amazon.com/dp/B000VB6M3W?tag=worthitgoods-20"
     },
     {
-      "asin": "B094QHMHBM",
-      "title": "Empune Extra Large Cutting Board, 20\" Bamboo Cutting Boards for Kitchen | Heavy Duty Wood Cutting Board with Juice Groov",
-      "price": 29.98,
-      "category": "kitchen",
-      "url": "https://www.amazon.com/dp/B094QHMHBM?tag=worthitgoods-20"
-    },
-    {
       "asin": "B0BRNDZBDY",
       "title": "Kitchen Gadgets Set 6 Pieces, Outdoor Camping Glamping Essentials",
       "price": 11.58,
       "category": "kitchen",
       "url": "https://www.amazon.com/dp/B0BRNDZBDY?tag=worthitgoods-20"
-    },
-    {
-      "asin": "B0026OI500",
-      "title": "Microplane Specialty Spice Grater \u2013 Perfect for Nutmeg & Cinnamon, with Safety Cover (Red)",
-      "price": 10.79,
-      "category": "kitchen",
-      "url": "https://www.amazon.com/dp/B0026OI500?tag=worthitgoods-20"
     },
     {
       "asin": "B0CJCP8XTM",
@@ -67,25 +53,11 @@
       "url": "https://www.amazon.com/dp/B09YQ4C9KR?tag=worthitgoods-20"
     },
     {
-      "asin": "B09ZLT4FZJ",
-      "title": "Pyrex Deep (9x13\") Glass Baking Dish with Lid, Deep Casserole Dish | Preheated oven, freezer & microwave safe",
-      "price": 27.99,
-      "category": "kitchen",
-      "url": "https://www.amazon.com/dp/B09ZLT4FZJ?tag=worthitgoods-20"
-    },
-    {
       "asin": "B0B6HLRF7G",
       "title": "Rerdeim 5Pcs Putty Knife, Set, 1\" 2\" 3\" 4\" 5\" Scraper, Spackle Knife, Paint Scraper, Scraper Tool, No Rusting, Perfect F",
       "price": 8.98,
       "category": "kitchen",
       "url": "https://www.amazon.com/dp/B0B6HLRF7G?tag=worthitgoods-20"
-    },
-    {
-      "asin": "B0CGL6H1F7",
-      "title": "Silicone Spatula Set,5 Piece Food Grade Rubber Spatulas,Multicolor",
-      "price": 6.99,
-      "category": "kitchen",
-      "url": "https://www.amazon.com/dp/B0CGL6H1F7?tag=worthitgoods-20"
     },
     {
       "asin": "B0FNN9LGJD",
@@ -100,13 +72,6 @@
       "price": 9.99,
       "category": "kitchen",
       "url": "https://www.amazon.com/dp/B08JLB2PQ2?tag=worthitgoods-20"
-    },
-    {
-      "asin": "B07WD5462C",
-      "title": "OXO Good Grips Keyboard & Screen Deep Cleaning Set | Office Supplies, Computer Cleaning Set, Microfiber Cloth and Brush,",
-      "price": 14.99,
-      "category": "car care",
-      "url": "https://www.amazon.com/dp/B07WD5462C?tag=worthitgoods-20"
     },
     {
       "asin": "B0FSZ61H24",
@@ -130,11 +95,11 @@
       "url": "https://www.amazon.com/dp/B07L3Q7Y4F?tag=worthitgoods-20"
     },
     {
-      "asin": "B0DSC6ZVSQ",
-      "title": "DGXWLLW USB Hub for Tesla Model Y Juniper Model 3 Highland Model Y L | Fits 2025-2027 Juniper 2024-2027 Highland Y L, 11",
-      "price": 37.99,
+      "asin": "B00CHEJP6C",
+      "title": "Garmin Backpack Tether Accessory for Garmin Devices",
+      "price": 17.99,
       "category": "electronics",
-      "url": "https://www.amazon.com/dp/B0DSC6ZVSQ?tag=worthitgoods-20"
+      "url": "https://www.amazon.com/dp/B00CHEJP6C?tag=worthitgoods-20"
     },
     {
       "asin": "B0F1ZY5QNL",
@@ -151,25 +116,11 @@
       "url": "https://www.amazon.com/dp/B0F217D84G?tag=worthitgoods-20"
     },
     {
-      "asin": "B0C3L93F2Q",
-      "title": "Nelko P21 Label Maker Machine with Tape, Bluetooth Label Printer, White | Creative App & Multiple Templates, Inkless Pri",
-      "price": 16.98,
-      "category": "electronics",
-      "url": "https://www.amazon.com/dp/B0C3L93F2Q?tag=worthitgoods-20"
-    },
-    {
       "asin": "B00PY05VMS",
       "title": "Nostalgia Tabletop Indoor Electric S'mores Maker - Smores Kit With Marshmallow Roasting Sticks and 4 Trays for Graham Cr",
       "price": 23.99,
       "category": "electronics",
       "url": "https://www.amazon.com/dp/B00PY05VMS?tag=worthitgoods-20"
-    },
-    {
-      "asin": "B0744DM3Y3",
-      "title": "OMOTON Adjustable Cell Phone Stand, Aluminum Desktop Cellphone Stand with Anti-Slip Base and Convenient Charging Port, F",
-      "price": 9.99,
-      "category": "electronics",
-      "url": "https://www.amazon.com/dp/B0744DM3Y3?tag=worthitgoods-20"
     },
     {
       "asin": "B0HMNRVX71",
@@ -207,13 +158,6 @@
       "url": "https://www.amazon.com/dp/B07SYPLVTG?tag=worthitgoods-20"
     },
     {
-      "asin": "B0039PV1QK",
-      "title": "Dorcy 150 Lumen LED Flashlight, Yellow | Floats",
-      "price": 9.99,
-      "category": "outdoor",
-      "url": "https://www.amazon.com/dp/B0039PV1QK?tag=worthitgoods-20"
-    },
-    {
       "asin": "B07GCHLDWR",
       "title": "Electric Dual Arc Lighter Mens Stocking Stuffers Camping Gadgets Gifts Men",
       "price": 8.99,
@@ -221,18 +165,18 @@
       "url": "https://www.amazon.com/dp/B07GCHLDWR?tag=worthitgoods-20"
     },
     {
+      "asin": "1440593345",
+      "title": "Survival Hacks: Over 200 Ways to Use Everyday Items for Wilderness Survival (Life Hacks Series)",
+      "price": 9.53,
+      "category": "outdoor",
+      "url": "https://www.amazon.com/dp/1440593345?tag=worthitgoods-20"
+    },
+    {
       "asin": "B0DB794BKQ",
       "title": "Mini First Aid Kit - 150 Piece Small Waterproof Hard Shell Medical Kit",
       "price": 8.99,
       "category": "health",
       "url": "https://www.amazon.com/dp/B0DB794BKQ?tag=worthitgoods-20"
-    },
-    {
-      "asin": "B004H89KFC",
-      "title": "Repel 100 Mosquito & Insect Repellent 4 Oz, 98% DEET",
-      "price": 7.48,
-      "category": "health",
-      "url": "https://www.amazon.com/dp/B004H89KFC?tag=worthitgoods-20"
     },
     {
       "asin": "B0DHP8WXMF",
@@ -249,13 +193,6 @@
       "url": "https://www.amazon.com/dp/B07B9W1R1L?tag=worthitgoods-20"
     },
     {
-      "asin": "B08QW7K1JJ",
-      "title": "Klein Tools RT250 GFCI Outlet Tester with LCD Display, Electric Voltage Tester for Standard 3-Wire 120V Electrical Recep",
-      "price": 16.0,
-      "category": "tools",
-      "url": "https://www.amazon.com/dp/B08QW7K1JJ?tag=worthitgoods-20"
-    },
-    {
       "asin": "B0DK18VTYC",
       "title": "pamctry 50 Pcs Book Binding Kits for Beginners - Complete DIY Kit with Tools & Instructions, 11.6 x 7.8 Inches",
       "price": 42.99,
@@ -268,20 +205,6 @@
       "price": 12.99,
       "category": "tools",
       "url": "https://www.amazon.com/dp/B01M7PSUX3?tag=worthitgoods-20"
-    },
-    {
-      "asin": "3903386030",
-      "title": "Solve It!: The Mindset and Tools of Smart Problem Solvers",
-      "price": 13.63,
-      "category": "tools",
-      "url": "https://www.amazon.com/dp/3903386030?tag=worthitgoods-20"
-    },
-    {
-      "asin": "B08SGM6F79",
-      "title": "STREBITO Electronics Precision Screwdriver Sets 142-Piece with 120 Bits",
-      "price": 25.19,
-      "category": "tools",
-      "url": "https://www.amazon.com/dp/B08SGM6F79?tag=worthitgoods-20"
     }
   ]
 }

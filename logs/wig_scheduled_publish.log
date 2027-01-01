@@ -25,3 +25,23 @@ RELEASE: 0 due before 2026-12-25
 RELEASE: 0 due before 2026-12-26
 RELEASE: 0 due before 2026-12-27
 RELEASE: 0 due before 2026-12-28
+RELEASED 1 card(s): iniu-45w-vs-anker-nano-power-bank
+ons/wishbety-night-vision-vs-monocular-telescope.html
+scrubbed: _site/comparisons/wolfbox-mf400-vs-megaflow-50.html
+scrubbed: _site/comparisons/wood-phone-docking-station-vs-teslyar.html
+scrubbed: _site/comparisons/wooden-tower-stacking-game-vs-jenga-giant.html
+scrubbed: _site/comparisons/yeti-rambler-vs-hydro-flask-bottle.html
+SCRUB_BUILT: 205 file(s) cleaned
+TITLE GUARD: OK
+BLOG LINT: OK (0 violations)
+PIPELINE GUARDS: date gate + title guard + copy lint all PASS
+MARKER: wig-build:f4e3b3c474bb
+[master 272d004] blog: release scheduled card(s) on publish date [00:55 cron]
+ 14 files changed, 803 insertions(+), 381 deletions(-)
+ delete mode 100644 blog_scheduled/2026-12-29__iniu-45w-vs-anker-nano-power-bank.json
+ create mode 100644 logs/last_build.log
+Already up to date.
+DEPLOYED 1 scheduled card(s)
+RELEASE: 0 due before 2026-12-30
+RELEASE: 0 due before 2026-12-31
+RELEASE: 0 due before 2027-01-01

@@ -10,3 +10,7 @@ WARN: clicks API failed: HTTP Error 403: Forbidden
 ASIN HEALTH: 295 asins + 16 MIU queries checked, 64 problem(s)
 TELEGRAM: alert sent
 WATCHDOG OK
+WARN: clicks API failed: HTTP Error 403: Forbidden
+ASIN HEALTH: 301 asins + 16 MIU queries checked, 58 problem(s)
+TELEGRAM: alert sent
+WATCHDOG OK
